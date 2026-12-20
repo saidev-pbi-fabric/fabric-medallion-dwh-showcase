@@ -6,7 +6,7 @@ Claude decided these while Saidev was away or when he delegated ("be the decisio
 |---|---|---|---|
 | 1 | Build page 1 in 3 builds, then polish rounds, not 8 layers | Saidev (chat) | Layers were too slow and used too many tokens |
 | 2 | Two 36 px filters keep the Microsoft validator error `PBIR_SLICER_HEIGHT_BELOW_FLOOR`, listed in `layers/validator_exceptions.json` | Saidev (chat: "option 1") | They render cleanly at 36 px; the HTML and the spec say 36 px |
-| 3 | Park the card change value and trend line during builds 1 to 3, then test two routes (new card with a proven selector form, older `kpi` visual) | Claude | Two fix rounds failed; the earlier Fiber Daily reports show the working forms |
+| 3 | Park the card change value and trend line during builds 1 to 3, then test two routes (new card with a proven selector form, older `kpi` visual) | Claude | Two fix rounds failed; earlier reports show the working forms |
 | 4 | Chart colours: Bike only blue `#4c6ee6`, Bike + add-on `#d94f30`, Add-on only `#17171c` | Claude, from the HTML picture | The first brief had them wrong (a guess) |
 | 5 | Matrix gradient starts at `#f1f5ff` (HTML token), not `#e8edff` | Claude, from the colour audit | HTML uses `#f1f5ff` |
 | 6 | "What changed" text box is too big: replace it with a full-width bottom strip of 4 short text columns; matrix and chart height 544 to 400 | Saidev (chat: "can't be that huge"), layout chosen by Claude | The 398 x 544 box is mostly empty; the HTML has the same fault. The report will differ from the HTML here by design |
