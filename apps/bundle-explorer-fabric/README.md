@@ -235,6 +235,3 @@ Open the direct hosting URL to use the app standalone, or the [Fabric portal](ht
 
 </details>
 
-## Need help?
-
-If you have any questions or run into any problems, please [file a Rayfin issue](https://github.com/microsoft/project-rayfin/issues/new/choose).
