@@ -5,6 +5,8 @@ Which add-ons do customers buy with a bike, and do first-time buyers come back?
 This learning project uses a public course sample (six ERP and CRM CSV files from a bike shop) to explore those questions through a warehouse, report and app.
 The [app guide](apps/bundle-explorer-fabric/README.md) explains how to compare bundles and buyer returns.
 
+This is a learning project with known limits. It loads data in full each run, the model has no row-level security, and the setup steps are not confirmed as a complete rebuild. See [setup](docs/setup.md) and [security](docs/security.md).
+
 How this was built with Claude and Codex: [claude-codex-process](https://github.com/saidev-pbi-fabric/claude-codex-process).
 
 ## Results in numbers
