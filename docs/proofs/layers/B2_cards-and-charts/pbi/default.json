@@ -1,0 +1,143 @@
+{
+ "state": "default",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi",
+ "ready": true,
+ "reason": "",
+ "canvasBox": {
+  "x": 68,
+  "y": 124,
+  "width": 1097,
+  "height": 752
+ },
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Image",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Summary",
+   "text": "Summary"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Summary navigation. Go to Summary",
+   "text": "Summary"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Growth navigation. Go to Growth",
+   "text": "Growth"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Customers navigation. Go to Customers",
+   "text": "Customers"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Q1: how sales, orders, buyers and sales per order moved, 2011 to 2013 (KPI cards show 2013 against 2012)",
+   "text": "Q1: how sales, orders, buyers and sales per order moved, 2011 to 2013 (KPI cards show 2013 against 2012)"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Title bar divider",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales 2013\n\n16,344,878"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders 2013\n\n21,287"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Buyers 2013\n\n17,427"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per Order 2013\n\n768"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by Month and Year ",
+   "text": "Sales by Month and Year\nScroll up\nScroll down\nScroll left\nScroll right\nMonth Name\n2011\n \n2012\n \n2013\n \nTotal\nJanuary\n469,795\n495,363\n857,758\n1,822,916\nFebruary\n466,307\n506,992\n771,218\n1,744,517\nMarch\n485,165\n373,478\n1,049,732\n1,908,375\nApril\n502,042\n400,324\n1,045,860\n1,948,226\nMay\n561,647\n358,866\n1,284,456\n2,204,969\nJune\n737,793\n555,142\n1,642,948\n2,935,883\nJuly\n596,710\n444,533\n1,371,595\n2,412,838\nAugust\n614,516\n523,887\n1,545,910\n2,684,313\nSeptember\n603,047\n486,149\n1,447,324\n2,536,520\nOctober\n708,164\n535,125\n1,673,261\n2,916,550\nNovember\n660,507\n537,918\n1,780,688\n2,979,113\nDecember\n669,395\n624,454\n1,874,128\n3,167,977\nTotal\n7,075,088\n5,842,231\n16,344,878\n29,262,197"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket Orders by Year and Basket Type (100%) ",
+   "text": "Basket Orders by Year and Basket Type (100%)\n0%\n20%\n40%\n60%\n80%\n100%\nYear\nBasket Orders\n2011\n2012\n2013\n100.00%\n5.66%\n98.10%\n39.94%\n54.40%\nBasket Type\nBike only\nBike + add-on\nAdd-on only"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "What changed\n2012: cheaper bike models.\nThe lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%.\nEnd of 2012: add-ons.\nAccessories and clothing first sold on 2012-12-28.\n2013: add-on only orders.\n11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on.\nSales per order fell\nfrom 1,787 to 768 because of these two changes. No product got cheaper from one year to the next.",
+   "text": "What changed\n\n\n\n\n2012: cheaper bike models.\n\nThe lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%.\n\n\n\n\nEnd of 2012: add-ons.\n\nAccessories and clothing first sold on 2012-12-28.\n\n\n\n\n2013: add-on only orders.\n\n11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on.\n\n\n\n\nSales per order fell\n\nfrom 1,787 to 768 because of these two changes. No product got cheaper from one year to the next."
+  }
+ ]
+}

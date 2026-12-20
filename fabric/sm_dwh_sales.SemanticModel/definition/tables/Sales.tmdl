@@ -1,0 +1,722 @@
+/// One row per sales order line (gold.fact_sales). 60,398 lines. All measures live here.
+table Sales
+	lineageTag: 8d523741-b177-4c2a-8260-0a1b52b0f929
+	sourceLineageTag: [gold].[fact_sales]
+
+	/// Total sales amount. Amounts have no currency in the source.
+	measure Sales = SUM ( Sales[sales_amount] )
+		formatString: $#,0
+		displayFolder: 1 Base
+
+	/// Number of distinct orders.
+	measure Orders = DISTINCTCOUNT ( Sales[Order Number] )
+		formatString: #,0
+		displayFolder: 1 Base
+
+	/// Number of sales order lines.
+	measure 'Sales Lines' = COUNTROWS ( Sales )
+		formatString: #,0
+		displayFolder: 1 Base
+
+	/// Number of distinct customers who bought.
+	measure Buyers = DISTINCTCOUNT ( Sales[customer_key] )
+		formatString: #,0
+		displayFolder: 1 Base
+
+	/// Units sold.
+	measure Units = SUM ( Sales[quantity] )
+		formatString: #,0
+		displayFolder: 1 Base
+
+	/// Number of distinct products sold.
+	measure 'Products Sold' = DISTINCTCOUNT ( Sales[product_key] )
+		formatString: #,0
+		displayFolder: 1 Base
+
+	/// Sales divided by orders.
+	measure 'Sales per Order' = DIVIDE ( [Sales], [Orders] )
+		formatString: $#,0
+		displayFolder: 2 Ratios
+
+	/// Sales divided by buyers.
+	measure 'Sales per Buyer' = DIVIDE ( [Sales], [Buyers] )
+		formatString: $#,0
+		displayFolder: 2 Ratios
+
+	/// Sales lines divided by orders.
+	measure 'Lines per Order' = DIVIDE ( [Sales Lines], [Orders] )
+		formatString: 0.00
+		displayFolder: 2 Ratios
+
+	/// Sales divided by sales across all customers and products in the selected dates. Basket and age band filters do not affect the share.
+	measure 'Sales Share' = DIVIDE ( [Sales], CALCULATE ( [Sales], REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ) ) )
+		formatString: 0.0%
+		displayFolder: 2 Ratios
+
+	/// Sales for the selected calendar dates shifted back one year. Partial periods can have values.
+	measure 'Sales Prior Year' =
+			VAR SelectedDates = FILTER ( VALUES ( 'Date'[Date] ), NOT ISBLANK ( 'Date'[Date] ) )
+			VAR ShiftedDates =
+			    UNION (
+			        SELECTCOLUMNS ( SelectedDates, "@PriorDate", EDATE ( 'Date'[Date], -12 ) ),
+			        SELECTCOLUMNS (
+			            FILTER (
+			                SelectedDates,
+			                VAR CurrentDay = 'Date'[Date]
+			                RETURN
+			                    IF (
+			                        MONTH ( CurrentDay ) = 2 && DAY ( CurrentDay ) = 28
+			                            && DAY ( EOMONTH ( CurrentDay, 0 ) ) = 28
+			                            && DAY ( EOMONTH ( CurrentDay, -12 ) ) = 29,
+			                        VAR MonthStart = DATE ( YEAR ( CurrentDay ), 2, 1 )
+			                        RETURN COUNTROWS ( FILTER ( SelectedDates, 'Date'[Date] >= MonthStart && 'Date'[Date] <= CurrentDay ) ) = 28,
+			                        FALSE ()
+			                    )
+			            ),
+			            "@PriorDate", EOMONTH ( 'Date'[Date], -12 )
+			        )
+			    )
+			RETURN
+			    CALCULATE ( [Sales], REMOVEFILTERS ( 'Date' ), TREATAS ( ShiftedDates, 'Date'[Date] ) )
+		formatString: $#,0
+		displayFolder: 3 Time
+
+	/// Sales change from the prior year. Blank if either period extends beyond dated sales coverage or current sales is blank.
+	measure 'Sales YoY %' =
+			VAR CurrentValue = [Sales]
+			VAR FirstSelected = MIN ( 'Date'[Date] )
+			VAR LastSelected = MAX ( 'Date'[Date] )
+			VAR IncludesUndated = CONTAINS ( VALUES ( 'Date'[Date] ), 'Date'[Date], BLANK () )
+			VAR FirstSale = CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS () )
+			VAR LastSale = CALCULATE ( MAX ( Sales[order_date] ), REMOVEFILTERS () )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( FirstSelected ) && NOT ISBLANK ( FirstSale )
+			            && NOT IncludesUndated && EDATE ( FirstSelected, -12 ) >= FirstSale && LastSelected <= LastSale,
+			        VAR PriorValue = [Sales Prior Year]
+			        RETURN DIVIDE ( CurrentValue - PriorValue, PriorValue )
+			    )
+		formatString: "▲ "0.0%;"▼ "0.0%;0.0%
+		displayFolder: 3 Time
+
+	/// Orders for the selected calendar dates shifted back one year. Partial periods can have values.
+	measure 'Orders Prior Year' =
+			VAR SelectedDates = FILTER ( VALUES ( 'Date'[Date] ), NOT ISBLANK ( 'Date'[Date] ) )
+			VAR ShiftedDates =
+			    UNION (
+			        SELECTCOLUMNS ( SelectedDates, "@PriorDate", EDATE ( 'Date'[Date], -12 ) ),
+			        SELECTCOLUMNS (
+			            FILTER (
+			                SelectedDates,
+			                VAR CurrentDay = 'Date'[Date]
+			                RETURN
+			                    IF (
+			                        MONTH ( CurrentDay ) = 2 && DAY ( CurrentDay ) = 28
+			                            && DAY ( EOMONTH ( CurrentDay, 0 ) ) = 28
+			                            && DAY ( EOMONTH ( CurrentDay, -12 ) ) = 29,
+			                        VAR MonthStart = DATE ( YEAR ( CurrentDay ), 2, 1 )
+			                        RETURN COUNTROWS ( FILTER ( SelectedDates, 'Date'[Date] >= MonthStart && 'Date'[Date] <= CurrentDay ) ) = 28,
+			                        FALSE ()
+			                    )
+			            ),
+			            "@PriorDate", EOMONTH ( 'Date'[Date], -12 )
+			        )
+			    )
+			RETURN
+			    CALCULATE ( [Orders], REMOVEFILTERS ( 'Date' ), TREATAS ( ShiftedDates, 'Date'[Date] ) )
+		formatString: #,0
+		displayFolder: 3 Time
+
+	/// Orders change from the prior year. Blank if either period extends beyond dated sales coverage or current orders is blank.
+	measure 'Orders YoY %' =
+			VAR CurrentValue = [Orders]
+			VAR FirstSelected = MIN ( 'Date'[Date] )
+			VAR LastSelected = MAX ( 'Date'[Date] )
+			VAR IncludesUndated = CONTAINS ( VALUES ( 'Date'[Date] ), 'Date'[Date], BLANK () )
+			VAR FirstSale = CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS () )
+			VAR LastSale = CALCULATE ( MAX ( Sales[order_date] ), REMOVEFILTERS () )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( FirstSelected ) && NOT ISBLANK ( FirstSale )
+			            && NOT IncludesUndated && EDATE ( FirstSelected, -12 ) >= FirstSale && LastSelected <= LastSale,
+			        VAR PriorValue = [Orders Prior Year]
+			        RETURN DIVIDE ( CurrentValue - PriorValue, PriorValue )
+			    )
+		formatString: "▲ "0.0%;"▼ "0.0%;0.0%
+		displayFolder: 3 Time
+
+	/// Distinct buyers on the selected dates shifted back one year. Blank if either period is outside dated sales coverage or current buyers is blank.
+	measure 'Buyers Prior Year' =
+			VAR FirstSelected = MIN ( 'Date'[Date] )
+			VAR LastSelected = MAX ( 'Date'[Date] )
+			VAR IncludesUndated = CONTAINS ( VALUES ( 'Date'[Date] ), 'Date'[Date], BLANK () )
+			VAR FirstSale = CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS () )
+			VAR LastSale = CALCULATE ( MAX ( Sales[order_date] ), REMOVEFILTERS () )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Buyers] ) && NOT ISBLANK ( FirstSelected ) && NOT ISBLANK ( FirstSale )
+			            && NOT IncludesUndated && EDATE ( FirstSelected, -12 ) >= FirstSale && LastSelected <= LastSale,
+			        VAR SelectedDates = VALUES ( 'Date'[Date] )
+			        VAR ShiftedDates =
+			            UNION (
+			                SELECTCOLUMNS ( SelectedDates, "@PriorDate", EDATE ( 'Date'[Date], -12 ) ),
+			                SELECTCOLUMNS (
+			                    FILTER (
+			                        SelectedDates,
+			                        VAR CurrentDay = 'Date'[Date]
+			                        RETURN
+			                            IF (
+			                                MONTH ( CurrentDay ) = 2 && DAY ( CurrentDay ) = 28
+			                                    && DAY ( EOMONTH ( CurrentDay, 0 ) ) = 28
+			                                    && DAY ( EOMONTH ( CurrentDay, -12 ) ) = 29,
+			                                VAR MonthStart = DATE ( YEAR ( CurrentDay ), 2, 1 )
+			                                RETURN COUNTROWS ( FILTER ( SelectedDates, 'Date'[Date] >= MonthStart && 'Date'[Date] <= CurrentDay ) ) = 28,
+			                                FALSE ()
+			                            )
+			                    ),
+			                    "@PriorDate", EOMONTH ( 'Date'[Date], -12 )
+			                )
+			            )
+			        RETURN
+			            CALCULATE ( [Buyers], REMOVEFILTERS ( 'Date' ), TREATAS ( ShiftedDates, 'Date'[Date] ) )
+			    )
+		formatString: #,0
+		displayFolder: 3 Time
+
+	/// Average sales per order on the selected dates shifted back one year. Blank if either period is outside dated sales coverage or current sales per order is blank.
+	measure 'Sales per Order Prior Year' =
+			VAR FirstSelected = MIN ( 'Date'[Date] )
+			VAR LastSelected = MAX ( 'Date'[Date] )
+			VAR IncludesUndated = CONTAINS ( VALUES ( 'Date'[Date] ), 'Date'[Date], BLANK () )
+			VAR FirstSale = CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS () )
+			VAR LastSale = CALCULATE ( MAX ( Sales[order_date] ), REMOVEFILTERS () )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( [Sales per Order] ) && NOT ISBLANK ( FirstSelected ) && NOT ISBLANK ( FirstSale )
+			            && NOT IncludesUndated && EDATE ( FirstSelected, -12 ) >= FirstSale && LastSelected <= LastSale,
+			        DIVIDE ( [Sales Prior Year], [Orders Prior Year] )
+			    )
+		formatString: $#,0
+		displayFolder: 3 Time
+
+	/// Buyers in the current selection with 2 or more orders over their full history (all dates, all products).
+	measure 'Repeat Buyers' =
+			VAR RepeatCustomers =
+			    FILTER (
+			        VALUES ( Sales[customer_key] ),
+			        CALCULATE ( [Orders], REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ) ) >= 2
+			    )
+			RETURN
+			    COUNTROWS ( RepeatCustomers )
+		formatString: #,0
+		displayFolder: 4 Customers
+
+	/// Buyers in the current selection with exactly 1 order over their full history.
+	measure 'One-Order Buyers' = [Buyers] - [Repeat Buyers]
+		formatString: #,0
+		displayFolder: 4 Customers
+
+	/// Sales from repeat buyers (2 or more orders over their full history).
+	measure 'Repeat Buyer Sales' =
+			VAR RepeatCustomers =
+			    FILTER (
+			        VALUES ( Sales[customer_key] ),
+			        CALCULATE ( [Orders], REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ) ) >= 2
+			    )
+			RETURN
+			    CALCULATE ( [Sales], RepeatCustomers )
+		formatString: $#,0
+		displayFolder: 4 Customers
+
+	/// Share of sales from repeat buyers.
+	measure 'Repeat Buyer Sales %' = DIVIDE ( [Repeat Buyer Sales], [Sales] )
+		formatString: 0.0%
+		displayFolder: 4 Customers
+
+	/// Buyers with activity in the current selection whose first dated order across all products falls within the selected dates.
+	measure 'New Buyers' =
+			VAR SelectedDates = VALUES ( 'Date'[Date] )
+			VAR FirstOrders =
+			    ADDCOLUMNS (
+			        VALUES ( Sales[customer_key] ),
+			        "@FirstOrder",
+			            CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ) )
+			    )
+			RETURN
+			    COUNTROWS (
+			        FILTER ( FirstOrders, NOT ISBLANK ( [@FirstOrder] ) && CONTAINS ( SelectedDates, 'Date'[Date], [@FirstOrder] ) )
+			    )
+		formatString: #,0
+		displayFolder: 4 Customers
+
+	/// Buyers in the current selection who bought an accessory or clothing item at any time (full history, dated lines).
+	measure 'Add-on Buyers' =
+			VAR BuyerFirstAddon =
+			    ADDCOLUMNS (
+			        VALUES ( Sales[customer_key] ),
+			        "@FirstAddon",
+			            CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Product[Category] IN { "Accessories", "Clothing" } )
+			    )
+			RETURN
+			    COUNTROWS ( FILTER ( BuyerFirstAddon, NOT ISBLANK ( [@FirstAddon] ) ) )
+		formatString: #,0
+		displayFolder: 4 Customers
+
+	/// Add-on buyers with dated order activity strictly after their first dated add-on purchase. Activity on the same day is excluded.
+	measure 'Add-on Buyers Returned' =
+			VAR BuyerDates =
+			    ADDCOLUMNS (
+			        VALUES ( Sales[customer_key] ),
+			        "@FirstAddon",
+			            CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Product[Category] IN { "Accessories", "Clothing" } ),
+			        "@LastOrder",
+			            CALCULATE ( MAX ( Sales[order_date] ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ) )
+			    )
+			RETURN
+			    COUNTROWS ( FILTER ( BuyerDates, NOT ISBLANK ( [@FirstAddon] ) && [@LastOrder] > [@FirstAddon] ) )
+		formatString: #,0
+		displayFolder: 4 Customers
+
+	/// Share of add-on buyers with later dated order activity. Zero for a populated cohort with no returns, blank for an empty cohort. Follow-up varies by buyer.
+	measure 'Add-on Return Rate' = DIVIDE ( COALESCE ( [Add-on Buyers Returned], 0 ), [Add-on Buyers] )
+		formatString: 0.0%
+		displayFolder: 4 Customers
+
+	/// Sales share of the top 20% of buyers, rounded down with a minimum of one in a populated selection. Ties use ascending customer key.
+	measure 'Top 20% Buyers Sales %' =
+			VAR BuyerSales = ADDCOLUMNS ( VALUES ( Sales[customer_key] ), "@Sales", [Sales] )
+			VAR TopN20 = MAX ( 1, INT ( COUNTROWS ( BuyerSales ) * 0.2 ) )
+			VAR TopBuyers = TOPN ( TopN20, BuyerSales, [@Sales], DESC, Sales[customer_key], ASC )
+			RETURN
+			    DIVIDE ( SUMX ( TopBuyers, [@Sales] ), [Sales] )
+		formatString: 0.0%
+		displayFolder: 4 Customers
+
+	/// Sales share of up to 10 buyers ranked by sales. Ties use ascending customer key.
+	measure 'Top 10 Buyers Sales %' =
+			VAR BuyerSales = ADDCOLUMNS ( VALUES ( Sales[customer_key] ), "@Sales", [Sales] )
+			VAR TopBuyers = TOPN ( 10, BuyerSales, [@Sales], DESC, Sales[customer_key], ASC )
+			RETURN
+			    DIVIDE ( SUMX ( TopBuyers, [@Sales] ), [Sales] )
+		formatString: 0.00%
+		displayFolder: 4 Customers
+
+	/// Cumulative share of selected sales at one Buyer Rank Percent. Ranks by sales descending, then customer key ascending. Blank for no buyers or no single rank percent.
+	measure 'Cumulative Sales Share by Buyer Rank' =
+			VAR RankPercent = SELECTEDVALUE ( 'Buyer Rank'[Buyer Rank Percent] )
+			VAR BuyerCount = [Buyers]
+			VAR TotalSales = [Sales]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( RankPercent ) && BuyerCount > 0 && TotalSales <> 0,
+			        SWITCH (
+			            RankPercent,
+			            0, 0.0,
+			            100, 1.0,
+			            VAR BuyerSales = ADDCOLUMNS ( VALUES ( Sales[customer_key] ), "@Sales", [Sales] )
+			            VAR BuyerCutoff = MAX ( 1, QUOTIENT ( BuyerCount * RankPercent, 100 ) )
+			            VAR TopBuyers = TOPN ( BuyerCutoff, BuyerSales, [@Sales], DESC, Sales[customer_key], ASC )
+			            RETURN DIVIDE ( SUMX ( TopBuyers, [@Sales] ), TotalSales )
+			        )
+			    )
+		formatString: 0.0%
+		displayFolder: 4 Customers
+
+	/// Orders whose basket type is among the selected Basket Type rows. The type uses all lines of the order (all dates, all products). With no basket filter, all orders.
+	measure 'Basket Orders' =
+			IF (
+			    NOT ISFILTERED ( 'Basket Type' ),
+			    [Orders],
+			        VAR SelectedTypes = SUMMARIZE ( 'Basket Type', 'Basket Type'[Has Bike], 'Basket Type'[Has Add-on] )
+			        VAR OrderTypes =
+			            ADDCOLUMNS (
+			                VALUES ( Sales[Order Number] ),
+			                "@HasBike",
+			                    CALCULATE ( NOT ISEMPTY ( Sales ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Product[Category] = "Bikes" ),
+			                "@HasAddon",
+			                    CALCULATE ( NOT ISEMPTY ( Sales ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Product[Category] <> "Bikes" )
+			            )
+			        RETURN
+			            COUNTROWS (
+			                FILTER ( OrderTypes, CONTAINS ( SelectedTypes, 'Basket Type'[Has Bike], [@HasBike], 'Basket Type'[Has Add-on], [@HasAddon] ) )
+			            )
+			)
+		formatString: #,0
+		displayFolder: 5 Basket
+
+	/// Sales of orders whose basket type is among the selected Basket Type rows, counting only lines inside the current selection. With no basket filter, equals Sales.
+	measure 'Basket Sales' =
+			IF (
+			    NOT ISFILTERED ( 'Basket Type' ),
+			    [Sales],
+			        VAR SelectedTypes = SUMMARIZE ( 'Basket Type', 'Basket Type'[Has Bike], 'Basket Type'[Has Add-on] )
+			        VAR OrderTypes =
+			            ADDCOLUMNS (
+			                VALUES ( Sales[Order Number] ),
+			                "@HasBike",
+			                    CALCULATE ( NOT ISEMPTY ( Sales ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Product[Category] = "Bikes" ),
+			                "@HasAddon",
+			                    CALCULATE ( NOT ISEMPTY ( Sales ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Product[Category] <> "Bikes" )
+			            )
+			        RETURN
+			            SUMX (
+			                FILTER ( OrderTypes, CONTAINS ( SelectedTypes, 'Basket Type'[Has Bike], [@HasBike], 'Basket Type'[Has Add-on], [@HasAddon] ) ),
+			                CALCULATE ( [Sales] )
+			            )
+			)
+		formatString: $#,0
+		displayFolder: 5 Basket
+
+	/// Basket Sales divided by Basket Orders.
+	measure 'Basket Sales per Order' = DIVIDE ( [Basket Sales], [Basket Orders] )
+		formatString: $#,0
+		displayFolder: 5 Basket
+
+	/// Sales of lines whose age band (customer age in whole years on the order date) is among the selected Age Band rows. Missing dates or ages outside 0 to 120 go to Unknown.
+	measure 'Age Band Sales' =
+			IF (
+			    NOT ISFILTERED ( 'Age Band' ),
+			    [Sales],
+			        VAR SelectedBands = FILTER ( 'Age Band', NOT ISBLANK ( 'Age Band'[Min Age] ) )
+			        VAR UnknownSelected = "Unknown" IN VALUES ( 'Age Band'[Age Band] )
+			        VAR LinesInBands =
+			            FILTER (
+			                Sales,
+			                VAR BirthDate = RELATED ( Customer[Birth Date] )
+			                VAR OrderDate = Sales[order_date]
+			                VAR Age =
+			                    IF (
+			                        NOT ISBLANK ( BirthDate ) && NOT ISBLANK ( OrderDate ),
+			                        VAR YearDifference = YEAR ( OrderDate ) - YEAR ( BirthDate )
+			                        VAR Anniversary = EDATE ( BirthDate, 12 * YearDifference )
+			                        RETURN YearDifference - IF ( Anniversary > OrderDate, 1, 0 )
+			                    )
+			                RETURN
+			                    IF (
+			                        ISBLANK ( Age ) || Age < 0 || Age > 120,
+			                        UnknownSelected,
+			                        NOT ISEMPTY ( FILTER ( SelectedBands, Age >= 'Age Band'[Min Age] && Age <= 'Age Band'[Max Age] ) )
+			                    )
+			            )
+			        RETURN
+			            SUMX ( LinesInBands, Sales[sales_amount] )
+			)
+		formatString: $#,0
+		displayFolder: 6 Age band
+
+	/// Distinct buyers with at least one line in the selected age bands. A buyer whose orders span two bands counts once per band, and once in a multi-band total.
+	measure 'Age Band Buyers' =
+			IF (
+			    NOT ISFILTERED ( 'Age Band' ),
+			    [Buyers],
+			        VAR SelectedBands = FILTER ( 'Age Band', NOT ISBLANK ( 'Age Band'[Min Age] ) )
+			        VAR UnknownSelected = "Unknown" IN VALUES ( 'Age Band'[Age Band] )
+			        VAR LinesInBands =
+			            FILTER (
+			                Sales,
+			                VAR BirthDate = RELATED ( Customer[Birth Date] )
+			                VAR OrderDate = Sales[order_date]
+			                VAR Age =
+			                    IF (
+			                        NOT ISBLANK ( BirthDate ) && NOT ISBLANK ( OrderDate ),
+			                        VAR YearDifference = YEAR ( OrderDate ) - YEAR ( BirthDate )
+			                        VAR Anniversary = EDATE ( BirthDate, 12 * YearDifference )
+			                        RETURN YearDifference - IF ( Anniversary > OrderDate, 1, 0 )
+			                    )
+			                RETURN
+			                    IF (
+			                        ISBLANK ( Age ) || Age < 0 || Age > 120,
+			                        UnknownSelected,
+			                        NOT ISEMPTY ( FILTER ( SelectedBands, Age >= 'Age Band'[Min Age] && Age <= 'Age Band'[Max Age] ) )
+			                    )
+			            )
+			        RETURN
+			            COUNTROWS ( DISTINCT ( SELECTCOLUMNS ( LinesInBands, "@Customer", Sales[customer_key] ) ) )
+			)
+		formatString: #,0
+		displayFolder: 6 Age band
+
+	/// Buyers change from the prior year, subject to the prior-year coverage guard.
+	measure 'Buyers YoY %' = DIVIDE ( [Buyers] - [Buyers Prior Year], [Buyers Prior Year] )
+		formatString: "▲ "0.0%;"▼ "0.0%;0.0%
+		displayFolder: 7 Growth
+
+	/// Sales per order change from the prior year, subject to the prior-year coverage guard.
+	measure 'Sales per Order YoY %' = DIVIDE ( [Sales per Order] - [Sales per Order Prior Year], [Sales per Order Prior Year] )
+		formatString: "▲ "0.0%;"▼ "0.0%;0.0%
+		displayFolder: 7 Growth
+
+	/// Sales change from the prior year. Blank when the whole period (all products and customers) has no valid year-on-year comparison. A product with no current sales shows its full prior-year sales as a decrease.
+	measure 'Sales Change' =
+			VAR PeriodHasComparison = NOT ISBLANK ( CALCULATE ( [Sales YoY %], REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ) ) )
+			VAR CurrentSales = COALESCE ( [Sales], 0 )
+			VAR PriorSales = COALESCE ( [Sales Prior Year], 0 )
+			RETURN
+			    IF ( PeriodHasComparison && ( CurrentSales <> 0 || PriorSales <> 0 ), CurrentSales - PriorSales )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 7 Growth
+
+	/// Country with the highest sales change in the current selection; ties use ascending country name.
+	measure 'Top Country' =
+			VAR Changes = ADDCOLUMNS ( VALUES ( Customer[Country] ), "@Change", [Sales Change] )
+			VAR TopCountry = TOPN ( 1, FILTER ( Changes, NOT ISBLANK ( Customer[Country] ) && NOT ISBLANK ( [@Change] ) ), [@Change], DESC, Customer[Country], ASC )
+			RETURN MAXX ( TopCountry, Customer[Country] )
+		displayFolder: 7 Growth
+
+	/// Sales change of the 3 biggest gaining and the 3 biggest declining products in the current selection; blank for every other product. Used to show the top movers chart.
+	measure 'Top Mover Change' =
+			VAR Changes = ADDCOLUMNS ( ALLSELECTED ( Product[Product Name] ), "@MoverChange", [Sales Change] )
+			VAR Gainers = TOPN ( 3, FILTER ( Changes, [@MoverChange] > 0 ), [@MoverChange], DESC, Product[Product Name], ASC )
+			VAR Decliners = TOPN ( 3, FILTER ( Changes, [@MoverChange] < 0 ), [@MoverChange], ASC, Product[Product Name], ASC )
+			VAR ThisProduct = SELECTEDVALUE ( Product[Product Name] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ThisProduct )
+			            && ( CONTAINS ( Gainers, Product[Product Name], ThisProduct ) || CONTAINS ( Decliners, Product[Product Name], ThisProduct ) ),
+			        [Sales Change]
+			    )
+		formatString: "▲ +$"#,0;"▼ -$"#,0
+		displayFolder: 7 Growth
+
+	/// Share of total sales change contributed by the top country.
+	measure 'Top Country Share of Growth' =
+			VAR TopCountry = [Top Country]
+			RETURN IF ( NOT ISBLANK ( TopCountry ), DIVIDE ( CALCULATE ( [Sales Change], KEEPFILTERS ( Customer[Country] = TopCountry ) ), [Sales Change] ) )
+		formatString: 0.0%
+		displayFolder: 7 Growth
+
+	/// Category with the highest sales change in the current selection; ties use ascending category name.
+	measure 'Top Category' =
+			VAR Changes = ADDCOLUMNS ( VALUES ( Product[Category] ), "@Change", [Sales Change] )
+			VAR TopCategory = TOPN ( 1, FILTER ( Changes, NOT ISBLANK ( Product[Category] ) && NOT ISBLANK ( [@Change] ) ), [@Change], DESC, Product[Category], ASC )
+			RETURN MAXX ( TopCategory, Product[Category] )
+		displayFolder: 7 Growth
+
+	/// Share of total sales change contributed by the top category.
+	measure 'Top Category Share of Growth' =
+			VAR TopCategory = [Top Category]
+			RETURN IF ( NOT ISBLANK ( TopCategory ), DIVIDE ( CALCULATE ( [Sales Change], KEEPFILTERS ( Product[Category] = TopCategory ) ), [Sales Change] ) )
+		formatString: 0.0%
+		displayFolder: 7 Growth
+
+	/// Count of product names with positive prior-year sales.
+	measure 'Products Compared' = COUNTROWS ( FILTER ( VALUES ( Product[Product Name] ), [Sales Prior Year] > 0 ) )
+		formatString: #,0
+		displayFolder: 7 Growth
+
+	/// Count of compared product names with a negative guarded sales change.
+	measure 'Products Declined' = COUNTROWS ( FILTER ( VALUES ( Product[Product Name] ), [Sales Prior Year] > 0 && [Sales Change] < 0 ) )
+		formatString: #,0
+		displayFolder: 7 Growth
+
+	/// Product name with the largest negative guarded sales change; ties use ascending product name.
+	measure 'Top Decliner' =
+			VAR Changes = ADDCOLUMNS ( VALUES ( Product[Product Name] ), "@Change", [Sales Change] )
+			VAR Decliner = TOPN ( 1, FILTER ( Changes, NOT ISBLANK ( Product[Product Name] ) && [@Change] < 0 ), [@Change], ASC, Product[Product Name], ASC )
+			RETURN MAXX ( Decliner, Product[Product Name] )
+		displayFolder: 7 Growth
+
+	/// Summary of sales and sales per order change for the selected period and country.
+	/// Second line of the Products that declined card.
+	measure 'Products Compared Text' = "of " & FORMAT ( [Products Compared], "#,0", "en-US" ) & " products compared"
+		displayFolder: 7 Growth
+
+	/// Sales of 2011 by month, used by the Summary line chart so each year is its own line. Ignores the Year slicer.
+	measure 'Sales 2011' = CALCULATE ( [Sales], REMOVEFILTERS ( 'Date'[Year] ), 'Date'[Year] = 2011 )
+		formatString: $#,0
+		displayFolder: 7 Growth
+
+	/// Sales of 2012 by month, used by the Summary line chart so each year is its own line. Ignores the Year slicer.
+	measure 'Sales 2012' = CALCULATE ( [Sales], REMOVEFILTERS ( 'Date'[Year] ), 'Date'[Year] = 2012 )
+		formatString: $#,0
+		displayFolder: 7 Growth
+
+	/// Sales of 2013 by month, used by the Summary line chart so each year is its own line. Ignores the Year slicer.
+	measure 'Sales 2013' = CALCULATE ( [Sales], REMOVEFILTERS ( 'Date'[Year] ), 'Date'[Year] = 2013 )
+		formatString: $#,0
+		displayFolder: 7 Growth
+
+	measure 'Top Mover Color' = IF ( [Top Mover Change] >= 0, "#1f7a4d", "#b83220" )
+		displayFolder: 7 Growth
+
+	/// Card comparison label: vs the year before the selected year; vs prior year when no single year is selected.
+	measure 'Compare Label' =
+			VAR y = SELECTEDVALUE ( 'Date'[Year] )
+			RETURN IF ( ISBLANK ( y ), "vs prior year", "vs " & ( y - 1 ) )
+		displayFolder: 7 Growth
+
+	/// First sentence of the Summary subtitle (sales growth), coloured by direction.
+	measure 'Summary Subtitle Sales' =
+			VAR SalesChange = [Sales YoY %]
+			VAR CurrentYear = SELECTEDVALUE ( 'Date'[Year] )
+			VAR Country = SELECTEDVALUE ( Customer[Country] )
+			RETURN
+			    IF ( NOT ISBLANK ( SalesChange ) && NOT ISBLANK ( CurrentYear ),
+			        "Sales are " & IF ( SalesChange >= 0, "up ", "down " ) & FORMAT ( ABS ( SalesChange ), "0.0%", "en-US" ) & " on " & FORMAT ( CurrentYear - 1, "0" ) & IF ( NOT ISBLANK ( Country ), " in " & Country, " across all countries" ) & "."
+			    )
+		displayFolder: 7 Growth
+
+	measure 'Summary Subtitle Sales Color' = IF ( [Sales YoY %] >= 0, "#1f7a4d", "#b83220" )
+		displayFolder: 7 Growth
+
+	/// Second sentence of the Summary subtitle (sales per order), coloured by direction.
+	measure 'Summary Subtitle Order' =
+			VAR OrderChange = [Sales per Order YoY %]
+			RETURN
+			    IF ( NOT ISBLANK ( OrderChange ) && NOT ISBLANK ( SELECTEDVALUE ( 'Date'[Year] ) ),
+			        "Sales per order " & IF ( OrderChange >= 0, "rose ", "fell " ) & FORMAT ( ABS ( OrderChange ), "0.0%", "en-US" ) & "."
+			    )
+		displayFolder: 7 Growth
+
+	measure 'Summary Subtitle Order Color' = IF ( [Sales per Order YoY %] >= 0, "#1f7a4d", "#b83220" )
+		displayFolder: 7 Growth
+
+	/// First part of the Growth subtitle (top country and category), coloured by direction.
+	measure 'Growth Subtitle Gain' =
+			VAR Country = [Top Country]
+			VAR Category = [Top Category]
+			VAR CountryChange = CALCULATE ( [Sales Change], KEEPFILTERS ( Customer[Country] = Country ) )
+			VAR CategoryChange = CALCULATE ( [Sales Change], KEEPFILTERS ( Product[Category] = Category ) )
+			RETURN
+			    IF ( NOT ISBLANK ( Country ) && NOT ISBLANK ( Category ),
+			        Country & IF ( CountryChange >= 0, " added $", " lost $" ) & FORMAT ( ABS ( CountryChange ) / 1000000, "0.00", "en-US" ) & "M; " & Category & IF ( CategoryChange >= 0, " added $", " lost $" ) & FORMAT ( ABS ( CategoryChange ) / 1000000, "0.00", "en-US" ) & "M."
+			    )
+		displayFolder: 7 Growth
+
+	measure 'Growth Subtitle Gain Color' = IF ( [Sales Change] >= 0, "#1f7a4d", "#b83220" )
+		displayFolder: 7 Growth
+
+	/// Second part of the Growth subtitle (biggest decliner), always red.
+	measure 'Growth Subtitle Loss' =
+			VAR Decliner = [Top Decliner]
+			RETURN IF ( NOT ISBLANK ( Decliner ), Decliner & " declined most." )
+		displayFolder: 7 Growth
+
+	measure 'Summary Subtitle' =
+			VAR SalesChange = [Sales YoY %]
+			VAR OrderChange = [Sales per Order YoY %]
+			VAR CurrentYear = SELECTEDVALUE ( 'Date'[Year] )
+			VAR Country = SELECTEDVALUE ( Customer[Country] )
+			RETURN
+			    IF ( NOT ISBLANK ( SalesChange ) && NOT ISBLANK ( OrderChange ) && NOT ISBLANK ( CurrentYear ),
+			        "Sales are " & IF ( SalesChange >= 0, "up ", "down " ) & FORMAT ( ABS ( SalesChange ), "0.0%", "en-US" ) & " on " & FORMAT ( CurrentYear - 1, "0" ) & IF ( NOT ISBLANK ( Country ), " in " & Country, " across all countries" ) & ". Sales per order " & IF ( OrderChange >= 0, "rose ", "fell " ) & FORMAT ( ABS ( OrderChange ), "0.0%", "en-US" ) & "."
+			    )
+		displayFolder: 7 Growth
+
+	/// Summary of the leading country and category changes and the largest product decline.
+	measure 'Growth Subtitle' =
+			VAR Country = [Top Country]
+			VAR Category = [Top Category]
+			VAR CountryChange = CALCULATE ( [Sales Change], KEEPFILTERS ( Customer[Country] = Country ) )
+			VAR CategoryChange = CALCULATE ( [Sales Change], KEEPFILTERS ( Product[Category] = Category ) )
+			VAR Decliner = [Top Decliner]
+			RETURN
+			    IF ( NOT ISBLANK ( Country ) && NOT ISBLANK ( Category ),
+			        Country & IF ( CountryChange >= 0, " added $", " lost $" ) & FORMAT ( ABS ( CountryChange ) / 1000000, "0.00", "en-US" ) & "M; " & Category & IF ( CategoryChange >= 0, " added $", " lost $" ) & FORMAT ( ABS ( CategoryChange ) / 1000000, "0.00", "en-US" ) & "M." & IF ( NOT ISBLANK ( Decliner ), " " & Decliner & " declined most.", "" )
+			    )
+		displayFolder: 7 Growth
+	/// Sales order number, for example SO43924. One order holds one or more sales lines. Use it to list orders, not to count them: the Orders measure counts orders.
+	column 'Order Number'
+		dataType: string
+		lineageTag: e73bad09-718f-4ae5-92c0-eec9705a1361
+		sourceLineageTag: order_number
+		summarizeBy: none
+		sourceColumn: order_number
+
+		annotation SummarizationSetBy = User
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0aa23675-5e5c-44cb-8248-3d87e4b628f9
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column customer_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d9c4af9a-bd2e-47c8-9754-f1b42ec5b67a
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = User
+
+	column order_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 74ab9dac-dc89-49d9-acdb-b4ed8b69f376
+		sourceLineageTag: order_date
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = User
+
+	column shipping_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: b70be055-427d-457d-85ba-b51271a0490a
+		sourceLineageTag: shipping_date
+		summarizeBy: none
+		sourceColumn: shipping_date
+
+		annotation SummarizationSetBy = User
+
+	column due_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 801864ed-51c6-415b-88c9-70e97399b6a7
+		sourceLineageTag: due_date
+		summarizeBy: none
+		sourceColumn: due_date
+
+		annotation SummarizationSetBy = User
+
+	column sales_amount
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 1454c898-e90b-4bf9-a8c9-6aef137cc0a0
+		sourceLineageTag: sales_amount
+		summarizeBy: none
+		sourceColumn: sales_amount
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 6378ac8d-5157-4cf9-958f-4d468775bc0d
+		sourceLineageTag: quantity
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column price
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 398db0ed-6a40-4406-8551-76067ce9a76e
+		sourceLineageTag: price
+		summarizeBy: none
+		sourceColumn: price
+
+		annotation SummarizationSetBy = User
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: gold
+			expressionSource: 'DirectLake - OneLake'
+

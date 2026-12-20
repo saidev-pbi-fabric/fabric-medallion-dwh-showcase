@@ -1,0 +1,12 @@
+<!-- Local explorer fixture. Requires installed dependencies. Run node e2e/r10-layout.mjs for checks. Expected: an in-memory explorer. -->
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Explorer check</title></head><body>
+<div id="explorer"></div>
+<script type="module">
+import shell from '/packages/frontend/src/explorer/shell.html?raw'
+import { startExplorer } from '/packages/frontend/src/explorer/main.ts'
+import { freeze } from '/packages/frontend/src/explorer/decisions.ts'
+const evidence = freeze({bike:'Mountain Bikes',addon:'Helmets',year:'2013',country:'All',windowDays:60})
+const entries = [{kind:'pin',id:1,country:'All',by:'Demo',role:'Category Manager',at:'2020-01-01T00:00:00Z',payload:{action:'Old proposal',expected:'Review',evidence}}]
+document.querySelector('#explorer').innerHTML = shell
+startExplorer({list:()=>entries,add:()=>{}})
+</script></body></html>

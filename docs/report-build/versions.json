@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-13",
+  "python": "3.14.7",
+  "node": "24.22.1",
+  "powerbi_report_author": "0.1.4",
+  "pbir_cli": "0.9.33",
+  "edge": "158.0.4370.61",
+  "power_bi_desktop": "unknown",
+  "power_bi_service": "unknown",
+  "pbir_schema": "unknown"
+}

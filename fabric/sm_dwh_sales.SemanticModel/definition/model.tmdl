@@ -1,0 +1,22 @@
+/// Sales performance review on the gold layer of wh_dwh_medallion (Direct Lake). Brief: docs/semantic/business_problem.md.
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DirectLake - OneLake"]
+
+ref table Sales
+ref table Customer
+ref table Product
+ref table Date
+ref table 'Age Band'
+ref table 'Basket Type'
+ref table 'Buyer Rank'
+

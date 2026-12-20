@@ -1,0 +1,143 @@
+{
+ "state": "default",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/growth?experience=power-bi",
+ "ready": true,
+ "reason": "",
+ "canvasBox": {
+  "x": 254,
+  "y": 124,
+  "width": 1112,
+  "height": 752
+ },
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Year",
+   "text": "Year"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Country",
+   "text": "Country"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Where sales growth came from",
+   "text": "Where sales growth came from"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "2013"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Summary navigation. Go to Summary",
+   "text": "Summary"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Growth navigation",
+   "text": "Growth"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "United States added $3.81M; Bikes added $9.51M."
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Road-250 Red- 48 declined most."
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Image",
+   "text": ""
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales change\n\n+$10.50M\n\nvs 2012 ▲ 179.8%"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Top country share of growth\n\n36.3%\n\nUnited States"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Top category share of growth\n\n90.6%\n\nBikes"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Products that declined\n\n18\n\nof 80 products compared"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales change by country, 2012 to 2013 Country changes and a total; blue adds ",
+   "text": "Sales change by country, 2012 to 2013\nCountry changes and a total; blue adds\n$0M\n+$2M\n+$4M\n+$6M\n+$8M\n+$10M\nAustralia\nCanada\nFrance\nGermany\nn/a\nUnitedKingdom\nUnitedStates\nTotal\n+$2.2M\n+$0.8M\n+$0.9M\n+$1.2M\n+$0.2M\n+$1.4M\n+$3.8M\n+$10.5M\nIncrease\nDecrease\nTotal"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Top movers: products that gained and lost the most Change in sales, 2012 to 2013 ",
+   "text": "Top movers: products that gained and lost the most\nChange in sales, 2012 to 2013\nMountain-200 Black- …\nMountain-200 Silver-…\nMountain-200 Black- …\nRoad-250 Red- 52\nRoad-250 Red- 44\nRoad-250 Red- 48\n▲ +$603K\n▲ +$595K\n▲ +$578K\n▼ -$322K\n▼ -$347K\n▼ -$388K"
+  }
+ ]
+}

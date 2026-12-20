@@ -1,0 +1,11 @@
+Layer B8c_v2-summary-fix2: 7 changed file(s), 7 visual(s)
+0. Plan first: PASS
+A. Scope: PASS
+B. Rules cited: PASS
+C. Lookups: PASS
+D. Validator: PASS
+E. No drift: PASS
+G. Lessons: FAIL
+   - fix_rounds is above 0: add a 'lessons' list of lesson ids, or 'none: <reason>'
+F. Fix rounds: 1 of 2
+LAYER B8c_v2-summary-fix2: FAIL

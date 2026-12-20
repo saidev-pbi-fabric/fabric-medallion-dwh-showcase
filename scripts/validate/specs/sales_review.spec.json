@@ -1,0 +1,57 @@
+{
+  "_comment": "Validation spec for the Sales Review report, Summary page. Expected numbers come from SQL on the gold warehouse (gold.fact_sales joined to gold.dim_customers), run 2026-12-13. Never edit a number here from memory: re-run the SQL in each check and paste the result.",
+  "report": { "name": "zz_test_layers", "id": "<ID>", "page": "summary" },
+  "windows": { "capture": [1366, 900], "clip": [1175, 700] },
+  "start": { "year": "2013", "country": "All" },
+  "slicers": { "year": { "index": 0 }, "country": { "index": 1 } },
+  "cards": [
+    { "id": "sales", "label": "Sales", "format": "money_millions" },
+    { "id": "orders", "label": "Orders", "format": "integer" },
+    { "id": "buyers", "label": "Buyers", "format": "integer" },
+    { "id": "per_order", "label": "Sales per Order", "format": "money_whole" }
+  ],
+  "states": [
+    {
+      "name": "2013 all countries",
+      "year": 2013,
+      "steps": [],
+      "expect_restatement": { "year": "2013", "country": "All" },
+      "sql": "SELECT SUM(sales_amount), COUNT(DISTINCT order_number), COUNT(DISTINCT customer_key) FROM gold.fact_sales WHERE YEAR(order_date) IN (2013, 2012) GROUP BY YEAR(order_date)",
+      "values": {
+        "sales": { "now": 16344878, "prior": 5842231 },
+        "orders": { "now": 21287, "prior": 3269 },
+        "buyers": { "now": 17427, "prior": 3255 },
+        "per_order": { "now": 767.833795274110, "prior": 1787.161517283572 }
+      }
+    },
+    {
+      "name": "2012 all countries",
+      "year": 2012,
+      "steps": [ { "slicer": "year", "click": ["2012", "2013"] } ],
+      "expect_restatement": { "year": "2012", "country": "All" },
+      "sql": "same query for years 2012 and 2011",
+      "values": {
+        "sales": { "now": 5842231, "prior": 7075088 },
+        "orders": { "now": 3269, "prior": 2216 },
+        "buyers": { "now": 3255, "prior": 2216 },
+        "per_order": { "now": 1787.161517283572, "prior": 3192.729241877256 }
+      }
+    },
+    {
+      "name": "2013 United States",
+      "year": 2013,
+      "steps": [
+        { "slicer": "year", "click": ["2013", "2012"] },
+        { "slicer": "country", "click": ["United States"] }
+      ],
+      "expect_restatement": { "year": "2013", "country": "United States" },
+      "sql": "same query for 2013 and 2012 with dim_customers.country = 'United States'",
+      "values": {
+        "sales": { "now": 5244944, "prior": 1434639 },
+        "orders": { "now": 7269, "prior": 865 },
+        "buyers": { "now": 6909, "prior": 864 },
+        "per_order": { "now": 721.549594167010, "prior": 1658.542196531791 }
+      }
+    }
+  ]
+}

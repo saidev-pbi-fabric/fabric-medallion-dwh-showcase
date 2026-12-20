@@ -1,0 +1,22 @@
+# Build 8c brief: second fix round for page 1 "Summary"
+
+Process: `docs/report-build/36_report_build_flow.md`. Record: `docs/report-build/layers/B8c_v2-summary-fix2.json` (committed alone: one Microsoft and one Data Goblin rule and one lookup for each visual, including the two visuals this round adds). Report: `fabric/rpt_sales_review.Report`, page `summary`. Read first: `docs/report-build/lessons/LESSONS.md` (all quick rules, especially 6, 7, 8, 20).
+TARGET picture (view it): `docs/proofs/html_v2/both_pages_check.png`, upper half. Current RENDER (view it): `docs/proofs/layers/B8b_v2-summary-fix/pbi/default_canvas.png`. Boxes and fields stay as in `docs/report-build/contract/report_spec_v2.json` page `summary`; colours and fonts as in `docs/mockups/tokens.json`. Keep every existing visual folder name and id (the two slicers keep `p1-year-slicer` and `p1-country-slicer`).
+
+Real project practice (Saidev, 2026-12-07): build and review as a real project would. Where the course simplifies, say so in the handoff.
+
+## What is already right (do not change)
+Cards with sparklines, the segmented navigator, slicers, the line chart colours and legend, the basket chart bars and legend, the accent underline.
+
+## Fix these 5 gaps. Do ALL, in order. Do not stop until every part is done.
+1. SUBTITLE: the heading text box does not show the live subtitle (the dynamic text run does not render). Remove that dynamic run from the heading text box (keep the finding title), and add a new visual `summary-subtitle`: a `cardVisual` at x 16, y 40, w 604, h 24 with NO border, no fill, showing only the measure `[Summary Subtitle]` (Sales table), 9 pt `#595959`, left aligned, label hidden, no callout padding clipping. If a card cannot show a text measure, use the closest route and say so.
+2. HEADER BAND: the header area is white only behind the title box. Add a new visual `summary-header-band`: a `shape` rectangle at x 0, y 0, w 1120, h 64, fill white `#ffffff`, no outline, lowest z-order (behind everything, including the accent line). Remove the white background from the heading text box so it matches.
+3. BASKET LABELS: the 100% stacked column shows no data labels in the render. In the target, the 2013 column shows 54% (Add-on only, blue) and 40% (Bike + add-on, dark). Turn labels on as percent of column total for the series "Bike + add-on" and "Add-on only", white text, 8 pt; no label on the series "Bike only". An earlier build (B6 and B7, see `docs/proofs/layers/B7_label-contrast`) got percent labels to render: look at how it set `labels` on this visual and reuse that route.
+4. CURRENCY: Sales card value must read `$16.34M` and Sales per Order `$768` (the render shows `16.34M` and `768` with no dollar sign): use a format string such as `$#,0.00,,"M"` and `$#,0`. The line chart value axis must read `$2.0M` (format `$0.0,,"M"`).
+5. Apply the lessons (explicit transparency and outline); card heights stay 116. Do NOT try to fix these two known limits, only record them in the handoff: month names on the line chart stay full and rotated (the Date table has no short month column, and a calculated column is not allowed in Direct Lake), and the change line has no arrow (the card has no arrow format).
+
+Follow the Microsoft `powerbi-report-cli` skill and cite the rules in the record. Do not use the `pbir` CLI. Run each lookup in the record exactly as written with `--out docs/report-build/layers/<out>`; do not edit those outputs, and do NOT edit the record file (lesson: the agent never edits its own check). Validate with `powerbi-report-author validate fabric/rpt_sales_review.Report`; then write the sha256 of every changed file into `validation.file_hashes` (path relative to the report folder; that field is the only part of the record you may write). Write nothing to the report after that.
+Handoff `docs/report-build/layers/B8c_v2-summary-fix2/HANDOFF.md`: for each of parts 1 to 4, done or closest version and why; the validator last line (quote the PASS line if it prints one).
+
+## Rules
+The two approved slicer height errors and any textbox height warning are the expected validator end state, not a reason to stop (lesson 20). Change only files in `allowed_paths`. Do NOT run the layer check and do NOT publish: Claude runs them. Do not add validator exceptions. Never run bare python or node. Do not commit. No employer or client names. Edge cannot start in your sandbox; Claude takes the screenshot.

@@ -1,0 +1,56 @@
+{
+  "layer": "01b_title-line",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 2,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-title-bar/*",
+    "definition/pages/summary/visuals/p1-title-bar-line/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-title-bar",
+      "source": "msft",
+      "file": "references/authoring/shape.md",
+      "quote": "Use `shape` for decorative, non-data elements such as dividers, accent lines, or colored bars."
+    },
+    {
+      "visual": "summary/p1-title-bar",
+      "source": "goblin",
+      "file": "pbi-report-design/references/page-titles.md",
+      "quote": "Same x, y across all pages"
+    },
+    {
+      "visual": "summary/p1-title-bar-line",
+      "source": "msft",
+      "file": "references/authoring/shape.md",
+      "quote": "Shapes respect small dimensions accurately"
+    },
+    {
+      "visual": "summary/p1-title-bar-line",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-title-bar",
+      "command": "powerbi-report-author formatting describe-object shape outline",
+      "out": "01b_title-line/shape-outline.json"
+    },
+    {
+      "visual": "summary/p1-title-bar-line",
+      "command": "powerbi-report-author formatting describe-object shape fill",
+      "out": "01b_title-line/shape-fill.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/visuals/p1-title-bar/visual.json": "80f2e41d8bd7abca7a21583d5113c368c9db31a5e5b8fe6eef8334b8c3242e1e",
+      "definition/pages/summary/visuals/p1-title-bar-line/visual.json": "9f514a48106dde478041b66fd21a6d7ae86daa16398f32f8927592c6933bb241"
+    }
+  },
+  "lessons": [
+    "L03"
+  ]
+}

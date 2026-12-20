@@ -1,0 +1,28 @@
+# Local and secret files
+.env
+*.local.json
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Downloaded source data (the pipeline gets it, the repo does not store it)
+data/raw/
+_course/
+
+# Archify working folders and run receipts
+.archify/
+docs/diagrams/*.archify.*.json
+docs/diagrams/.archify-delivery-*/
+
+# Build logs hold absolute paths: never commit
+docs/proofs/layers/*/codex_build.log
+
+# Working goal files written by goal_set.py (per-step state, not history)
+.goals/
+docs/proofs/fabric-decisions/run-*.png
+docs/proofs/fabric-decisions/probe.png
+docs/app/*.log
+docs/app/*.log.mode

@@ -1,0 +1,515 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "summary",
+  "displayName": "Summary",
+  "displayOption": "FitToWidth",
+  "height": 696,
+  "width": 1120,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#f7f7f8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#f7f7f8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "p1-year-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "p1-country-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-buyers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-order-value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-orders-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-buyers-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-order-value-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-basket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-year-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-sales-spark",
+      "target": "summary-country-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "p1-year-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "p1-country-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-buyers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-order-value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-sales-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-buyers-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-order-value-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-basket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-year-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-orders-spark",
+      "target": "summary-country-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "p1-year-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "p1-country-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-buyers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-order-value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-sales-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-orders-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-order-value-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-basket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-year-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-buyers-spark",
+      "target": "summary-country-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "p1-year-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "p1-country-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-buyers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-order-value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-sales-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-orders-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-buyers-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-basket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-year-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-order-value-spark",
+      "target": "summary-country-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "p1-year-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "p1-country-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-buyers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-order-value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-sales-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-orders-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-buyers-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-order-value-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-basket",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-year-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-monthly",
+      "target": "summary-country-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-heading",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "p1-year-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "p1-country-slicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-sales",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-buyers",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-order-value",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-sales-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-orders-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-buyers-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-order-value-spark",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-monthly",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-nav",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-year-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "summary-basket",
+      "target": "summary-country-label",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p1-year-slicer",
+      "target": "summary-basket",
+      "type": "NoFilter"
+    }
+  ]
+}

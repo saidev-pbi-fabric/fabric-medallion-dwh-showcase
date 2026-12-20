@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- What: page 2 (Growth, option B) in the locked palette H4 (cool slate greys, one ocean blue).
+     Prerequisites: none. How to run: open in Edge at 100% (or through human-review).
+     Expected: one page sketch. Shapes only, numbers are placeholders (x).
+     Colour roles: levels (start and end totals) light slate, increases ocean blue, decreases dark slate. -->
+<html lang="en"><head><meta charset="utf-8"><title>Page 2 in palette H4</title>
+<style>
+:root{--hi:#1d5fa8;--s1:#8a94a6;--s2:#4b5565;--tint:#eef3fa;--mut:#595959;--line:#d9d9dd;--up:#1f7a4d;--down:#b83220}
+body{font-family:"Segoe UI",sans-serif;background:#ececef;color:#17171c;margin:0;padding:16px 24px}
+h1{font-size:16pt;margin:0 0 4px}p.n{margin:0 0 8px;font-size:9.5pt;color:var(--mut);max-width:900px}
+.page{position:relative;width:1120px;height:630px;zoom:.9;background:#f7f7f8;border:1px solid var(--line)}
+.v{position:absolute;box-sizing:border-box;border:1px solid var(--line);background:#fff;padding:8px 10px;font-size:9pt;overflow:hidden}
+.t{font-weight:600;font-size:10pt;margin-bottom:2px}.m{color:var(--mut)}.up{color:var(--up);font-weight:600}.dn{color:var(--down);font-weight:600}
+.big{font-size:20pt;font-weight:700;margin:2px 0}
+.head{position:absolute;left:0;top:0;width:1120px;height:60px;background:#fff;border-bottom:3px solid var(--hi);box-sizing:border-box;padding:8px 16px}
+.head b{font-size:14pt}.head small{display:block;font-size:9pt;color:var(--mut);margin-top:2px}
+.pill{position:absolute;top:14px;background:var(--tint);border:1px solid var(--line);padding:5px 10px;font-size:9pt}
+.pill.off{background:#fff}.lab{position:absolute;top:2px;font-size:8pt;color:var(--mut)}
+.f1{fill:var(--s1)}.f2{fill:var(--s2)}.f3{fill:var(--hi)}
+</style></head><body>
+<h1>Page 2: Growth, in palette H4</h1>
+<p class="n">Light slate = levels, ocean blue = increases, dark slate = decreases. Same filters as page 1. Placeholders only.</p>
+<div class="page" data-container="Page 2 Growth, palette H4">
+ <div class="head"><b>Growth came from a few countries and categories</b><small>Live line: "[Country] added $ x, [Category] added $ x. Biggest decline: [Product]."</small>
+  <span class="pill off" style="left:640px">Summary</span><span class="pill" style="left:722px">Growth</span>
+  <span class="lab" style="left:850px">Year</span><span class="pill" style="left:850px;top:16px;width:100px">All</span><span class="lab" style="left:970px">Country</span><span class="pill" style="left:970px;top:16px;width:130px">All</span></div>
+ <div class="v" style="left:16px;top:72px;width:262px;height:90px"><span class="m">Sales change</span><div class="big">$ x</div><span class="up">&#9650; +x% vs 2012</span></div>
+ <div class="v" style="left:290px;top:72px;width:262px;height:90px"><span class="m">Top country share of growth</span><div class="big">x%</div><span class="m">[Country]</span></div>
+ <div class="v" style="left:564px;top:72px;width:262px;height:90px"><span class="m">Top category share of growth</span><div class="big">x%</div><span class="m">[Category]</span></div>
+ <div class="v" style="left:838px;top:72px;width:266px;height:90px"><span class="m">Products that declined</span><div class="big">x</div><span class="dn">&#9660; of x products</span></div>
+ <div class="v" style="left:16px;top:174px;width:560px;height:440px"><div class="t">Sales change by country, 2012 to 2013 (waterfall)</div><span class="m">Start and end are totals, blue adds, dark slate subtracts</span>
+  <svg width="540" height="370"><g><rect class="f1" x="10" y="250" width="60" height="110"/><rect class="f3" x="95" y="190" width="60" height="60"/><rect class="f3" x="180" y="150" width="60" height="40"/><rect class="f3" x="265" y="130" width="60" height="20"/><rect class="f2" x="350" y="130" width="60" height="28"/><rect class="f1" x="435" y="130" width="60" height="230"/></g>
+  <g font-size="11" fill="#595959"><text x="10" y="368">2012</text><text x="95" y="368">US</text><text x="180" y="368">UK</text><text x="265" y="368">DE</text><text x="350" y="368">FR</text><text x="435" y="368">2013</text></g>
+  <g font-size="11" font-weight="700" fill="#17171c"><text x="30" y="244">x</text><text x="115" y="184">+x</text><text x="200" y="144">+x</text><text x="285" y="124">+x</text><text x="370" y="124">-x</text><text x="455" y="124">x</text></g></svg></div>
+ <div class="v" style="left:588px;top:174px;width:516px;height:440px"><div class="t">Top movers: products that gained and lost the most</div><span class="m">Gainers in blue to the right, decliners in dark slate to the left</span>
+  <svg width="496" height="370"><line x1="250" y1="10" x2="250" y2="360" stroke="#d9d9dd"/>
+  <g font-size="11" fill="#17171c"><text x="0" y="40">Product 1</text><text x="0" y="82">Product 2</text><text x="0" y="124">Product 3</text><text x="0" y="166">Product 4</text><text x="0" y="208">Product 5</text><text x="0" y="250">Product 6</text></g>
+  <g><rect class="f3" x="251" y="26" width="190" height="20"/><rect class="f3" x="251" y="68" width="140" height="20"/><rect class="f3" x="251" y="110" width="90" height="20"/><rect class="f2" x="190" y="152" width="60" height="20"/><rect class="f2" x="150" y="194" width="100" height="20"/><rect class="f2" x="120" y="236" width="130" height="20"/></g>
+  <g font-size="11" font-weight="600" fill="#17171c"><text x="445" y="41">&#9650; +x%</text><text x="395" y="83">&#9650; +x%</text><text x="345" y="125">&#9650; +x%</text><text x="145" y="167">&#9660; -x%</text><text x="105" y="209">&#9660; -x%</text><text x="75" y="251">&#9660; -x%</text></g></svg></div>
+</div>
+</body></html>

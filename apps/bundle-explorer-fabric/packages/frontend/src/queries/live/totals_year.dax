@@ -1,0 +1,2 @@
+EVALUATE
+SUMMARIZECOLUMNS ( 'Date'[Year], "Sales", [Sales], "Orders", [Orders], "Buyers", [Buyers], "NewBuyers", [New Buyers] )

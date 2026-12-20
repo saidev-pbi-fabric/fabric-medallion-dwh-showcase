@@ -1,0 +1,12 @@
+Layer B9_v2-growth: 18 changed file(s), 16 visual(s)
+0. Plan first: PASS
+A. Scope: PASS
+B. Rules cited: PASS
+C. Lookups: PASS
+D. Validator: FAIL
+   - PBIR_SLICER_HEIGHT_BELOW_FLOOR: growth-country-slicer/visual.json: Dropdown slicer height 36px < 48px minimum (selector 32 + padding 8/8). Header or selector
+   - PBIR_SLICER_HEIGHT_BELOW_FLOOR: growth-year-slicer/visual.json: Dropdown slicer height 36px < 48px minimum (selector 32 + padding 8/8). Header or selector
+E. No drift: PASS
+G. Lessons: PASS
+F. Fix rounds: 1 of 2
+LAYER B9_v2-growth: FAIL

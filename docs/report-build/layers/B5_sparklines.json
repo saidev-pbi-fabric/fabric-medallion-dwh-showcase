@@ -1,0 +1,286 @@
+{
+  "layer": "B5_sparklines",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 1,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-sales-card/*",
+    "definition/pages/summary/visuals/p1-orders-card/*",
+    "definition/pages/summary/visuals/p1-buyers-card/*",
+    "definition/pages/summary/visuals/p1-sales-per-order-card/*",
+    "definition/pages/summary/visuals/p1-sales-spark/*",
+    "definition/pages/summary/visuals/p1-orders-spark/*",
+    "definition/pages/summary/visuals/p1-buyers-spark/*",
+    "definition/pages/summary/visuals/p1-sales-per-order-spark/*",
+    "definition/pages/summary/visuals/p1-sales-by-month-and-year/*",
+    "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/*",
+    "definition/pages/summary/visuals/p1-what-changed/*",
+    "definition/pages/summary/visuals/p1-what-changed-2/*",
+    "definition/pages/summary/visuals/p1-what-changed-3/*",
+    "definition/pages/summary/visuals/p1-what-changed-4/*",
+    "definition/pages/summary/page.json"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-sales-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-orders-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-orders-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-sales-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-sales-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-orders-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-orders-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-buyers-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-buyers-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-sales-per-order-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "source": "msft",
+      "file": "references/authoring/conditional-formatting.md",
+      "quote": "Input must be numeric; gradient stops must provide valid colors."
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "source": "goblin",
+      "file": "pbi-report-design/references/tables-and-matrices.md",
+      "quote": "Remove banded row shading (or use an extremely subtle tint, 2-3% opacity)"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout \u2014 Gap & Series Order"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-what-changed-2",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed-2",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-what-changed-3",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed-3",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-what-changed-4",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed-4",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-sales-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B5_sparklines/lookup-01.json"
+    },
+    {
+      "visual": "summary/p1-orders-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B5_sparklines/lookup-02.json"
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B5_sparklines/lookup-03.json"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B5_sparklines/lookup-04.json"
+    },
+    {
+      "visual": "summary/p1-sales-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B5_sparklines/lookup-05.json"
+    },
+    {
+      "visual": "summary/p1-orders-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B5_sparklines/lookup-06.json"
+    },
+    {
+      "visual": "summary/p1-buyers-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B5_sparklines/lookup-07.json"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B5_sparklines/lookup-08.json"
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "command": "powerbi-report-author formatting list-objects pivotTable",
+      "out": "B5_sparklines/lookup-09.json"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "command": "powerbi-report-author formatting list-objects hundredPercentStackedColumnChart",
+      "out": "B5_sparklines/lookup-10.json"
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B5_sparklines/lookup-11.json"
+    },
+    {
+      "visual": "summary/p1-what-changed-2",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B5_sparklines/lookup-12.json"
+    },
+    {
+      "visual": "summary/p1-what-changed-3",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B5_sparklines/lookup-13.json"
+    },
+    {
+      "visual": "summary/p1-what-changed-4",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B5_sparklines/lookup-14.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/page.json": "0d0dd469065b74c43e1828010b33d7d688305c05e8d30c39159a3dbfb9ddc2c7",
+      "definition/pages/summary/visuals/p1-sales-card/visual.json": "d2da1232c10b50038be026d955dcde9233a190636e11b4b9fd5a6efc47aeccef",
+      "definition/pages/summary/visuals/p1-orders-card/visual.json": "d1a4ea9ea1924ceb5f677ad8e47bba4278c4824bbaafc64c7cd9a2bc75af0150",
+      "definition/pages/summary/visuals/p1-buyers-card/visual.json": "a02fd684dedbe654f45e22ffd215cd73b4eeff8b9e5031b67d1c61930b38ddd8",
+      "definition/pages/summary/visuals/p1-sales-per-order-card/visual.json": "893c776817f8e8210c1b2d9a1bf6cd3bd4b56d42c9743341ef9038d3259fcc96",
+      "definition/pages/summary/visuals/p1-sales-spark/visual.json": "9cbd07f89e2ee8ea9d311fb6d8dbf5d9e48f58c9392a6fe50aabbe155a0eaf40",
+      "definition/pages/summary/visuals/p1-orders-spark/visual.json": "6783e741f3d85d7d371bc8ed4ecc0bc792a12dc7dc54557f22042164ce2f5ba5",
+      "definition/pages/summary/visuals/p1-buyers-spark/visual.json": "f94282677b1d82d47968144c48b21b928d6f06313199fbbfef037c38cf9a015b",
+      "definition/pages/summary/visuals/p1-sales-per-order-spark/visual.json": "dfdeebd3bf000b470769b7246aa09b70ad63489fa33a313fece3782f6f21276a",
+      "definition/pages/summary/visuals/p1-sales-by-month-and-year/visual.json": "045dbf424ae47a1f0261b802eac984d92cf99ed079534646d1415c6769040f32",
+      "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/visual.json": "5e23dde3594e04562f4da5573ca1bb0836c70a4e1769253038e8a947d2a74f07",
+      "definition/pages/summary/visuals/p1-what-changed/visual.json": "140e391a99b12906e9724386ffc263cda93c0c950e291976bf0d9908205d5e8f",
+      "definition/pages/summary/visuals/p1-what-changed-2/visual.json": "af5a23fa95787cf9e6c9dbb9a6188130e834db103e3b34284a9e2565e694fa14",
+      "definition/pages/summary/visuals/p1-what-changed-3/visual.json": "9a9de2f6ceda9a7f3318532bbd01882d03e12c0d39767d5b6a9edf84d960b686",
+      "definition/pages/summary/visuals/p1-what-changed-4/visual.json": "aef054149c6563726332348ac41c27f1e5312f08d257d24bd252df2ed01f1f79"
+    }
+  },
+  "lessons": [
+    "L21"
+  ]
+}

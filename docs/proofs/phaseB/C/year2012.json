@@ -1,0 +1,104 @@
+{
+ "state": "year2012",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi&filter=Date%2FYear%20eq%202012",
+ "ready": true,
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Filter Summary by year",
+   "text": "Year\nAll"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Filter Summary by country",
+   "text": "Country\nAll"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Summary, current page. Click here to follow",
+   "text": "Summary"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Growth page (pending)",
+   "text": "Growth"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Customers page (pending)",
+   "text": "Customers"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Sales 2013, compared with 2012",
+   "text": "Sales 2013\n\n--\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Orders 2013, compared with 2012",
+   "text": "Orders 2013\n\n--\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Buyers 2013, compared with 2012",
+   "text": "Buyers 2013\n\n--\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Sales per Order 2013, compared with 2012",
+   "text": "Sales per Order 2013\n\n--\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by Month and Year  Sales heatmap by month and year, 2011 through 2013",
+   "text": "Sales by Month and Year\nScroll up\nScroll down\nScroll left\nScroll right\nMonth Name\n2012\n \nTotal\nJanuary\n495,363\nAdditional Conditional Formatting\n495,363\nFebruary\n506,992\nAdditional Conditional Formatting\n506,992\nMarch\n373,478\nAdditional Conditional Formatting\n373,478\nApril\n400,324\nAdditional Conditional Formatting\n400,324\nMay\n358,866\nAdditional Conditional Formatting\n358,866\nJune\n555,142\nAdditional Conditional Formatting\n555,142\nJuly\n444,533\nAdditional Conditional Formatting\n444,533\nAugust\n523,887\nAdditional Conditional Formatting\n523,887\nSeptember\n486,149\nAdditional Conditional Formatting\n486,149\nOctober\n535,125\nAdditional Conditional Formatting\n535,125\nNovember\n537,918\nAdditional Conditional Formatting\n537,918\nDecember\n624,454\nAdditional Conditional Formatting\n624,454\nTotal\n5,842,231\n5,842,231"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket Orders by Year and Basket Type  Share of basket orders by year and basket type, 2011 through 2013",
+   "text": "Basket Orders by Year and Basket Type\n0%\n20%\n40%\n60%\n80%\n100%\nYear\nBasket Orders\n2012\n98.1%\nBike only\nBike + add-on"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Notes on bike prices, add-on orders and sales per order",
+   "text": "What changed\n\n\n\n\n2012: cheaper bike models.\n\nThe lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%.\n\n\n\n\nEnd of 2012: add-ons.\n\nAccessories and clothing first sold on 2012-12-28.\n\n\n\n\n2013: add-on only orders.\n\n11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on.\n\n\n\n\nSales per order fell\n\nFrom 1,787 to 768 because of these two changes. No product got cheaper from one year to the next."
+  }
+ ]
+}

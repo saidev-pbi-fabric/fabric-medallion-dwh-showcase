@@ -1,0 +1,371 @@
+{
+  "layer": "B8c_v2-summary-fix2",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 1,
+  "allowed_paths": [
+    "definition/pages/summary/*",
+    "definition/pages/summary/visuals/*",
+    "definition/pages/pages.json",
+    "definition/report.json",
+    "StaticResources/RegisteredResources/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-country-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers-part-02.md",
+      "quote": "Do not assume a fixed threshold"
+    },
+    {
+      "visual": "summary/p1-country-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers-part-02.md",
+      "quote": "Do not assume a fixed threshold"
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/summary-basket",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout \u2014 Gap & Series Order"
+    },
+    {
+      "visual": "summary/summary-basket",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "summary/summary-buyers",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/summary-buyers",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-buyers-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/summary-buyers-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-country-label",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/summary-country-label",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/summary-header-line",
+      "source": "msft",
+      "file": "references/authoring/shape.md",
+      "quote": "Basic Example (Rectangle Divider)"
+    },
+    {
+      "visual": "summary/summary-header-line",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/summary-heading",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/summary-heading",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/summary-monthly",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout \u2014 Gap & Series Order"
+    },
+    {
+      "visual": "summary/summary-monthly",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "summary/summary-nav",
+      "source": "msft",
+      "file": "references/authoring/button.md",
+      "quote": "a button does **not** scroll, shrink-to-fit, or wrap"
+    },
+    {
+      "visual": "summary/summary-nav",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/summary-nav-growth",
+      "source": "msft",
+      "file": "references/authoring/button.md",
+      "quote": "a button does **not** scroll, shrink-to-fit, or wrap"
+    },
+    {
+      "visual": "summary/summary-nav-growth",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/summary-order-value",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/summary-order-value",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-order-value-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/summary-order-value-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-orders",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/summary-orders",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-orders-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/summary-orders-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-sales",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/summary-sales",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-sales-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/summary-sales-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-year-label",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/summary-year-label",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/summary-subtitle",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/summary-subtitle",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/summary-header-band",
+      "source": "msft",
+      "file": "references/authoring/shape.md",
+      "quote": "Basic Example (Rectangle Divider)"
+    },
+    {
+      "visual": "summary/summary-header-band",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-country-slicer",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B8c_v2-summary-fix2/lookup-p1-country-slicer.json"
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B8c_v2-summary-fix2/lookup-p1-year-slicer.json"
+    },
+    {
+      "visual": "summary/summary-basket",
+      "command": "powerbi-report-author formatting list-objects hundredPercentStackedColumnChart",
+      "out": "B8c_v2-summary-fix2/lookup-summary-basket.json"
+    },
+    {
+      "visual": "summary/summary-buyers",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B8c_v2-summary-fix2/lookup-summary-buyers.json"
+    },
+    {
+      "visual": "summary/summary-buyers-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B8c_v2-summary-fix2/lookup-summary-buyers-spark.json"
+    },
+    {
+      "visual": "summary/summary-country-label",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B8c_v2-summary-fix2/lookup-summary-country-label.json"
+    },
+    {
+      "visual": "summary/summary-header-line",
+      "command": "powerbi-report-author formatting list-objects shape",
+      "out": "B8c_v2-summary-fix2/lookup-summary-header-line.json"
+    },
+    {
+      "visual": "summary/summary-heading",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B8c_v2-summary-fix2/lookup-summary-heading.json"
+    },
+    {
+      "visual": "summary/summary-monthly",
+      "command": "powerbi-report-author formatting list-objects lineChart",
+      "out": "B8c_v2-summary-fix2/lookup-summary-monthly.json"
+    },
+    {
+      "visual": "summary/summary-nav",
+      "command": "powerbi-report-author formatting list-objects actionButton",
+      "out": "B8c_v2-summary-fix2/lookup-summary-nav.json"
+    },
+    {
+      "visual": "summary/summary-nav-growth",
+      "command": "powerbi-report-author formatting list-objects actionButton",
+      "out": "B8c_v2-summary-fix2/lookup-summary-nav-growth.json"
+    },
+    {
+      "visual": "summary/summary-order-value",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B8c_v2-summary-fix2/lookup-summary-order-value.json"
+    },
+    {
+      "visual": "summary/summary-order-value-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B8c_v2-summary-fix2/lookup-summary-order-value-spark.json"
+    },
+    {
+      "visual": "summary/summary-orders",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B8c_v2-summary-fix2/lookup-summary-orders.json"
+    },
+    {
+      "visual": "summary/summary-orders-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B8c_v2-summary-fix2/lookup-summary-orders-spark.json"
+    },
+    {
+      "visual": "summary/summary-sales",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B8c_v2-summary-fix2/lookup-summary-sales.json"
+    },
+    {
+      "visual": "summary/summary-sales-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B8c_v2-summary-fix2/lookup-summary-sales-spark.json"
+    },
+    {
+      "visual": "summary/summary-year-label",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B8c_v2-summary-fix2/lookup-summary-year-label.json"
+    },
+    {
+      "visual": "summary/summary-subtitle",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B8c_v2-summary-fix2/lookup-summary-subtitle.json"
+    },
+    {
+      "visual": "summary/summary-header-band",
+      "command": "powerbi-report-author formatting list-objects shape",
+      "out": "B8c_v2-summary-fix2/lookup-summary-header-band.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/visuals/summary-heading/visual.json": "105b68d1a0eb74737b544bed92909a7fd485874bd796fb45fd37051017b2fc5d",
+      "definition/pages/summary/visuals/summary-header-band/visual.json": "860561fa24887afa620edcdaa91cbaf8b1206d6d477e526bdd12c4642d3a355b",
+      "definition/pages/summary/visuals/summary-subtitle/visual.json": "f0b93b71a94bb06f9416d83312c9ebe1801f3e0b44396ba71ce15461896c1a4c",
+      "definition/pages/summary/visuals/summary-basket/visual.json": "97e2a7f470b4c9367164eb6f3b7d9ec5fe35605940f0d5394d61495683b0c1a5",
+      "definition/pages/summary/visuals/summary-sales/visual.json": "079e8e20f85b7e712beadd94e2c53e4f0f45fd0d306823b1a632caffcf9cf03b",
+      "definition/pages/summary/visuals/summary-order-value/visual.json": "4d44a871ccbdc236ba04bc3678408fbf4c62439b965e3b6b0009276784c99f4e",
+      "definition/pages/summary/visuals/summary-monthly/visual.json": "e0fa7f4f2d1838487d27ac62d3a9c742d146c6d7a36f25aa6784900df381396e"
+    }
+  },
+  "lessons": [
+    "L12",
+    "L19"
+  ]
+}

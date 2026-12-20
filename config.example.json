@@ -1,0 +1,5 @@
+{
+  "workspace_id": "<fabric workspace id>",
+  "semantic_model_id": "<semantic model id>",
+  "workspace_name": "<expected workspace display name>"
+}

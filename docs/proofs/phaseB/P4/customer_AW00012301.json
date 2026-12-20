@@ -1,0 +1,96 @@
+{
+ "state": "customer_AW00012301",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/customer-detail?experience=power-bi&filter=Customer%2FCustomer_x0020_Number%20eq%20%27AW00012301%27",
+ "ready": true,
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Customer detail\nQ4: one customer, all orders",
+   "text": "Customer detail\n\nQ4: one customer, all orders"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Back . Click here to go back to the previous page in this report",
+   "text": "Back"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Customer Number\n\nAW00012301"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Country\n\nFrance"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders\n\n5"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales\n\n13,294"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "First order\n\n2011-05-10"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Last order\n\n2013-11-20"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Orders of this customer ",
+   "text": "Orders of this customer\nScroll up\nScroll down\nScroll left\nScroll right\nRow Selection\nOrder Number\nDate\n \nSales Lines\nSales\nSelect Row\nSO44623\n2011-05-10\n1\n3,578\nSelect Row\nSO51341\n2013-01-07\n4\n2,482\nSelect Row\nSO55811\n2013-04-06\n4\n2,493\nSelect Row\nSO57243\n2013-05-01\n2\n2,322\nSelect Row\nSO71190\n2013-11-20\n2\n2,419\nTotal\n \n13\n13,294"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by Order ",
+   "text": "Sales by Order\n0\n1,000\n2,000\n3,000\n4,000\nOrder Number\nSales\nSO44623\nSO51341\nSO55811\nSO57243\nSO71190\n3,578\n2,482\n2,493\n2,322\n2,419"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "How this page works\nDrill-through field: Customer[Customer Number]. Keep all filters is off, so the page shows one customer over all dates.\nHow a reader gets here: right-click a Customer Number on the Customers page, then choose Drill through, Customer detail.\nBack button: the Back button at the top right returns to the source page.\nWhy it matters (Q4): the example customer has 5 orders and is a repeat buyer. The sales figure 13,294 equals the largest customer total in the data (0.05% of all sales).",
+   "text": "How this page works\n\nDrill-through field: Customer[Customer Number]. Keep all filters is off, so the page shows one customer over all dates.\n\nHow a reader gets here: right-click a Customer Number on the Customers page, then choose Drill through, Customer detail.\n\nBack button: the Back button at the top right returns to the source page.\n\nWhy it matters (Q4): the example customer has 5 orders and is a repeat buyer. The sales figure 13,294 equals the largest customer total in the data (0.05% of all sales)."
+  }
+ ]
+}

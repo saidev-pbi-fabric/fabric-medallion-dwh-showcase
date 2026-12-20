@@ -1,0 +1,224 @@
+{
+  "layer": "B6_polish2",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 0,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-sales-spark/*",
+    "definition/pages/summary/visuals/p1-orders-spark/*",
+    "definition/pages/summary/visuals/p1-buyers-spark/*",
+    "definition/pages/summary/visuals/p1-sales-per-order-spark/*",
+    "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/*",
+    "definition/pages/summary/visuals/p1-title/*",
+    "definition/pages/summary/visuals/p1-subtitle/*",
+    "definition/pages/summary/visuals/p1-year-slicer/*",
+    "definition/pages/summary/visuals/p1-country-slicer/*",
+    "definition/pages/summary/visuals/p1-year-label/*",
+    "definition/pages/summary/visuals/p1-country-label/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-sales-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-sales-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-orders-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-orders-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-buyers-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-buyers-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-sales-per-order-spark",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-spark",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout — Gap & Series Order"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "summary/p1-title",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-title",
+      "source": "goblin",
+      "file": "pbi-report-design/references/page-titles.md",
+      "quote": "Clearly describe page purpose, spell out abbreviations"
+    },
+    {
+      "visual": "summary/p1-subtitle",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-subtitle",
+      "source": "goblin",
+      "file": "pbi-report-design/references/page-titles.md",
+      "quote": "Clearly describe page purpose, spell out abbreviations"
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers.md",
+      "quote": "To make it a dropdown slicer, set it to 'Dropdown'."
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-country-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers.md",
+      "quote": "To make it a dropdown slicer, set it to 'Dropdown'."
+    },
+    {
+      "visual": "summary/p1-country-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-year-label",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-year-label",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-country-label",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-country-label",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-sales-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B6_polish2/lookup-01.json"
+    },
+    {
+      "visual": "summary/p1-orders-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B6_polish2/lookup-02.json"
+    },
+    {
+      "visual": "summary/p1-buyers-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B6_polish2/lookup-03.json"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-spark",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B6_polish2/lookup-04.json"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "command": "powerbi-report-author formatting list-objects hundredPercentStackedColumnChart",
+      "out": "B6_polish2/lookup-05.json"
+    },
+    {
+      "visual": "summary/p1-title",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B6_polish2/lookup-06.json"
+    },
+    {
+      "visual": "summary/p1-subtitle",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B6_polish2/lookup-07.json"
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B6_polish2/lookup-08.json"
+    },
+    {
+      "visual": "summary/p1-country-slicer",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B6_polish2/lookup-09.json"
+    },
+    {
+      "visual": "summary/p1-year-label",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B6_polish2/lookup-10.json"
+    },
+    {
+      "visual": "summary/p1-country-label",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B6_polish2/lookup-11.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/visuals/p1-sales-spark/visual.json": "23813d9afb23a3ba4343c06af12cb76f9b42b7345adcc6ce573273c43ec60703",
+      "definition/pages/summary/visuals/p1-orders-spark/visual.json": "af6514feb77fd7cd36bfcc72a43e818a08c5a1a1fa7893d6eb7c9d659b47311d",
+      "definition/pages/summary/visuals/p1-buyers-spark/visual.json": "31815fd5c37bf73c6f44e7893e901e640f95ad1c527f767f5096cd550ad15b7f",
+      "definition/pages/summary/visuals/p1-sales-per-order-spark/visual.json": "975beaa994c4eb4588d19d014638944182e7ff9ddf58696e1b47d7a64505d0a4",
+      "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/visual.json": "a33bb9757e5bce7e90235dbb7a0de6bf206760b839f4832f7baa819c25520f24",
+      "definition/pages/summary/visuals/p1-title/visual.json": "2c9195158b7e11fa1e85b1bbe61b43dfd416be1c99ebd5e68c47a1a2dd5a1bc6",
+      "definition/pages/summary/visuals/p1-subtitle/visual.json": "b4b25143be39676a4aa744554545f67be1ea7d3b488e82fce4eacba481d287b9",
+      "definition/pages/summary/visuals/p1-year-slicer/visual.json": "eb403f4663e437ce45e76c5d491e843ffa9028feace26921450bb69ea868d675",
+      "definition/pages/summary/visuals/p1-country-slicer/visual.json": "1da77de445c8d3506adef99025ed7e8eac2e81f95ee9afbae63eab27ef891dd0",
+      "definition/pages/summary/visuals/p1-year-label/visual.json": "2e4df60f726ec32f72493104a2667237ac0e38ccf0bff3b79278b5301f9661f5",
+      "definition/pages/summary/visuals/p1-country-label/visual.json": "e530d63e76d59dd8b7e3360ca168aaf5b9b34241fbed5118e358624cfc328af3"
+    }
+  }
+}

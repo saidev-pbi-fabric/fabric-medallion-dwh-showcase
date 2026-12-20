@@ -1,0 +1,845 @@
+{
+  "pages": [
+    {
+      "id": "summary",
+      "width": 1120,
+      "height": 630,
+      "visuals": [
+        {
+          "id": "summary-heading",
+          "type": "textbox",
+          "x": 16,
+          "y": 16,
+          "w": 604,
+          "h": 44,
+          "z": 1,
+          "fields": "[summary subtitle]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "summary-heading",
+          "tab": "1",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 14.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-nav",
+          "type": "actionButton",
+          "x": 636,
+          "y": 24,
+          "w": 176,
+          "h": 36,
+          "z": 1,
+          "fields": "None",
+          "filters": "None",
+          "interactions": "Navigate to Summary or Growth",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "summary-nav",
+          "tab": "2",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#eef3fa",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-year",
+          "type": "slicer",
+          "x": 828,
+          "y": 24,
+          "w": 116,
+          "h": 36,
+          "z": 1,
+          "fields": "Date[Year]",
+          "filters": "None",
+          "interactions": "Filter and sync both pages",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "summary-year",
+          "tab": "3",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-country",
+          "type": "slicer",
+          "x": 960,
+          "y": 24,
+          "w": 144,
+          "h": 36,
+          "z": 1,
+          "fields": "Customer[Country]",
+          "filters": "None",
+          "interactions": "Filter and sync both pages",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "summary-country",
+          "tab": "4",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-sales",
+          "type": "cardVisual",
+          "x": 16,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Sales]; [Sales YoY %]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Sales]; [Sales YoY %]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "summary-sales",
+          "tab": "5",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1f7a4d",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-orders",
+          "type": "cardVisual",
+          "x": 292,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Orders]; [Orders YoY %]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Orders]; [Orders YoY %]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "summary-orders",
+          "tab": "6",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1f7a4d",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-buyers",
+          "type": "cardVisual",
+          "x": 568,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Buyers]; [Buyers YoY %]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Buyers]; [Buyers YoY %]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "summary-buyers",
+          "tab": "7",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1f7a4d",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-order-value",
+          "type": "cardVisual",
+          "x": 844,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Sales per Order]; [Sales per Order YoY %]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Sales per Order]; [Sales per Order YoY %]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "summary-order-value",
+          "tab": "8",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#b83220",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-sales-spark",
+          "type": "areaChart",
+          "x": 152,
+          "y": 100,
+          "w": 116,
+          "h": 52,
+          "z": 2,
+          "fields": "Date[Month Start]; [Sales]",
+          "filters": "Date[Year] = 2013; same filters as card",
+          "interactions": "none, does not filter other visuals",
+          "tooltips": "Month and Sales",
+          "formats": "Accent line and light fill; no axes or labels; independent vertical scale",
+          "alt": "Monthly Sales, January to December 2013",
+          "tab": "none",
+          "states": "Empty: no data; zero: baseline; filtered: show selection",
+          "sort": "Month ascending",
+          "null": "gap; do not interpolate",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-orders-spark",
+          "type": "areaChart",
+          "x": 428,
+          "y": 100,
+          "w": 116,
+          "h": 52,
+          "z": 2,
+          "fields": "Date[Month Start]; [Orders]",
+          "filters": "Date[Year] = 2013; same filters as card",
+          "interactions": "none, does not filter other visuals",
+          "tooltips": "Month and Orders",
+          "formats": "Accent line and light fill; no axes or labels; independent vertical scale",
+          "alt": "Monthly Orders, January to December 2013",
+          "tab": "none",
+          "states": "Empty: no data; zero: baseline; filtered: show selection",
+          "sort": "Month ascending",
+          "null": "gap; do not interpolate",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-buyers-spark",
+          "type": "areaChart",
+          "x": 704,
+          "y": 100,
+          "w": 116,
+          "h": 52,
+          "z": 2,
+          "fields": "Date[Month Start]; [Buyers]",
+          "filters": "Date[Year] = 2013; same filters as card",
+          "interactions": "none, does not filter other visuals",
+          "tooltips": "Month and Buyers",
+          "formats": "Accent line and light fill; no axes or labels; independent vertical scale",
+          "alt": "Monthly Buyers, January to December 2013",
+          "tab": "none",
+          "states": "Empty: no data; zero: baseline; filtered: show selection",
+          "sort": "Month ascending",
+          "null": "gap; do not interpolate",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-order-value-spark",
+          "type": "areaChart",
+          "x": 976,
+          "y": 100,
+          "w": 116,
+          "h": 52,
+          "z": 2,
+          "fields": "Date[Month Start]; [Sales per Order]",
+          "filters": "Date[Year] = 2013; same filters as card",
+          "interactions": "none, does not filter other visuals",
+          "tooltips": "Month and Sales per Order",
+          "formats": "Accent line and light fill; no axes or labels; independent vertical scale",
+          "alt": "Monthly Sales per Order, January to December 2013",
+          "tab": "none",
+          "states": "Empty: no data; zero: baseline; filtered: show selection",
+          "sort": "Month ascending",
+          "null": "gap; do not interpolate",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-monthly",
+          "type": "lineChart",
+          "x": 16,
+          "y": 208,
+          "w": 536,
+          "h": 404,
+          "z": 1,
+          "fields": "Date[Year]; Date[Month Name]; [Sales]",
+          "filters": "Years 2011 to 2013",
+          "interactions": "Cross-filter off",
+          "tooltips": "Year, month, sales",
+          "formats": "None",
+          "alt": "summary-monthly",
+          "tab": "9",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "Month chronological",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#4b5565",
+            "#595959",
+            "#8a94a6",
+            "#d9d9dd",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 10.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "summary-basket",
+          "type": "hundredPercentStackedColumnChart",
+          "x": 568,
+          "y": 208,
+          "w": 536,
+          "h": 404,
+          "z": 1,
+          "fields": "Date[Year]; Basket Type[Basket Type]; [Orders]",
+          "filters": "Years 2011 to 2013",
+          "interactions": "Off",
+          "tooltips": "Year, basket type, orders, share",
+          "formats": "None",
+          "alt": "summary-basket",
+          "tab": "10",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "Year ascending",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#4b5565",
+            "#595959",
+            "#8a94a6",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 10.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "width": 1120,
+      "height": 630,
+      "visuals": [
+        {
+          "id": "growth-heading",
+          "type": "textbox",
+          "x": 16,
+          "y": 16,
+          "w": 604,
+          "h": 44,
+          "z": 1,
+          "fields": "[growth subtitle]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "growth-heading",
+          "tab": "1",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 14.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-nav",
+          "type": "actionButton",
+          "x": 636,
+          "y": 24,
+          "w": 176,
+          "h": 36,
+          "z": 1,
+          "fields": "None",
+          "filters": "None",
+          "interactions": "Navigate to Summary or Growth",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "growth-nav",
+          "tab": "2",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#eef3fa",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-year",
+          "type": "slicer",
+          "x": 828,
+          "y": 24,
+          "w": 116,
+          "h": 36,
+          "z": 1,
+          "fields": "Date[Year]",
+          "filters": "None",
+          "interactions": "Filter and sync both pages",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "growth-year",
+          "tab": "3",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-country-slicer",
+          "type": "slicer",
+          "x": 960,
+          "y": 24,
+          "w": 144,
+          "h": 36,
+          "z": 1,
+          "fields": "Customer[Country]",
+          "filters": "None",
+          "interactions": "Filter and sync both pages",
+          "tooltips": "None",
+          "formats": "None",
+          "alt": "growth-country-slicer",
+          "tab": "4",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-change",
+          "type": "cardVisual",
+          "x": 16,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Sales change]; [Sales YoY %]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Sales change]; [Sales YoY %]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "growth-change",
+          "tab": "5",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1f7a4d",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-country-card",
+          "type": "cardVisual",
+          "x": 292,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Top country share of growth]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Top country share of growth]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "growth-country-card",
+          "tab": "6",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-category",
+          "type": "cardVisual",
+          "x": 568,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Top category share of growth]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Top category share of growth]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "growth-category",
+          "tab": "7",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-products",
+          "type": "cardVisual",
+          "x": 844,
+          "y": 76,
+          "w": 260,
+          "h": 116,
+          "z": 1,
+          "fields": "[Products that declined]",
+          "filters": "None",
+          "interactions": "Off",
+          "tooltips": "[Products that declined]",
+          "formats": "Currency, count or percentage as shown",
+          "alt": "growth-products",
+          "tab": "8",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "None",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#595959",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 21.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-waterfall",
+          "type": "waterfallChart",
+          "x": 16,
+          "y": 208,
+          "w": 536,
+          "h": 404,
+          "z": 1,
+          "fields": "Customer[Country]; [Sales change]",
+          "filters": "Compare 2012 and 2013",
+          "interactions": "Off",
+          "tooltips": "Country, sales change",
+          "formats": "None",
+          "alt": "growth-waterfall",
+          "tab": "9",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "Change descending",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#595959",
+            "#8a94a6",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 10.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        },
+        {
+          "id": "growth-movers",
+          "type": "barChart",
+          "x": 568,
+          "y": 208,
+          "w": 536,
+          "h": 404,
+          "z": 1,
+          "fields": "Product[Product Name]; [Product sales change]",
+          "filters": "Top 3 gainers and top 3 decliners",
+          "interactions": "Off",
+          "tooltips": "Product, sales in 2012, sales in 2013, change",
+          "formats": "None",
+          "alt": "growth-movers",
+          "tab": "10",
+          "states": "Empty: no data; zero: 0; filtered: show selection",
+          "sort": "Change descending within each group",
+          "null": "n/a",
+          "colours": [
+            "#17171c",
+            "#1d5fa8",
+            "#1f7a4d",
+            "#4b5565",
+            "#595959",
+            "#b83220",
+            "#d9d9dd",
+            "#ffffff"
+          ],
+          "fonts": [
+            {
+              "family": "Segoe UI",
+              "size_pt": 10.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 8.0
+            },
+            {
+              "family": "Segoe UI",
+              "size_pt": 9.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

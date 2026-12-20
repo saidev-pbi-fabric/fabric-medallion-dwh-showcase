@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Step 3: Bronze data flow (pipeline pl_dwh_full_load)",
+    "output": "docs/diagrams/bronze-data-flow.archify.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    { "label": "Source" },
+    { "label": "Pipeline" },
+    { "label": "Landing" },
+    { "label": "Procedures" },
+    { "label": "Warehouse" }
+  ],
+  "nodes": [
+    { "id": "github", "type": "external", "label": "Course GitHub", "sublabel": "6 CSV files, fixed commit", "stage": 0, "row": 1, "tag": "CRM + ERP" },
+    { "id": "config", "type": "database", "label": "load_config", "sublabel": "audit schema, 6 rows", "stage": 1, "row": 0, "tag": "Lookup" },
+    { "id": "foreach", "type": "cloud", "label": "ForEach + Copy", "sublabel": "one file at a time", "stage": 1, "row": 1, "tag": "HTTP, binary" },
+    { "id": "landing", "type": "database", "label": "lh_dwh_landing", "sublabel": "Files/landing/source/UTC date", "stage": 2, "row": 1, "tag": "history kept" },
+    { "id": "load", "type": "backend", "label": "load_bronze", "sublabel": "truncate + COPY INTO", "stage": 3, "row": 1, "tag": "run_id, run_date" },
+    { "id": "check", "type": "backend", "label": "check_bronze", "sublabel": "counts only, never stops", "stage": 3, "row": 2, "tag": "run_id" },
+    { "id": "log", "type": "database", "label": "bronze_load_log", "sublabel": "audit schema, one row per file", "stage": 4, "row": 0, "tag": "history" },
+    { "id": "bronze", "type": "database", "label": "6 bronze tables", "sublabel": "latest load only", "stage": 4, "row": 1, "tag": "raw copy" },
+    { "id": "dq", "type": "database", "label": "audit.dq_results", "sublabel": "6 warning counts per run", "stage": 4, "row": 2, "tag": "warnings" }
+  ],
+  "flows": [
+    { "id": "f1", "from": "github", "to": "foreach", "label": "CSV over HTTP", "variant": "emphasis" },
+    { "id": "f2", "from": "config", "to": "foreach", "label": "active files", "variant": "default" },
+    { "id": "f3", "from": "foreach", "to": "landing", "label": "copy as is", "variant": "emphasis" },
+    { "id": "f4", "from": "landing", "to": "load", "label": "read CSV", "variant": "emphasis" },
+    { "id": "f5", "from": "load", "to": "bronze", "label": "empty, then load", "variant": "emphasis" },
+    { "id": "f6", "from": "load", "to": "log", "label": "log each file", "variant": "dashed" },
+    { "id": "f7", "from": "load", "to": "check", "label": "after load succeeds", "variant": "default" },
+    { "id": "f8", "from": "check", "to": "dq", "label": "warning counts", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Run order", "items": [
+      "Lookup reads the active files from audit.load_config",
+      "ForEach copies each file from GitHub to a UTC-dated Lakehouse folder",
+      "Then load_bronze fills the bronze tables, and check_bronze counts the bad rows"
+    ] },
+    { "dot": "violet", "title": "What each run keeps", "items": [
+      "Lakehouse: raw files stay in one folder per UTC date (a rerun on the same day overwrites them)",
+      "Bronze tables: the latest load only, because each table is emptied first",
+      "Audit tables: one set of rows for each run number"
+    ] },
+    { "dot": "rose", "title": "Proof (2026-12-06)", "items": [
+      "Two runs: bronze row counts equal the CSV row counts both times",
+      "Load log: 6 rows for each run, all succeeded",
+      "Warnings: 11, 4, 2, 200, 19 and 20 for each run, as in the profile"
+    ] }
+  ]
+}

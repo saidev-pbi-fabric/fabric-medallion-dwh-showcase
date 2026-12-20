@@ -1,0 +1,7 @@
+RESULT A forged owner (owner_id is someone else) REFUSED | http 200 | Could not insert row with given values.
+RESULT B forged role (Sales Lead creates a pin) REFUSED | http 200 | Could not insert row with given values.
+RESULT C forged role (Analyst approves) REFUSED | http 200 | Could not insert row with given values.
+RESULT D control: valid comment by Analyst ACCEPTED | http 200 | row returned
+RESULT E update own row (change who it belongs to) REFUSED | http 200 | The field `updateDecision` does not exist on the type `Mutation`.
+RESULT F update own row (change the text) REFUSED | http 200 | The field `updateDecision` does not exist on the type `Mutation`.
+RESULT G delete own row REFUSED | http 200 | The field `deleteDecision` does not exist on the type `Mutation`.

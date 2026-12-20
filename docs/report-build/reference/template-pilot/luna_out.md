@@ -1,0 +1,3 @@
+bar-chart | bar-charts/bar-chart | https://raw.githubusercontent.com/data-goblin/powerbi-macguyver-toolbox/main/bar-charts/bar-chart/bar-chart.png | LINK_OK
+line-chart | line-charts/line-chart | https://raw.githubusercontent.com/data-goblin/powerbi-macguyver-toolbox/main/line-charts/line-chart/line-chart.png | LINK_OK
+kpi-sparkline-trend | kpi-cards/kpi-sparkline-trend | https://raw.githubusercontent.com/data-goblin/powerbi-macguyver-toolbox/main/kpi-cards/kpi-sparkline-trend/kpi-sparkline-trend.png | LINK_OK

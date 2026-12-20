@@ -1,0 +1,21 @@
+{
+  "name": "Mockup v2",
+  "dataColors": [
+    "#1d5fa8",
+    "#4b5565",
+    "#8a94a6"
+  ],
+  "background": "#ffffff",
+  "foreground": "#17171c",
+  "tableAccent": "#1d5fa8",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14
+    }
+  }
+}

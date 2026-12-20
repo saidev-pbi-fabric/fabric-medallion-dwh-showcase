@@ -1,0 +1,140 @@
+{
+  "layer": "B1_top-area",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 2,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-nav-summary/*",
+    "definition/pages/summary/visuals/p1-nav-growth/*",
+    "definition/pages/summary/visuals/p1-nav-customers/*",
+    "definition/pages/summary/visuals/p1-year-slicer/*",
+    "definition/pages/summary/visuals/p1-country-slicer/*",
+    "definition/pages/summary/visuals/p1-sales-card/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-nav-summary",
+      "source": "msft",
+      "file": "references/authoring/button.md",
+      "quote": "a button does **not** scroll, shrink-to-fit, or wrap"
+    },
+    {
+      "visual": "summary/p1-nav-summary",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-nav-growth",
+      "source": "msft",
+      "file": "references/authoring/button-part-02.md",
+      "quote": "Entry 2 (with state selector):** Styling properties"
+    },
+    {
+      "visual": "summary/p1-nav-growth",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/p1-nav-customers",
+      "source": "msft",
+      "file": "references/authoring/button-part-02.md",
+      "quote": "Entry 1 (no selector):** Toggle properties (`show`)"
+    },
+    {
+      "visual": "summary/p1-nav-customers",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers.md",
+      "quote": "To make it a dropdown slicer, set it to 'Dropdown'."
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/p1-country-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers.md",
+      "quote": "ONLY \"Values\" allowed under queryState and \"Values\" only allow Column/Hierarchy Expressions."
+    },
+    {
+      "visual": "summary/p1-country-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Add sparkline or trend indicator"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-nav-summary",
+      "command": "powerbi-report-author catalog describe actionButton",
+      "out": "B1_top-area/button-catalog.json"
+    },
+    {
+      "visual": "summary/p1-nav-growth",
+      "command": "powerbi-report-author formatting list-objects actionButton",
+      "out": "B1_top-area/button-objects.json"
+    },
+    {
+      "visual": "summary/p1-nav-customers",
+      "command": "powerbi-report-author formatting describe-object actionButton text",
+      "out": "B1_top-area/button-text.json"
+    },
+    {
+      "visual": "summary/p1-year-slicer",
+      "command": "powerbi-report-author catalog describe slicer",
+      "out": "B1_top-area/slicer-catalog.json"
+    },
+    {
+      "visual": "summary/p1-country-slicer",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B1_top-area/slicer-objects.json"
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "command": "powerbi-report-author catalog describe cardVisual",
+      "out": "B1_top-area/card-catalog.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/visuals/p1-year-slicer/visual.json": "d5b78c60eb865e4c3aed463af116cbf5e6d45315832c00f3923bc116526d99f5",
+      "definition/pages/summary/visuals/p1-nav-customers/visual.json": "9ffe2a44fab2480c37375dea14cff65038ba550a854557913c7e40d5a438195e",
+      "definition/pages/summary/visuals/p1-nav-summary/visual.json": "d885101754b6f9832cf3bed7fc0ef40bbffe0b4af335fbae16bc3d5784efb4de",
+      "definition/pages/summary/visuals/p1-nav-growth/visual.json": "dd765d520061b313f35b586ec6ae943b5661ffab8499bd6b482348b0be7678ca",
+      "definition/pages/summary/visuals/p1-sales-card/visual.json": "9b05843ff0c724b1e9ca2180cc8d1e97d5428a93054d61f16d600312304d5428",
+      "definition/pages/summary/visuals/p1-country-slicer/visual.json": "5c54b4a904b1909ed469c2074d83454d0cc4773c7860ac2f87dbc5aa59f1d6c7"
+    }
+  },
+  "lessons": [
+    "L04",
+    "L08",
+    "L09"
+  ]
+}

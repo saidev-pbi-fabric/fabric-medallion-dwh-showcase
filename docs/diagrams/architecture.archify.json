@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Phase 1: Course Data Warehouse in Microsoft Fabric",
+    "output": "docs/diagrams/architecture.archify.html",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "failure stops the run"
+        }
+      }
+    },
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    {
+      "label": "Source and ingest"
+    },
+    {
+      "label": "Bronze"
+    },
+    {
+      "label": "Silver"
+    },
+    {
+      "label": "Gold"
+    },
+    {
+      "label": "Model and apps"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "github",
+      "type": "external",
+      "label": "Course GitHub",
+      "sublabel": "6 CSV files",
+      "stage": 0,
+      "row": 0,
+      "tag": "CRM + ERP"
+    },
+    {
+      "id": "pipeline",
+      "type": "cloud",
+      "label": "Pipeline",
+      "sublabel": "runs every step daily",
+      "stage": 0,
+      "row": 1,
+      "tag": "orchestrator"
+    },
+    {
+      "id": "landing",
+      "type": "database",
+      "label": "Landing",
+      "sublabel": "lh_dwh_landing",
+      "stage": 0,
+      "row": 2,
+      "tag": "Files"
+    },
+    {
+      "id": "bronze",
+      "type": "database",
+      "label": "Bronze tables",
+      "sublabel": "raw copy",
+      "stage": 1,
+      "row": 0,
+      "tag": "COPY INTO"
+    },
+    {
+      "id": "silver",
+      "type": "database",
+      "label": "Silver tables",
+      "sublabel": "course rules",
+      "stage": 2,
+      "row": 0,
+      "tag": "cleaned"
+    },
+    {
+      "id": "gold",
+      "type": "database",
+      "label": "Gold tables",
+      "sublabel": "star schema",
+      "stage": 3,
+      "row": 0,
+      "tag": "dims + fact"
+    },
+    {
+      "id": "chk_bronze",
+      "type": "backend",
+      "label": "Bronze checks",
+      "sublabel": "log only",
+      "stage": 1,
+      "row": 1,
+      "tag": "warning"
+    },
+    {
+      "id": "chk_silver",
+      "type": "security",
+      "label": "Silver checks",
+      "sublabel": "stop on fail",
+      "stage": 2,
+      "row": 1,
+      "tag": "critical"
+    },
+    {
+      "id": "chk_gold",
+      "type": "security",
+      "label": "Gold checks",
+      "sublabel": "stop on fail",
+      "stage": 3,
+      "row": 1,
+      "tag": "critical"
+    },
+    {
+      "id": "audit",
+      "type": "database",
+      "label": "audit.dq_results",
+      "sublabel": "every check result",
+      "stage": 2,
+      "row": 2,
+      "tag": "audit"
+    },
+    {
+      "id": "alert",
+      "type": "external",
+      "label": "Alert",
+      "sublabel": "failure only",
+      "stage": 3,
+      "row": 2,
+      "tag": "Teams + email"
+    },
+    {
+      "id": "model",
+      "type": "database",
+      "label": "Semantic model",
+      "sublabel": "reads gold, Direct Lake",
+      "stage": 4,
+      "row": 1,
+      "tag": "Direct Lake"
+    },
+    {
+      "id": "report",
+      "type": "external",
+      "label": "Report",
+      "sublabel": "Sales Review",
+      "stage": 4,
+      "row": 0,
+      "tag": "Power BI"
+    },
+    {
+      "id": "app",
+      "type": "cloud",
+      "label": "Fabric app",
+      "sublabel": "reads the model live",
+      "stage": 4,
+      "row": 2,
+      "tag": "Rayfin"
+    },
+    {
+      "id": "decisions",
+      "type": "database",
+      "label": "SQL database",
+      "sublabel": "saved decisions",
+      "stage": 4,
+      "row": 3,
+      "tag": "new rows"
+    }
+  ],
+  "flows": [
+    {
+      "id": "f1",
+      "from": "github",
+      "to": "pipeline",
+      "label": "CSV over HTTP",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f2",
+      "from": "pipeline",
+      "to": "landing",
+      "label": "copy files",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f3",
+      "from": "landing",
+      "to": "bronze",
+      "label": "load_bronze",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f4",
+      "from": "bronze",
+      "to": "chk_bronze",
+      "label": "check",
+      "variant": "default"
+    },
+    {
+      "id": "f5",
+      "from": "chk_bronze",
+      "to": "silver",
+      "label": "load_silver",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f6",
+      "from": "silver",
+      "to": "chk_silver",
+      "label": "check",
+      "variant": "default"
+    },
+    {
+      "id": "f7",
+      "from": "chk_silver",
+      "to": "gold",
+      "label": "pass: load_gold",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f8",
+      "from": "gold",
+      "to": "chk_gold",
+      "label": "check",
+      "variant": "default"
+    },
+    {
+      "id": "f9",
+      "from": "chk_gold",
+      "to": "alert",
+      "label": "fail: stop run",
+      "variant": "security"
+    },
+    {
+      "id": "f13",
+      "from": "chk_silver",
+      "to": "alert",
+      "label": "fail: stop run",
+      "variant": "security"
+    },
+    {
+      "id": "f10",
+      "from": "chk_bronze",
+      "to": "audit",
+      "label": "warnings",
+      "variant": "dashed"
+    },
+    {
+      "id": "f11",
+      "from": "chk_silver",
+      "to": "audit",
+      "label": "results",
+      "variant": "dashed"
+    },
+    {
+      "id": "f12",
+      "from": "chk_gold",
+      "to": "audit",
+      "label": "results",
+      "variant": "dashed"
+    },
+    {
+      "id": "f14",
+      "from": "chk_gold",
+      "to": "model",
+      "label": "pass: refresh model",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f15",
+      "from": "model",
+      "to": "report",
+      "label": "report visuals",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f16",
+      "from": "model",
+      "to": "app",
+      "label": "live query at open",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f17",
+      "from": "app",
+      "to": "decisions",
+      "label": "save decision",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Run order (decision Q6)",
+      "items": [
+        "copy > bronze > bronze checks > silver > silver checks > gold > gold checks > refresh model",
+        "Bronze checks only log warnings, because bronze is a raw copy",
+        "Silver and gold checks stop the run when they fail"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Failure path",
+      "items": [
+        "Any failed step (copy, a load, or a stopping check) ends the run",
+        "A failed run sends one Teams message and one email",
+        "A good run sends no alert"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Fabric items",
+      "items": [
+        "One workspace, one landing Lakehouse, one Warehouse (wh_dwh_medallion)",
+        "Warehouse schemas: bronze, silver, gold, audit",
+        "Gold is tables, not views (decision Q1)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Model and apps",
+      "items": [
+        "One pipeline runs every step each day and refreshes the model last, after the gold checks pass",
+        "The report and the Fabric app both read that one model",
+        "The app asks the model for counts when it opens and keeps no data file"
+      ]
+    }
+  ]
+}

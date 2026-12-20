@@ -1,0 +1,44 @@
+Layer B8_v2-summary: 45 changed file(s), 42 visual(s)
+0. Plan first: PASS
+A. Scope: PASS
+B. Rules cited: FAIL
+   - summary/p1-basket-orders-by-year-and-basket-type: no msft rule cited
+   - summary/p1-basket-orders-by-year-and-basket-type: no goblin rule cited
+   - summary/p1-buyers-card: no msft rule cited
+   - summary/p1-buyers-card: no goblin rule cited
+   - summary/p1-buyers-spark: no msft rule cited
+   - summary/p1-buyers-spark: no goblin rule cited
+   - summary/p1-country-label: no msft rule cited
+   - summary/p1-country-label: no goblin rule cited
+   - summary/p1-country-slicer: no msft rule cited
+   - summary/p1-country-slicer: no goblin rule cited
+   - summary/p1-nav-customers: no msft rule cited
+   - summary/p1-nav-customers: no goblin rule cited
+   - summary/p1-nav-growth: no msft rule cited
+   - summary/p1-nav-growth: no goblin rule cited
+   - summary/p1-nav-summary: no msft rule cited
+   - ... 69 more
+C. Lookups: FAIL
+   - summary/p1-basket-orders-by-year-and-basket-type: no lookup recorded
+   - summary/p1-buyers-card: no lookup recorded
+   - summary/p1-buyers-spark: no lookup recorded
+   - summary/p1-country-label: no lookup recorded
+   - summary/p1-country-slicer: no lookup recorded
+   - summary/p1-nav-customers: no lookup recorded
+   - summary/p1-nav-growth: no lookup recorded
+   - summary/p1-nav-summary: no lookup recorded
+   - summary/p1-orders-card: no lookup recorded
+   - summary/p1-orders-spark: no lookup recorded
+   - summary/p1-sales-by-month-and-year: no lookup recorded
+   - summary/p1-sales-card: no lookup recorded
+   - summary/p1-sales-per-order-card: no lookup recorded
+   - summary/p1-sales-per-order-spark: no lookup recorded
+   - summary/p1-sales-spark: no lookup recorded
+   - ... 27 more
+D. Validator: FAIL
+   - PBIR_SLICER_HEIGHT_BELOW_FLOOR: summary-country/visual.json: Dropdown slicer height 36px < 48px minimum (selector 32 + padding 8/8). Header or selector
+   - PBIR_SLICER_HEIGHT_BELOW_FLOOR: summary-year/visual.json: Dropdown slicer height 36px < 48px minimum (selector 32 + padding 8/8). Header or selector
+E. No drift: PASS
+G. Lessons: PASS
+F. Fix rounds: 0 of 2
+LAYER B8_v2-summary: FAIL

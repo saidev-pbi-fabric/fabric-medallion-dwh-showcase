@@ -1,0 +1,45 @@
+{
+  "source": "live DAX query on sm_dwh_sales, Sales measure, Date[Year] 2012 and 2013",
+  "products_compared": 80,
+  "products_declined": 18,
+  "top_gainers": [
+    {
+      "product": "Mountain-200 Black- 38",
+      "sales_2012": 342921,
+      "sales_2013": 945540,
+      "change": 602619
+    },
+    {
+      "product": "Mountain-200 Silver- 38",
+      "sales_2012": 371954,
+      "sales_2013": 967440,
+      "change": 595486
+    },
+    {
+      "product": "Mountain-200 Black- 42",
+      "sales_2012": 392343,
+      "sales_2013": 970785,
+      "change": 578442
+    }
+  ],
+  "top_decliners": [
+    {
+      "product": "Road-250 Red- 48",
+      "sales_2012": 388437,
+      "sales_2013": 0,
+      "change": -388437
+    },
+    {
+      "product": "Road-250 Red- 44",
+      "sales_2012": 346906,
+      "sales_2013": 0,
+      "change": -346906
+    },
+    {
+      "product": "Road-250 Red- 52",
+      "sales_2012": 322476,
+      "sales_2013": 0,
+      "change": -322476
+    }
+  ]
+}

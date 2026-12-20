@@ -1,0 +1,23 @@
+EVALUATE
+VAR DataEnd = DATE ( 2014, 1, 28 )
+VAR Window = 90
+VAR Buyers =
+    ADDCOLUMNS (
+        VALUES ( Sales[customer_key] ),
+        "@First", CALCULATE ( MIN ( Sales[order_date] ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ) )
+    )
+VAR WithBasket =
+    ADDCOLUMNS (
+        FILTER ( Buyers, NOT ISBLANK ( [@First] ) && YEAR ( [@First] ) = 2013 ),
+        "@FirstBike", VAR f = [@First] RETURN CALCULATE ( NOT ISEMPTY ( Sales ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Sales[order_date] = f, Product[Category] = "Bikes" ),
+        "@FirstAddon", VAR f = [@First] RETURN CALCULATE ( NOT ISEMPTY ( Sales ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Sales[order_date] = f, Product[Category] <> "Bikes" ),
+        "@Back", VAR f = [@First] RETURN CALCULATE ( NOT ISEMPTY ( Sales ), REMOVEFILTERS ( 'Date' ), REMOVEFILTERS ( Product ), REMOVEFILTERS ( Customer ), Sales[order_date] > f, Sales[order_date] <= f + Window )
+    )
+VAR AddonOnly = FILTER ( WithBasket, NOT [@FirstBike] && [@FirstAddon] )
+VAR Eligible = FILTER ( AddonOnly, [@First] <= DataEnd - Window )
+RETURN
+ROW (
+    "AddonOnlyBuyers", COUNTROWS ( AddonOnly ),
+    "Eligible90", COUNTROWS ( Eligible ),
+    "Back90", COUNTROWS ( FILTER ( Eligible, [@Back] ) )
+)

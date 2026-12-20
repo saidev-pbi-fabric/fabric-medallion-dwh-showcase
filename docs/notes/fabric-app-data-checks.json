@@ -1,0 +1,224 @@
+{
+ "by_year": [
+  {
+   "Date[Year]": null,
+   "[Sales]": 4992,
+   "[Orders]": 15,
+   "[Buyers]": 15,
+   "[NewBuyers]": null
+  },
+  {
+   "Date[Year]": 2012,
+   "[Sales]": 5842231,
+   "[Orders]": 3269,
+   "[Buyers]": 3255,
+   "[NewBuyers]": 3225
+  },
+  {
+   "Date[Year]": 2013,
+   "[Sales]": 16344878,
+   "[Orders]": 21287,
+   "[Buyers]": 17427,
+   "[NewBuyers]": 12521
+  },
+  {
+   "Date[Year]": 2010,
+   "[Sales]": 43419,
+   "[Orders]": 14,
+   "[Buyers]": 14,
+   "[NewBuyers]": 14
+  },
+  {
+   "Date[Year]": 2014,
+   "[Sales]": 45642,
+   "[Orders]": 871,
+   "[Buyers]": 834,
+   "[NewBuyers]": 506
+  },
+  {
+   "Date[Year]": 2011,
+   "[Sales]": 7075088,
+   "[Orders]": 2216,
+   "[Buyers]": 2216,
+   "[NewBuyers]": 2216
+  }
+ ],
+ "country_category_2012_2013": [
+  {
+   "Customer[Country]": "n/a",
+   "Product[Category]": "Bikes",
+   "[S2012]": 2241,
+   "[S2013]": 202469
+  },
+  {
+   "Customer[Country]": "Australia",
+   "Product[Category]": "Bikes",
+   "[S2012]": 2127602,
+   "[S2013]": 4139329
+  },
+  {
+   "Customer[Country]": "France",
+   "Product[Category]": "Bikes",
+   "[S2012]": 647589,
+   "[S2013]": 1489296
+  },
+  {
+   "Customer[Country]": "Canada",
+   "Product[Category]": "Bikes",
+   "[S2012]": 307485,
+   "[S2013]": 938600
+  },
+  {
+   "Customer[Country]": "United States",
+   "Product[Category]": "Bikes",
+   "[S2012]": 1434107,
+   "[S2013]": 4887491
+  },
+  {
+   "Customer[Country]": "Germany",
+   "Product[Category]": "Bikes",
+   "[S2012]": 608098,
+   "[S2013]": 1679771
+  },
+  {
+   "Customer[Country]": "United Kingdom",
+   "Product[Category]": "Bikes",
+   "[S2012]": 712321,
+   "[S2013]": 2016751
+  },
+  {
+   "Customer[Country]": "n/a",
+   "Product[Category]": "Clothing",
+   "[S2012]": 59,
+   "[S2013]": 6789
+  },
+  {
+   "Customer[Country]": "Australia",
+   "Product[Category]": "Clothing",
+   "[S2012]": 146,
+   "[S2013]": 66878
+  },
+  {
+   "Customer[Country]": "France",
+   "Product[Category]": "Clothing",
+   "[S2012]": 18,
+   "[S2013]": 26143
+  },
+  {
+   "Customer[Country]": "Canada",
+   "Product[Category]": "Clothing",
+   "[S2012]": 50,
+   "[S2013]": 50043
+  },
+  {
+   "Customer[Country]": "United States",
+   "Product[Category]": "Clothing",
+   "[S2012]": 112,
+   "[S2013]": 120465
+  },
+  {
+   "Customer[Country]": "Germany",
+   "Product[Category]": "Clothing",
+   "[S2012]": 176,
+   "[S2013]": 22627
+  },
+  {
+   "Customer[Country]": "United Kingdom",
+   "Product[Category]": "Clothing",
+   "[S2012]": 81,
+   "[S2013]": 30795
+  },
+  {
+   "Customer[Country]": "n/a",
+   "Product[Category]": "Accessories",
+   "[S2012]": 14,
+   "[S2013]": 7409
+  },
+  {
+   "Customer[Country]": "Australia",
+   "Product[Category]": "Accessories",
+   "[S2012]": 574,
+   "[S2013]": 132625
+  },
+  {
+   "Customer[Country]": "France",
+   "Product[Category]": "Accessories",
+   "[S2012]": 443,
+   "[S2013]": 60330
+  },
+  {
+   "Customer[Country]": "Canada",
+   "Product[Category]": "Accessories",
+   "[S2012]": 57,
+   "[S2013]": 96934
+  },
+  {
+   "Customer[Country]": "United States",
+   "Product[Category]": "Accessories",
+   "[S2012]": 420,
+   "[S2013]": 236988
+  },
+  {
+   "Customer[Country]": "Germany",
+   "Product[Category]": "Accessories",
+   "[S2012]": 360,
+   "[S2013]": 59293
+  },
+  {
+   "Customer[Country]": "United Kingdom",
+   "Product[Category]": "Accessories",
+   "[S2012]": 278,
+   "[S2013]": 73852
+  }
+ ],
+ "top_decliners_2013": [
+  {
+   "Product[Product Name]": "Road-650 Red- 48",
+   "[Chg]": -47763
+  },
+  {
+   "Product[Product Name]": "Road-250 Red- 58",
+   "[Chg]": -56054
+  },
+  {
+   "Product[Product Name]": "Road-250 Red- 52",
+   "[Chg]": -322476
+  },
+  {
+   "Product[Product Name]": "Road-250 Red- 44",
+   "[Chg]": -346906
+  },
+  {
+   "Product[Product Name]": "Road-250 Red- 48",
+   "[Chg]": -388437
+  }
+ ],
+ "top_gainers_2013": [
+  {
+   "Product[Product Name]": "Mountain-200 Silver- 46",
+   "[Chg]": 543371
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Black- 42",
+   "[Chg]": 578442
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Silver- 42",
+   "[Chg]": 549663
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Silver- 38",
+   "[Chg]": 595486
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Black- 38",
+   "[Chg]": 602619
+  }
+ ],
+ "months_2014": [
+  {
+   "Date[Month Start]": null,
+   "[Sales]": 16390520
+  }
+ ]
+}

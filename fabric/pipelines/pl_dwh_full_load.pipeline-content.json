@@ -1,0 +1,513 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "LookupLoadConfig",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "sqlReaderQuery": "SELECT * FROM audit.load_config WHERE is_active = 1 ORDER BY load_order, config_id",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None"
+          },
+          "firstRowOnly": false,
+          "datasetSettings": {
+            "annotations": [],
+            "linkedService": {
+              "name": "wh_dwh_medallion",
+              "properties": {
+                "annotations": [],
+                "type": "DataWarehouse",
+                "typeProperties": {
+                  "endpoint": "<WAREHOUSE_SQL_ENDPOINT>.datawarehouse.fabric.microsoft.com",
+                  "artifactId": "<ITEM_ID>",
+                  "workspaceId": "<WORKSPACE_ID>"
+                }
+              }
+            },
+            "type": "DataWarehouseTable",
+            "schema": [],
+            "typeProperties": {}
+          }
+        }
+      },
+      {
+        "name": "LandSourceFiles",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "LookupLoadConfig",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('LookupLoadConfig').output.value",
+            "type": "Expression"
+          },
+          "isSequential": true,
+          "activities": [
+            {
+              "name": "CopySourceFile",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "source": {
+                  "type": "BinarySource",
+                  "storeSettings": {
+                    "type": "HttpReadSettings",
+                    "requestMethod": "GET"
+                  },
+                  "formatSettings": {
+                    "type": "BinaryReadSettings"
+                  },
+                  "datasetSettings": {
+                    "annotations": [],
+                    "type": "Binary",
+                    "typeProperties": {
+                      "location": {
+                        "type": "HttpServerLocation",
+                        "relativeUrl": {
+                          "value": "@replace(item().source_url, 'https://raw.githubusercontent.com/', '')",
+                          "type": "Expression"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "<ID>"
+                    }
+                  }
+                },
+                "sink": {
+                  "type": "BinarySink",
+                  "storeSettings": {
+                    "type": "LakehouseWriteSettings"
+                  },
+                  "datasetSettings": {
+                    "annotations": [],
+                    "linkedService": {
+                      "name": "lh_dwh_landing",
+                      "properties": {
+                        "annotations": [],
+                        "type": "Lakehouse",
+                        "typeProperties": {
+                          "workspaceId": "<WORKSPACE_ID>",
+                          "artifactId": "<ITEM_ID>",
+                          "rootFolder": "Files"
+                        }
+                      }
+                    },
+                    "type": "Binary",
+                    "typeProperties": {
+                      "location": {
+                        "type": "LakehouseLocation",
+                        "fileName": {
+                          "value": "@item().file_name",
+                          "type": "Expression"
+                        },
+                        "folderPath": {
+                          "value": "@concat(replace(item().landing_folder, 'Files/', ''), '/', formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd'))",
+                          "type": "Expression"
+                        }
+                      }
+                    }
+                  }
+                },
+                "enableStaging": false
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "LoadBronze",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "LandSourceFiles",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": {
+            "value": "[bronze].[load_bronze]",
+            "type": "Expression"
+          },
+          "storedProcedureParameters": {
+            "run_date": {
+              "value": {
+                "value": "@formatDateTime(pipeline().TriggerTime, 'yyyy-MM-dd')",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_dwh_medallion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "<WAREHOUSE_SQL_ENDPOINT>.datawarehouse.fabric.microsoft.com",
+              "artifactId": "<ITEM_ID>",
+              "workspaceId": "<WORKSPACE_ID>"
+            }
+          }
+        }
+      },
+      {
+        "name": "CheckBronze",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "LoadBronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": {
+            "value": "[bronze].[check_bronze]",
+            "type": "Expression"
+          },
+          "storedProcedureParameters": {
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_dwh_medallion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "<WAREHOUSE_SQL_ENDPOINT>.datawarehouse.fabric.microsoft.com",
+              "artifactId": "<ITEM_ID>",
+              "workspaceId": "<WORKSPACE_ID>"
+            }
+          }
+        }
+      },
+      {
+        "name": "LoadSilver",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CheckBronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": {
+            "value": "[silver].[load_silver]",
+            "type": "Expression"
+          },
+          "storedProcedureParameters": {
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_dwh_medallion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "<WAREHOUSE_SQL_ENDPOINT>.datawarehouse.fabric.microsoft.com",
+              "artifactId": "<ITEM_ID>",
+              "workspaceId": "<WORKSPACE_ID>"
+            }
+          }
+        }
+      },
+      {
+        "name": "CheckSilver",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "LoadSilver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": {
+            "value": "[silver].[check_silver]",
+            "type": "Expression"
+          },
+          "storedProcedureParameters": {
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_dwh_medallion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "<WAREHOUSE_SQL_ENDPOINT>.datawarehouse.fabric.microsoft.com",
+              "artifactId": "<ITEM_ID>",
+              "workspaceId": "<WORKSPACE_ID>"
+            }
+          }
+        }
+      },
+      {
+        "name": "LoadGold",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "CheckSilver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": {
+            "value": "[gold].[load_gold]",
+            "type": "Expression"
+          },
+          "storedProcedureParameters": {
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_dwh_medallion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "<WAREHOUSE_SQL_ENDPOINT>.datawarehouse.fabric.microsoft.com",
+              "artifactId": "<ITEM_ID>",
+              "workspaceId": "<WORKSPACE_ID>"
+            }
+          }
+        }
+      },
+      {
+        "name": "CheckGold",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "LoadGold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": {
+            "value": "[gold].[check_gold]",
+            "type": "Expression"
+          },
+          "storedProcedureParameters": {
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_dwh_medallion",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "<WAREHOUSE_SQL_ENDPOINT>.datawarehouse.fabric.microsoft.com",
+              "artifactId": "<ITEM_ID>",
+              "workspaceId": "<WORKSPACE_ID>"
+            }
+          }
+        }
+      },
+      {
+        "name": "RefreshModel",
+        "type": "PBISemanticModelRefresh",
+        "dependsOn": [
+          {
+            "activity": "CheckGold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "method": "POST",
+          "operationType": "SemanticModelRefresh",
+          "groupId": "<WORKSPACE_ID>",
+          "datasetId": "<ITEM_ID>",
+          "waitOnCompletion": true,
+          "commitMode": "Transactional"
+        },
+        "externalReferences": {
+          "connection": "<ID>"
+        }
+      },
+      {
+        "name": "Alert Teams",
+        "type": "MicrosoftTeams",
+        "dependsOn": [
+          {
+            "activity": "RefreshModel",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "operationType": "SendMessageInGroupChat",
+          "content": "<p>Pipeline pl_dwh_full_load did not finish.</p><p>Failed step: @{concat(if(equals(activity('LookupLoadConfig')?.Status,'Failed'),'LookupLoadConfig ',''),if(equals(activity('LandSourceFiles')?.Status,'Failed'),'LandSourceFiles ',''),if(equals(activity('LoadBronze')?.Status,'Failed'),'LoadBronze ',''),if(equals(activity('CheckBronze')?.Status,'Failed'),'CheckBronze ',''),if(equals(activity('LoadSilver')?.Status,'Failed'),'LoadSilver ',''),if(equals(activity('CheckSilver')?.Status,'Failed'),'CheckSilver ',''),if(equals(activity('LoadGold')?.Status,'Failed'),'LoadGold ',''),if(equals(activity('CheckGold')?.Status,'Failed'),'CheckGold ',''),if(equals(activity('RefreshModel')?.Status,'Failed'),'RefreshModel ',''))}</p><p>Error: @{coalesce(activity('LookupLoadConfig')?.error?.message,activity('LandSourceFiles')?.error?.message,activity('LoadBronze')?.error?.message,activity('CheckBronze')?.error?.message,activity('LoadSilver')?.error?.message,activity('CheckSilver')?.error?.message,activity('LoadGold')?.error?.message,activity('CheckGold')?.error?.message,activity('RefreshModel')?.error?.message,'no error text')}</p><p>Run id: @{pipeline().RunId}. Time: @{utcnow()}.</p><p><a href=\"https://app.fabric.microsoft.com/workloads/data-pipeline/monitoring/workspaces/<WORKSPACE_ID>/pipelines/<ITEM_ID>/@{pipeline().RunId}?experience=data-factory\">Open this run</a></p>",
+          "subject": "pl_dwh_full_load FAILED",
+          "chatId": "<redacted>",
+          "teamId": "<redacted>"
+        },
+        "externalReferences": {
+          "connection": "<ID>"
+        }
+      },
+      {
+        "name": "AlertOutlook",
+        "type": "Office365Email",
+        "dependsOn": [
+          {
+            "activity": "RefreshModel",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "to": "<redacted>",
+          "subject": "pl_dwh_full_load FAILED",
+          "body": "<p>Pipeline pl_dwh_full_load did not finish.</p><p>Failed step: @{concat(if(equals(activity('LookupLoadConfig')?.Status,'Failed'),'LookupLoadConfig ',''),if(equals(activity('LandSourceFiles')?.Status,'Failed'),'LandSourceFiles ',''),if(equals(activity('LoadBronze')?.Status,'Failed'),'LoadBronze ',''),if(equals(activity('CheckBronze')?.Status,'Failed'),'CheckBronze ',''),if(equals(activity('LoadSilver')?.Status,'Failed'),'LoadSilver ',''),if(equals(activity('CheckSilver')?.Status,'Failed'),'CheckSilver ',''),if(equals(activity('LoadGold')?.Status,'Failed'),'LoadGold ',''),if(equals(activity('CheckGold')?.Status,'Failed'),'CheckGold ',''),if(equals(activity('RefreshModel')?.Status,'Failed'),'RefreshModel ',''))}</p><p>Error: @{coalesce(activity('LookupLoadConfig')?.error?.message,activity('LandSourceFiles')?.error?.message,activity('LoadBronze')?.error?.message,activity('CheckBronze')?.error?.message,activity('LoadSilver')?.error?.message,activity('CheckSilver')?.error?.message,activity('LoadGold')?.error?.message,activity('CheckGold')?.error?.message,activity('RefreshModel')?.error?.message,'no error text')}</p><p>Run id: @{pipeline().RunId}. Time: @{utcnow()}.</p><p><a href=\"https://app.fabric.microsoft.com/workloads/data-pipeline/monitoring/workspaces/<WORKSPACE_ID>/pipelines/<ITEM_ID>/@{pipeline().RunId}?experience=data-factory\">Open this run</a></p>"
+        },
+        "externalReferences": {
+          "connection": "<ID>"
+        }
+      }
+    ]
+  }
+}

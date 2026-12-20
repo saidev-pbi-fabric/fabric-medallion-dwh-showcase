@@ -1,0 +1,54 @@
+/// Static list of basket types (gold.ref_basket_type). Not related to Sales: use the Basket measures with it.
+table 'Basket Type'
+	lineageTag: 94e31e56-a931-46c2-8e82-4e8408384f63
+	sourceLineageTag: [gold].[ref_basket_type]
+
+	/// What an order holds: Bike only, Bike + add-on, or Add-on only (accessories or clothing only).
+	column 'Basket Type'
+		dataType: string
+		lineageTag: 8966ca28-d09e-44a0-b3b3-cb7a5deca0d7
+		sourceLineageTag: basket_type
+		summarizeBy: none
+		sourceColumn: basket_type
+		sortByColumn: 'Basket Type Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Basket Type Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a31ee759-ea22-4983-bce5-9bfc09800d66
+		sourceLineageTag: basket_type_order
+		summarizeBy: none
+		sourceColumn: basket_type_order
+
+		annotation SummarizationSetBy = User
+
+	column 'Has Bike'
+		dataType: boolean
+		isHidden
+		lineageTag: b658c9d4-00dc-48ef-834e-740eb4123a73
+		sourceLineageTag: has_bike
+		summarizeBy: none
+		sourceColumn: has_bike
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Add-on'
+		dataType: boolean
+		isHidden
+		lineageTag: c00a13a3-fe48-47ab-b011-67b503b20e4c
+		sourceLineageTag: has_addon
+		summarizeBy: none
+		sourceColumn: has_addon
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ref_basket_type = entity
+		mode: directLake
+		source
+			entityName: ref_basket_type
+			schemaName: gold
+			expressionSource: 'DirectLake - OneLake'
+

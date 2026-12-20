@@ -1,0 +1,211 @@
+{
+ "A_bundle_map": {
+  "orders_2013": 21287,
+  "bike_subcategories": {
+   "Touring Bikes": {
+    "orders": 2154,
+    "attach_rate": 0.889
+   },
+   "Road Bikes": {
+    "orders": 4080,
+    "attach_rate": 0.853
+   },
+   "Mountain Bikes": {
+    "orders": 3470,
+    "attach_rate": 0.895
+   }
+  },
+  "addon_subcategory_count": 14,
+  "top_pairs": [
+   {
+    "bike": "Road Bikes",
+    "addon": "Helmets",
+    "orders": 1343,
+    "share_of_bike_orders": 0.329
+   },
+   {
+    "bike": "Road Bikes",
+    "addon": "Bottles and Cages",
+    "orders": 978,
+    "share_of_bike_orders": 0.24
+   },
+   {
+    "bike": "Mountain Bikes",
+    "addon": "Bottles and Cages",
+    "orders": 935,
+    "share_of_bike_orders": 0.269
+   },
+   {
+    "bike": "Mountain Bikes",
+    "addon": "Helmets",
+    "orders": 924,
+    "share_of_bike_orders": 0.266
+   },
+   {
+    "bike": "Mountain Bikes",
+    "addon": "Tires and Tubes",
+    "orders": 903,
+    "share_of_bike_orders": 0.26
+   },
+   {
+    "bike": "Road Bikes",
+    "addon": "Tires and Tubes",
+    "orders": 898,
+    "share_of_bike_orders": 0.22
+   },
+   {
+    "bike": "Mountain Bikes",
+    "addon": "Fenders",
+    "orders": 893,
+    "share_of_bike_orders": 0.257
+   },
+   {
+    "bike": "Touring Bikes",
+    "addon": "Helmets",
+    "orders": 885,
+    "share_of_bike_orders": 0.411
+   },
+   {
+    "bike": "Road Bikes",
+    "addon": "Jerseys",
+    "orders": 795,
+    "share_of_bike_orders": 0.195
+   },
+   {
+    "bike": "Touring Bikes",
+    "addon": "Bottles and Cages",
+    "orders": 555,
+    "share_of_bike_orders": 0.258
+   },
+   {
+    "bike": "Mountain Bikes",
+    "addon": "Jerseys",
+    "orders": 476,
+    "share_of_bike_orders": 0.137
+   },
+   {
+    "bike": "Road Bikes",
+    "addon": "Caps",
+    "orders": 399,
+    "share_of_bike_orders": 0.098
+   },
+   {
+    "bike": "Touring Bikes",
+    "addon": "Caps",
+    "orders": 336,
+    "share_of_bike_orders": 0.156
+   },
+   {
+    "bike": "Mountain Bikes",
+    "addon": "Caps",
+    "orders": 305,
+    "share_of_bike_orders": 0.088
+   },
+   {
+    "bike": "Touring Bikes",
+    "addon": "Tires and Tubes",
+    "orders": 301,
+    "share_of_bike_orders": 0.14
+   }
+  ],
+  "nonzero_pairs": 38,
+  "possible_pairs": 42
+ },
+ "B_buyer_journey": {
+  "new_buyers_2013_first_basket_x_return": [
+   {
+    "first_basket": "Add-on only",
+    "result": "came back",
+    "buyers": 1849
+   },
+   {
+    "first_basket": "Add-on only",
+    "result": "did not come back",
+    "buyers": 6995
+   },
+   {
+    "first_basket": "Bike + add-on",
+    "result": "came back",
+    "buyers": 73
+   },
+   {
+    "first_basket": "Bike + add-on",
+    "result": "did not come back",
+    "buyers": 3187
+   },
+   {
+    "first_basket": "Bike only",
+    "result": "came back",
+    "buyers": 8
+   },
+   {
+    "first_basket": "Bike only",
+    "result": "did not come back",
+    "buyers": 409
+   }
+  ],
+  "second_order_type": [
+   {
+    "first_basket": "Add-on only",
+    "second_order": "Add-on only",
+    "buyers": 1849
+   },
+   {
+    "first_basket": "Bike + add-on",
+    "second_order": "Bike",
+    "buyers": 73
+   },
+   {
+    "first_basket": "Bike only",
+    "second_order": "Bike",
+    "buyers": 8
+   }
+  ]
+ },
+ "C_robustness": {
+  "categories": [
+   "Accessories",
+   "Bikes",
+   "Clothing"
+  ],
+  "order_numbers_with_conflicting_customer_or_date": 0,
+  "fixed_90_day_window_first_order_by_2013_10_28": [
+   {
+    "first_basket": "Add-on only",
+    "result": "came back within 90 days",
+    "buyers": 819
+   },
+   {
+    "first_basket": "Add-on only",
+    "result": "not within 90 days",
+    "buyers": 6627
+   },
+   {
+    "first_basket": "Bike + add-on",
+    "result": "came back within 90 days",
+    "buyers": 12
+   },
+   {
+    "first_basket": "Bike + add-on",
+    "result": "not within 90 days",
+    "buyers": 2373
+   },
+   {
+    "first_basket": "Bike only",
+    "result": "came back within 90 days",
+    "buyers": 1
+   },
+   {
+    "first_basket": "Bike only",
+    "result": "not within 90 days",
+    "buyers": 295
+   }
+  ],
+  "addon_only_first_buyers_any_later_bike": {
+   "never_bike_later": 8844
+  },
+  "cell_touring_helmets_first_order_flow": {
+   "did not come back": 304
+  }
+ }
+}

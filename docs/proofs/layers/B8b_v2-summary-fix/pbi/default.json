@@ -1,0 +1,159 @@
+{
+ "state": "default",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi",
+ "ready": true,
+ "reason": "",
+ "canvasBox": {
+  "x": 68,
+  "y": 124,
+  "width": 1097,
+  "height": 752
+ },
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Year",
+   "text": "Year"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Country",
+   "text": "Country"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " 2013 sales up 180%, but each order is worth less",
+   "text": "Sales grew fast in 2013, but each order is worth less"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Summary navigation",
+   "text": "Summary"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Growth navigation. Go to Growth",
+   "text": "Growth"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Image",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales\n\n16.34M\n\nvs 2012 +179.8%"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders\n\n21,287\n\nvs 2012 +551.2%"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Buyers\n\n17,427\n\nvs 2012 +435.4%"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per Order\n\n768\n\nvs 2012 -57.0%"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Sales by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Orders by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Buyers by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Sales per Order by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by month, one line per year The 2013 line is the highlight ",
+   "text": "Sales by month, one line per year\nThe 2013 line is the highlight\n0.0M\n0.5M\n1.0M\n1.5M\n2.0M\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\n2011\n2012\n2013"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket orders by year (100% stacked) Share of orders by basket type ",
+   "text": "Basket orders by year (100% stacked)\nShare of orders by basket type\n2011\n2012\n2013\nBike only\nBike + add-on\nAdd-on only"
+  }
+ ]
+}

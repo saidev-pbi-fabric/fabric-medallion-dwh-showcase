@@ -1,0 +1,159 @@
+{
+  "layer": "B8_v2-summary",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 0,
+  "allowed_paths": [
+    "definition/pages/summary/*",
+    "definition/pages/summary/visuals/*",
+    "definition/pages/pages.json",
+    "definition/report.json",
+    "StaticResources/RegisteredResources/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/*",
+      "source": "msft",
+      "file": "references/authoring/button.md",
+      "quote": "a button does **not** scroll, shrink-to-fit, or wrap"
+    },
+    {
+      "visual": "summary/*",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/*",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/*",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/*",
+      "source": "msft",
+      "file": "references/authoring/conditional-formatting.md",
+      "quote": "Input must be numeric; gradient stops must provide valid colors."
+    },
+    {
+      "visual": "summary/*",
+      "source": "goblin",
+      "file": "pbi-report-design/references/visual-colors.md",
+      "quote": "the measure is continuous and comparable across rows"
+    },
+    {
+      "visual": "summary/*",
+      "source": "msft",
+      "file": "references/authoring/cartesian.md",
+      "quote": "`columnChart` | Vertical | Stacked"
+    },
+    {
+      "visual": "summary/*",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "summary/*",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/*",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/*",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "Visual types with `lineStyles`:** areaChart"
+    },
+    {
+      "visual": "summary/*",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "A sparkline showing performance against target reveals directional movement."
+    },
+    {
+      "visual": "summary/*",
+      "source": "goblin",
+      "file": "pbi-report-design/references/tables-and-matrices.md",
+      "quote": "Remove banded row shading (or use an extremely subtle tint, 2-3% opacity)"
+    },
+    {
+      "visual": "summary/*",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout \u2014 Gap & Series Order"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/*",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B8_v2-summary/lookup-01.json"
+    },
+    {
+      "visual": "summary/*",
+      "command": "powerbi-report-author formatting list-objects areaChart",
+      "out": "B8_v2-summary/lookup-02.json"
+    },
+    {
+      "visual": "summary/*",
+      "command": "powerbi-report-author formatting list-objects lineChart",
+      "out": "B8_v2-summary/lookup-03.json"
+    },
+    {
+      "visual": "summary/*",
+      "command": "powerbi-report-author formatting list-objects hundredPercentStackedColumnChart",
+      "out": "B8_v2-summary/lookup-04.json"
+    },
+    {
+      "visual": "summary/*",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B8_v2-summary/lookup-05.json"
+    },
+    {
+      "visual": "summary/*",
+      "command": "powerbi-report-author formatting list-objects actionButton",
+      "out": "B8_v2-summary/lookup-06.json"
+    },
+    {
+      "visual": "summary/*",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B8_v2-summary/lookup-07.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "StaticResources/RegisteredResources/Mockup v2.json": "37f8ae7ca49f6df136980c51eb1348cc2d494322625cada696b21621713a26f3",
+      "definition/pages/summary/page.json": "82ab92f76df05c7d1f65c675a2dc193886ad1ea559b968f1b00299feb5127a54",
+      "definition/pages/summary/visuals/p1-country-slicer/visual.json": "8560f52a05cd5b041efbeec137a33d1a2f5918185c9906cfd7f216d7d3a21f87",
+      "definition/pages/summary/visuals/p1-year-slicer/visual.json": "142325c2b54b2b7a68509aef6cf48422e53f15cec11703def6d66a4688a34c78",
+      "definition/pages/summary/visuals/summary-basket/visual.json": "07d9f9b6b59662200038cb498b19c8585d30943e1d65fef57c5c25a5b6ffd716",
+      "definition/pages/summary/visuals/summary-buyers-spark/visual.json": "d26970992c932cfc49187adf8604e4d55346f5632c8fd64b4dc9d56026e81ddc",
+      "definition/pages/summary/visuals/summary-buyers/visual.json": "8a6a716a595fce74a7a4a54f50812bfa7f73021d56331a90b43bc4dc64e249a7",
+      "definition/pages/summary/visuals/summary-country-label/visual.json": "e0cc83ccad3759c34b75efec92a6ec6432faf8e384f4a42e9202d70fa9966508",
+      "definition/pages/summary/visuals/summary-heading/visual.json": "f9b62bfa50e8a42d0eeeb7b97af05cdfad40a004dcaa2898b7d7dbe244057734",
+      "definition/pages/summary/visuals/summary-monthly/visual.json": "40a977a44c0750a049e348557e908f0f608acfc43d4f3a7da1464d5593d352ce",
+      "definition/pages/summary/visuals/summary-nav-growth/visual.json": "965fb3ab87b0a750aac84de58da96feb33c4e1038f9059593acb272a5242f523",
+      "definition/pages/summary/visuals/summary-nav/visual.json": "99701d37276e450fed8149df1434d401984a59410b2289ecfa654da282882d79",
+      "definition/pages/summary/visuals/summary-order-value-spark/visual.json": "8ae1de873d3566bfc6ec7506b3517528c89f008bac98ec864b7c6db7603eff6c",
+      "definition/pages/summary/visuals/summary-order-value/visual.json": "2b40c2a2eeadfff39a5759524f54de614a8b46bebc3e2f5893f9d6b50abe2b23",
+      "definition/pages/summary/visuals/summary-orders-spark/visual.json": "c418ece6a96a054727634c33d3e32a3502f5279236527bae8f914b00c0a363ff",
+      "definition/pages/summary/visuals/summary-orders/visual.json": "4122583f8641c119293af96c39ed105cf77cee82b6cd59a90e93fda1c6d37377",
+      "definition/pages/summary/visuals/summary-sales-spark/visual.json": "5ca1fd2a401996a0cbe564c409edabc1e458917ff633a2b81367535dab848dc7",
+      "definition/pages/summary/visuals/summary-sales/visual.json": "b3a8a29000d9bff46647e41bc469edb4a510a7fc34b2ea2e752bd9cc0ddc8faa",
+      "definition/pages/summary/visuals/summary-year-label/visual.json": "c57207137a38e05b042aebce90be2e40ada76fa08466e859298a0d6616c62061",
+      "definition/report.json": "1e452bba34cb3cbf11d42b00ca1241e87282090178ab0f1d70dd73133e746c38"
+    }
+  }
+}

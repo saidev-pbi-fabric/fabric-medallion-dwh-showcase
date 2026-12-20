@@ -1,0 +1,4 @@
+kind	role	country	by	at	owner8	proposal_id	payload
+pin	Category Manager	All	<signed-in user>	2026-12-19 18:16:41.622000	owner-A...	<ID>	{"action":"TEST R1-1316 Offer a helmet to Touring buyers","expected":"
+approve	Sales Lead	All	<signed-in user>	2026-12-19 18:16:42.720000	owner-A...	<ID>	TEST R1-1316 Evidence is clear, go ahead
+comment	Analyst	All	<signed-in user>	2026-12-19 18:16:43.502000	owner-A...	<ID>	TEST R1-1316 Please recheck the 180 day window

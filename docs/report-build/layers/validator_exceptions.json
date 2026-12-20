@@ -1,0 +1,33 @@
+{
+  "note": "Validator rules that the rendered page proved too strict. Each entry needs a reason and a screenshot. Committed before the run; the check fails if this file is edited after its commit.",
+  "exceptions": [
+    {
+      "code": "PBIR_SLICER_HEIGHT_BELOW_FLOOR",
+      "file": "definition/pages/summary/visuals/p1-year-slicer/visual.json",
+      "reason": "Header hidden, padding 0, 36 px box from the spec and the HTML. Renders as a clean dropdown showing All.",
+      "evidence": "docs/proofs/layers/B1_top-area/pbi/default_canvas.png",
+      "decided": "Saidev, 2026-12-12, chat: 'yes, go ahead with option 1'"
+    },
+    {
+      "code": "PBIR_SLICER_HEIGHT_BELOW_FLOOR",
+      "file": "definition/pages/summary/visuals/p1-country-slicer/visual.json",
+      "reason": "Same as the Year slicer.",
+      "evidence": "docs/proofs/layers/B1_top-area/pbi/default_canvas.png",
+      "decided": "Saidev, 2026-12-12, chat: 'yes, go ahead with option 1'"
+    },
+    {
+      "code": "PBIR_SLICER_HEIGHT_BELOW_FLOOR",
+      "file": "definition/pages/growth/visuals/growth-year-slicer/visual.json",
+      "reason": "Same as the Summary Year slicer: header hidden, 36 px box from the spec and the HTML, renders as a clean dropdown showing All.",
+      "evidence": "docs/proofs/layers/B9_v2-growth/pbi/default_canvas.png",
+      "decided": "Saidev, 2026-12-13, chat: 'yes slicer exception'"
+    },
+    {
+      "code": "PBIR_SLICER_HEIGHT_BELOW_FLOOR",
+      "file": "definition/pages/growth/visuals/growth-country-slicer/visual.json",
+      "reason": "Same as the Summary Country slicer.",
+      "evidence": "docs/proofs/layers/B9_v2-growth/pbi/default_canvas.png",
+      "decided": "Saidev, 2026-12-13, chat: 'yes slicer exception'"
+    }
+  ]
+}

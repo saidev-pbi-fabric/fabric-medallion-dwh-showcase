@@ -1,0 +1,88 @@
+{
+ "state": "australia",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi&filter=Customer%2FCountry%20eq%20%27Australia%27",
+ "ready": true,
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Summary. Growth and Customers are unavailable until those pages are added.",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Filter Summary by year",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Filter Summary by country",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales 2013\n\n4,338,832\n\n--"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders 2013\n\n4,640\n\n-- --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Buyers 2013\n\n3,532\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per Order 2013\n\n935\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by Month and Year ",
+   "text": "Sales by Month and Year\nScroll up\nScroll down\nScroll left\nScroll right\nMonth Name\n \n2011\n \n2012\n \n2013\n \nTotal\nJanuary\n207,119\nAdditional Conditional Formatting\n123,770\nAdditional Conditional Formatting\n227,831\nAdditional Conditional Formatting\n558,720\nFebruary\n204,140\nAdditional Conditional Formatting\n141,016\nAdditional Conditional Formatting\n175,443\nAdditional Conditional Formatting\n520,599\nMarch\n177,381\nAdditional Conditional Formatting\n131,533\nAdditional Conditional Formatting\n339,389\nAdditional Conditional Formatting\n648,303\nApril\n214,581\nAdditional Conditional Formatting\n177,596\nAdditional Conditional Formatting\n332,835\nAdditional Conditional Formatting\n725,012\nMay\n217,625\nAdditional Conditional Formatting\n110,922\nAdditional Conditional Formatting\n355,278\nAdditional Conditional Formatting\n683,825\nJune\n267,216\nAdditional Conditional Formatting\n197,289\nAdditional Conditional Formatting\n364,088\nAdditional Conditional Formatting\n828,593\nJuly\n223,097\nAdditional Conditional Formatting\n190,153\nAdditional Conditional Formatting\n392,097\nAdditional Conditional Formatting\n805,347\nAugust\n190,009\nAdditional Conditional Formatting\n222,503\nAdditional Conditional Formatting\n434,938\nAdditional Conditional Formatting\n847,450\nSeptember\n218,146\nAdditional Conditional Formatting\n194,024\nAdditional Conditional Formatting\n385,364\nAdditional Conditional Formatting\n797,534\nOctober\n228,018\nAdditional Conditional Formatting\n215,327\nAdditional Conditional Formatting\n457,719\nAdditional Conditional Formatting\n901,064\nNovember\n215,713\nAdditional Conditional Formatting\n197,691\nAdditional Conditional Formatting\n410,784\nAdditional Conditional Formatting\n824,188\nDecember\n200,544\nAdditional Conditional Formatting\n226,498\nAdditional Conditional Formatting\n463,066\nAdditional Conditional Formatting\n890,108\nTotal\n2,563,589\n2,128,322\n4,338,832\n9,030,743"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket Orders by Year and Basket Type (100%) ",
+   "text": "Basket Orders by Year and Basket Type (100%)\n0%\n20%\n40%\n60%\n80%\n100%\n2011\n2012\n2013\n100.0%\n98.5%\n10.0%\n45.0%\n45.0%\nBike only\nBike + add-on\nAdd-on only"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "What changed ",
+   "text": "What changed\n\n2012: cheaper bike models. The lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%.\n\n \n\nEnd of 2012: add-ons. Accessories and clothing first sold on 2012-12-28.\n\n \n\n2013: add-on only orders. 11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on.\n\n \n\nSales per order fell from 1,787 to 768 because of these two changes. No product got cheaper from one year to the next."
+  }
+ ]
+}

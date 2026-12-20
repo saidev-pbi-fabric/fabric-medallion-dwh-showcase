@@ -1,0 +1,97 @@
+{
+  "layer": "01_page-frame",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 1,
+  "allowed_paths": [
+    "definition/report.json",
+    "definition/pages/summary/page.json",
+    "StaticResources/RegisteredResources/*",
+    "definition/pages/summary/visuals/p1-title-bar/*",
+    "definition/pages/summary/visuals/p1-title/*",
+    "definition/pages/summary/visuals/p1-subtitle/*"
+  ],
+  "rules": [
+    {
+      "visual": "page",
+      "source": "msft",
+      "file": "references/authoring/page-formatting.md",
+      "quote": "`page.json \u2192 objects.background[].properties.color`"
+    },
+    {
+      "visual": "theme",
+      "source": "goblin",
+      "file": "modifying-theme-json/SKILL.md",
+      "quote": "Prefer wildcard defaults, then visual-type defaults, then rare instance overrides."
+    },
+    {
+      "visual": "theme",
+      "source": "goblin",
+      "file": "modifying-theme-json/SKILL.md",
+      "quote": "Use one portable font family and a small type scale. Express hierarchy through size and weight, not many colors."
+    },
+    {
+      "visual": "summary/p1-title-bar",
+      "source": "msft",
+      "file": "references/authoring/shape.md",
+      "quote": "Use `shape` for decorative, non-data elements such as dividers, accent lines, or colored bars."
+    },
+    {
+      "visual": "summary/p1-title-bar",
+      "source": "goblin",
+      "file": "pbi-report-design/references/page-titles.md",
+      "quote": "Same x, y across all pages"
+    },
+    {
+      "visual": "summary/p1-title",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "Font sizes can use CSS units such as `\"24px\"` for static title text"
+    },
+    {
+      "visual": "summary/p1-title",
+      "source": "goblin",
+      "file": "pbi-report-design/references/page-titles.md",
+      "quote": "Decorative title textboxes (section headers, visual labels) should be removed from the tab order (set `tabOrder` to -1)"
+    },
+    {
+      "visual": "summary/p1-subtitle",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-subtitle",
+      "source": "goblin",
+      "file": "pbi-report-design/references/page-titles.md",
+      "quote": "Clearly describe page purpose, spell out abbreviations"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-title-bar",
+      "command": "powerbi-report-author formatting describe-object shape fill",
+      "out": "01_page-frame/shape-fill.json"
+    },
+    {
+      "visual": "summary/p1-title",
+      "command": "powerbi-report-author catalog describe textbox",
+      "out": "01_page-frame/textbox-catalog.json"
+    },
+    {
+      "visual": "summary/p1-subtitle",
+      "command": "powerbi-report-author formatting describe-object textbox general",
+      "out": "01_page-frame/textbox-general.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/report.json": "bcd0e19a886541bd527a40c910853081bec08c7313fc575319f6ea87813b46ba",
+      "definition/pages/summary/page.json": "a5c2589952fa199c62adc502bd95828e7dfc62215da74fda54b43bd7ac475cb1",
+      "StaticResources/RegisteredResources/SalesReview-91a3c7e2.json": "68a7f7a95f41f443889871ce24664b81becd8264dc699ee4c8d67800c1864e4f",
+      "definition/pages/summary/visuals/p1-title-bar/visual.json": "4e61908d0212b422f255387a637a731c9b7ce15e7ada02c56de0dda2e2912839",
+      "definition/pages/summary/visuals/p1-title/visual.json": "71d0f53724e7111c4012b792a75b73b5d6b6fc29ef866181c199254e58a2c303",
+      "definition/pages/summary/visuals/p1-subtitle/visual.json": "11e2f36b009d9ba739ec1abb021f6e8fdb46cb9aae1544946bee3585ec13cc44"
+    }
+  },
+  "lessons": "none: the one fix round was a Codex sandbox retry, see L01 and L16"
+}

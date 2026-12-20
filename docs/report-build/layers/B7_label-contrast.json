@@ -1,0 +1,42 @@
+{
+  "layer": "B7_label-contrast",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 2,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout \u2014 Gap & Series Order"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "command": "powerbi-report-author formatting list-objects hundredPercentStackedColumnChart",
+      "out": "B7_label-contrast/lookup-01.json"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "command": "powerbi-report-author formatting describe-object hundredPercentStackedColumnChart labels",
+      "out": "B7_label-contrast/lookup-02.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/visual.json": "4ddfbcc8c0e01dca55e048a5586b63dbef33a416f5274ea4aac86265423b453c"
+    }
+  },
+  "lessons": [
+    "L24"
+  ]
+}

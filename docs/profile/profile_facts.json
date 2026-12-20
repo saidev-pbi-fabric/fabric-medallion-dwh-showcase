@@ -1,0 +1,766 @@
+{
+ "tables": {
+  "crm_cust_info": {
+   "file": "source_crm/cust_info.csv",
+   "format": {
+    "bytes": 855395,
+    "encoding": "utf-8",
+    "bom": false,
+    "line_ending": "CRLF",
+    "quoted_fields": 0
+   },
+   "rows": 18494,
+   "columns": [
+    "cst_id",
+    "cst_key",
+    "cst_firstname",
+    "cst_lastname",
+    "cst_marital_status",
+    "cst_gndr",
+    "cst_create_date"
+   ],
+   "primary_key": [
+    "cst_id"
+   ],
+   "pk_nulls": 4,
+   "pk_duplicate_rows": 11,
+   "pk_duplicate_keys": 5,
+   "exact_duplicate_rows": 0,
+   "column_profile": {
+    "cst_id": {
+     "type": "int",
+     "nulls": 4,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 18484,
+     "top_values": null,
+     "min_len": 5,
+     "max_len": 5
+    },
+    "cst_key": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 18488,
+     "top_values": null,
+     "min_len": 4,
+     "max_len": 10
+    },
+    "cst_firstname": {
+     "type": "text",
+     "nulls": 8,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 17,
+     "distinct": 670,
+     "top_values": null,
+     "min_len": 2,
+     "max_len": 11
+    },
+    "cst_lastname": {
+     "type": "text",
+     "nulls": 7,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 22,
+     "distinct": 375,
+     "top_values": null,
+     "min_len": 2,
+     "max_len": 16
+    },
+    "cst_marital_status": {
+     "type": "text",
+     "nulls": 7,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 2,
+     "top_values": {
+      "M": 10013,
+      "S": 8474
+     },
+     "min_len": 1,
+     "max_len": 1
+    },
+    "cst_gndr": {
+     "type": "text",
+     "nulls": 4578,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 2,
+     "top_values": {
+      "M": 7068,
+      "F": 6848
+     },
+     "min_len": 1,
+     "max_len": 1
+    },
+    "cst_create_date": {
+     "type": "date yyyy-mm-dd",
+     "nulls": 4,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 114,
+     "top_values": null,
+     "min_len": 10,
+     "max_len": 10
+    }
+   }
+  },
+  "crm_prd_info": {
+   "file": "source_crm/prd_info.csv",
+   "format": {
+    "bytes": 26934,
+    "encoding": "utf-8",
+    "bom": false,
+    "line_ending": "CRLF",
+    "quoted_fields": 0
+   },
+   "rows": 397,
+   "columns": [
+    "prd_id",
+    "prd_key",
+    "prd_nm",
+    "prd_cost",
+    "prd_line",
+    "prd_start_dt",
+    "prd_end_dt"
+   ],
+   "primary_key": [
+    "prd_id"
+   ],
+   "pk_nulls": 0,
+   "pk_duplicate_rows": 0,
+   "pk_duplicate_keys": 0,
+   "exact_duplicate_rows": 0,
+   "column_profile": {
+    "prd_id": {
+     "type": "int",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 397,
+     "top_values": null,
+     "min_len": 3,
+     "max_len": 3
+    },
+    "prd_key": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 295,
+     "top_values": null,
+     "min_len": 13,
+     "max_len": 16
+    },
+    "prd_nm": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 295,
+     "top_values": null,
+     "min_len": 5,
+     "max_len": 32
+    },
+    "prd_cost": {
+     "type": "int",
+     "nulls": 2,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 108,
+     "top_values": null,
+     "min_len": 1,
+     "max_len": 4
+    },
+    "prd_line": {
+     "type": "text",
+     "nulls": 17,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 380,
+     "distinct": 4,
+     "top_values": {
+      "R": 162,
+      "M": 112,
+      "S": 54,
+      "T": 52
+     },
+     "min_len": 2,
+     "max_len": 2
+    },
+    "prd_start_dt": {
+     "type": "date yyyy-mm-dd",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 4,
+     "top_values": {
+      "2013-07-01": 195,
+      "2012-07-01": 128,
+      "2011-07-01": 72,
+      "2003-07-01": 2
+     },
+     "min_len": 10,
+     "max_len": 10
+    },
+    "prd_end_dt": {
+     "type": "date yyyy-mm-dd",
+     "nulls": 197,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 2,
+     "top_values": {
+      "2008-12-27": 128,
+      "2007-12-28": 72
+     },
+     "min_len": 10,
+     "max_len": 10
+    }
+   }
+  },
+  "crm_sales_details": {
+   "file": "source_crm/sales_details.csv",
+   "format": {
+    "bytes": 3588116,
+    "encoding": "utf-8",
+    "bom": false,
+    "line_ending": "CRLF",
+    "quoted_fields": 0
+   },
+   "rows": 60398,
+   "columns": [
+    "sls_ord_num",
+    "sls_prd_key",
+    "sls_cust_id",
+    "sls_order_dt",
+    "sls_ship_dt",
+    "sls_due_dt",
+    "sls_sales",
+    "sls_quantity",
+    "sls_price"
+   ],
+   "primary_key": [
+    "sls_ord_num",
+    "sls_prd_key"
+   ],
+   "pk_nulls": 0,
+   "pk_duplicate_rows": 0,
+   "pk_duplicate_keys": 0,
+   "exact_duplicate_rows": 0,
+   "column_profile": {
+    "sls_ord_num": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 27659,
+     "top_values": null,
+     "min_len": 7,
+     "max_len": 7
+    },
+    "sls_prd_key": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 130,
+     "top_values": null,
+     "min_len": 7,
+     "max_len": 10
+    },
+    "sls_cust_id": {
+     "type": "int",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 18484,
+     "top_values": null,
+     "min_len": 5,
+     "max_len": 5
+    },
+    "sls_order_dt": {
+     "type": "int (yyyymmdd date?)",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 1127,
+     "top_values": null,
+     "min_len": 1,
+     "max_len": 8
+    },
+    "sls_ship_dt": {
+     "type": "int (yyyymmdd date?)",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 1124,
+     "top_values": null,
+     "min_len": 8,
+     "max_len": 8
+    },
+    "sls_due_dt": {
+     "type": "int (yyyymmdd date?)",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 1124,
+     "top_values": null,
+     "min_len": 8,
+     "max_len": 8
+    },
+    "sls_sales": {
+     "type": "int",
+     "nulls": 8,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 48,
+     "top_values": null,
+     "min_len": 1,
+     "max_len": 4
+    },
+    "sls_quantity": {
+     "type": "int",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 6,
+     "top_values": {
+      "1": 60387,
+      "2": 7,
+      "5": 1,
+      "10": 1,
+      "4": 1,
+      "3": 1
+     },
+     "min_len": 1,
+     "max_len": 2
+    },
+    "sls_price": {
+     "type": "int",
+     "nulls": 7,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 46,
+     "top_values": null,
+     "min_len": 1,
+     "max_len": 5
+    }
+   }
+  },
+  "erp_cust_az12": {
+   "file": "source_erp/CUST_AZ12.csv",
+   "format": {
+    "bytes": 561549,
+    "encoding": "utf-8",
+    "bom": false,
+    "line_ending": "CRLF",
+    "quoted_fields": 0
+   },
+   "rows": 18484,
+   "columns": [
+    "CID",
+    "BDATE",
+    "GEN"
+   ],
+   "primary_key": [
+    "CID"
+   ],
+   "pk_nulls": 0,
+   "pk_duplicate_rows": 0,
+   "pk_duplicate_keys": 0,
+   "exact_duplicate_rows": 0,
+   "column_profile": {
+    "CID": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 18484,
+     "top_values": null,
+     "min_len": 10,
+     "max_len": 13
+    },
+    "BDATE": {
+     "type": "date yyyy-mm-dd",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 6152,
+     "top_values": null,
+     "min_len": 10,
+     "max_len": 10
+    },
+    "GEN": {
+     "type": "text",
+     "nulls": 1472,
+     "empty_strings": 4,
+     "leading_trailing_spaces": 6,
+     "distinct": 5,
+     "top_values": {
+      "Male": 8608,
+      "Female": 8391,
+      "F": 5,
+      "": 4,
+      "M": 4
+     },
+     "min_len": 1,
+     "max_len": 6
+    }
+   }
+  },
+  "erp_loc_a101": {
+   "file": "source_erp/LOC_A101.csv",
+   "format": {
+    "bytes": 402669,
+    "encoding": "utf-8",
+    "bom": false,
+    "line_ending": "CRLF",
+    "quoted_fields": 0
+   },
+   "rows": 18484,
+   "columns": [
+    "CID",
+    "CNTRY"
+   ],
+   "primary_key": [
+    "CID"
+   ],
+   "pk_nulls": 0,
+   "pk_duplicate_rows": 0,
+   "pk_duplicate_keys": 0,
+   "exact_duplicate_rows": 0,
+   "column_profile": {
+    "CID": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 18484,
+     "top_values": null,
+     "min_len": 11,
+     "max_len": 11
+    },
+    "CNTRY": {
+     "type": "text",
+     "nulls": 332,
+     "empty_strings": 5,
+     "leading_trailing_spaces": 5,
+     "distinct": 10,
+     "top_values": {
+      "Australia": 3591,
+      "United States": 3391,
+      "USA": 2591,
+      "United Kingdom": 1913,
+      "France": 1810,
+      "Canada": 1571,
+      "US": 1500,
+      "Germany": 1214,
+      "DE": 566,
+      "": 5
+     },
+     "min_len": 1,
+     "max_len": 14
+    }
+   }
+  },
+  "erp_px_cat_g1v2": {
+   "file": "source_erp/PX_CAT_G1V2.csv",
+   "format": {
+    "bytes": 1169,
+    "encoding": "utf-8",
+    "bom": false,
+    "line_ending": "CRLF",
+    "quoted_fields": 0
+   },
+   "rows": 37,
+   "columns": [
+    "ID",
+    "CAT",
+    "SUBCAT",
+    "MAINTENANCE"
+   ],
+   "primary_key": [
+    "ID"
+   ],
+   "pk_nulls": 0,
+   "pk_duplicate_rows": 0,
+   "pk_duplicate_keys": 0,
+   "exact_duplicate_rows": 0,
+   "column_profile": {
+    "ID": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 37,
+     "top_values": null,
+     "min_len": 5,
+     "max_len": 5
+    },
+    "CAT": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 4,
+     "top_values": {
+      "Components": 14,
+      "Accessories": 12,
+      "Clothing": 8,
+      "Bikes": 3
+     },
+     "min_len": 5,
+     "max_len": 11
+    },
+    "SUBCAT": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 37,
+     "top_values": null,
+     "min_len": 4,
+     "max_len": 17
+    },
+    "MAINTENANCE": {
+     "type": "text",
+     "nulls": 0,
+     "empty_strings": 0,
+     "leading_trailing_spaces": 0,
+     "distinct": 2,
+     "top_values": {
+      "Yes": 20,
+      "No": 17
+     },
+     "min_len": 2,
+     "max_len": 3
+    }
+   }
+  }
+ },
+ "checks": {
+  "cust_duplicate_id_examples": [
+   {
+    "cst_id": "29433",
+    "cst_key": "AW00029433",
+    "cst_firstname": null,
+    "cst_lastname": null,
+    "cst_marital_status": "M",
+    "cst_gndr": "M",
+    "cst_create_date": "2026-01-25"
+   },
+   {
+    "cst_id": "29433",
+    "cst_key": "AW00029433",
+    "cst_firstname": "T***",
+    "cst_lastname": "K***",
+    "cst_marital_status": "M",
+    "cst_gndr": "M",
+    "cst_create_date": "2026-01-27"
+   },
+   {
+    "cst_id": "29449",
+    "cst_key": "AW00029449",
+    "cst_firstname": null,
+    "cst_lastname": "C***",
+    "cst_marital_status": "S",
+    "cst_gndr": null,
+    "cst_create_date": "2026-01-25"
+   },
+   {
+    "cst_id": "29449",
+    "cst_key": "AW00029449",
+    "cst_firstname": "L***",
+    "cst_lastname": "C***",
+    "cst_marital_status": "S",
+    "cst_gndr": "F",
+    "cst_create_date": "2026-01-26"
+   },
+   {
+    "cst_id": "29466",
+    "cst_key": "AW00029466",
+    "cst_firstname": null,
+    "cst_lastname": null,
+    "cst_marital_status": null,
+    "cst_gndr": null,
+    "cst_create_date": "2026-01-25"
+   },
+   {
+    "cst_id": "29466",
+    "cst_key": "AW00029466",
+    "cst_firstname": "L***",
+    "cst_lastname": "J***",
+    "cst_marital_status": "M",
+    "cst_gndr": null,
+    "cst_create_date": "2026-01-26"
+   },
+   {
+    "cst_id": "29466",
+    "cst_key": "AW00029466",
+    "cst_firstname": "L***",
+    "cst_lastname": "J***",
+    "cst_marital_status": "M",
+    "cst_gndr": "M",
+    "cst_create_date": "2026-01-27"
+   },
+   {
+    "cst_id": "29473",
+    "cst_key": "AW00029473",
+    "cst_firstname": "C***",
+    "cst_lastname": null,
+    "cst_marital_status": null,
+    "cst_gndr": null,
+    "cst_create_date": "2026-01-25"
+   },
+   {
+    "cst_id": "29473",
+    "cst_key": "AW00029473",
+    "cst_firstname": "C***",
+    "cst_lastname": "S***",
+    "cst_marital_status": "S",
+    "cst_gndr": null,
+    "cst_create_date": "2026-01-26"
+   }
+  ],
+  "sls_order_dt_invalid": {
+   "zero": 17,
+   "wrong_length": 2,
+   "unparseable_8_digit": 0,
+   "invalid_total": 19,
+   "min": "2010-12-29",
+   "max": "2014-01-28",
+   "examples": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ]
+  },
+  "sls_ship_dt_invalid": {
+   "zero": 0,
+   "wrong_length": 0,
+   "unparseable_8_digit": 0,
+   "invalid_total": 0,
+   "min": "2011-01-05",
+   "max": "2014-02-04",
+   "examples": []
+  },
+  "sls_due_dt_invalid": {
+   "zero": 0,
+   "wrong_length": 0,
+   "unparseable_8_digit": 0,
+   "invalid_total": 0,
+   "min": "2011-01-10",
+   "max": "2014-02-09",
+   "examples": []
+  },
+  "order_after_ship_or_due": 0,
+  "sales_math": {
+   "sales_null": 8,
+   "sales_zero_or_negative": 5,
+   "price_null": 7,
+   "price_zero_or_negative": 5,
+   "quantity_zero_or_negative": 0,
+   "complete_rows_where_sales_not_equal_qty_x_price": 20,
+   "rows_with_any_sales_issue": 35
+  },
+  "product": {
+   "cost_null": 2,
+   "cost_negative": 0,
+   "end_before_start": 200,
+   "end_not_null": 200,
+   "end_null": 197,
+   "prd_key_versions": 179
+  },
+  "birthdate": {
+   "as_of": "2026-12-02",
+   "malformed": 0,
+   "future": 16,
+   "before_1924": 15,
+   "min": "1916-02-10",
+   "max": "9999-11-20"
+  },
+  "key_match": {
+   "sales.sls_cust_id -> cust.cst_id (raw)": {
+    "rule": "as is",
+    "child_rows": 60398,
+    "orphans": 0,
+    "orphan_examples": []
+   },
+   "sales.sls_prd_key -> prd.prd_key (raw)": {
+    "rule": "as is",
+    "child_rows": 60398,
+    "orphans": 60398,
+    "orphan_examples": [
+     "BK-R93R-62",
+     "BK-M82S-44",
+     "BK-M82S-44",
+     "BK-R50B-62",
+     "BK-M82S-44"
+    ]
+   },
+   "sales.sls_prd_key -> prd.prd_key[6:]": {
+    "rule": "drop first 6 chars of prd_key",
+    "child_rows": 60398,
+    "orphans": 0,
+    "orphan_examples": []
+   },
+   "erp_cust.CID -> cust.cst_key (raw)": {
+    "rule": "as is",
+    "child_rows": 18484,
+    "orphans": 11042,
+    "orphan_examples": [
+     "NASAW00011000",
+     "NASAW00011001",
+     "NASAW00011002",
+     "NASAW00011003",
+     "NASAW00011004"
+    ]
+   },
+   "erp_cust.CID minus 'NAS' -> cust.cst_key": {
+    "rule": "remove leading NAS",
+    "child_rows": 18484,
+    "orphans": 0,
+    "orphan_examples": []
+   },
+   "erp_loc.CID -> cust.cst_key (raw)": {
+    "rule": "as is",
+    "child_rows": 18484,
+    "orphans": 18484,
+    "orphan_examples": [
+     "AW-00011000",
+     "AW-00011001",
+     "AW-00011002",
+     "AW-00011003",
+     "AW-00011004"
+    ]
+   },
+   "erp_loc.CID minus '-' -> cust.cst_key": {
+    "rule": "remove '-'",
+    "child_rows": 18484,
+    "orphans": 0,
+    "orphan_examples": []
+   },
+   "prd.prd_key[:5] '-'->'_' -> erp_cat.ID": {
+    "rule": "first 5 chars, '-' to '_'",
+    "child_rows": 397,
+    "orphans": 7,
+    "orphan_examples": [
+     "CO_PE",
+     "CO_PE",
+     "CO_PE",
+     "CO_PE",
+     "CO_PE"
+    ]
+   }
+  },
+  "personal_data_columns": [
+   "cst_firstname",
+   "cst_lastname",
+   "BDATE",
+   "GEN",
+   "cst_gndr",
+   "CNTRY"
+  ]
+ }
+}

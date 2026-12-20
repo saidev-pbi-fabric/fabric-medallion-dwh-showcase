@@ -1,0 +1,16 @@
+Layer B8b_v2-summary-fix: 15 changed file(s), 14 visual(s)
+0. Plan first: FAIL
+   - 'rules' changed after the record commit
+   - lookup commands changed after the record commit
+A. Scope: PASS
+B. Rules cited: FAIL
+   - quote not in source (or under 15 chars): references/authoring/slicers-part-02.md: **Sizing**:
+   - quote not in source (or under 15 chars): references/authoring/slicers-part-02.md: **Sizing**:
+C. Lookups: PASS
+D. Validator: PASS
+E. No drift: PASS
+G. Lessons: PASS
+   note: exception used: PBIR_SLICER_HEIGHT_BELOW_FLOOR on definition/pages/summary/visuals/p1-country-slicer/visual.json
+   note: exception used: PBIR_SLICER_HEIGHT_BELOW_FLOOR on definition/pages/summary/visuals/p1-year-slicer/visual.json
+F. Fix rounds: 0 of 2
+LAYER B8b_v2-summary-fix: FAIL

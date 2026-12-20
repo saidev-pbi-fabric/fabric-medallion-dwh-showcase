@@ -1,0 +1,88 @@
+{
+ "state": "default",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi",
+ "ready": true,
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Summary. Growth and Customers are unavailable until those pages are added.",
+   "text": "Summary"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Filter Summary by year",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Filter Summary by country",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales 2013\n\n16,344,878\n\nvs 2012 -- --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders 2013\n\n21,287\n\nvs 2012 -- --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Buyers 2013\n\n17,427\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per Order 2013\n\n768\n\n2012 --"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by Month and Year ",
+   "text": "Sales by Month and Year\nScroll up\nScroll down\nScroll left\nScroll right\nMonth Name\n \n2011\n \n2012\n \n2013\n \nJanuary\n469,795\nAdditional Conditional Formatting\n495,363\nAdditional Conditional Formatting\n857,758\nAdditional Conditional Formatting\nFebruary\n466,307\nAdditional Conditional Formatting\n506,992\nAdditional Conditional Formatting\n771,218\nAdditional Conditional Formatting\nMarch\n485,165\nAdditional Conditional Formatting\n373,478\nAdditional Conditional Formatting\n1,049,732\nAdditional Conditional Formatting\nApril\n502,042\nAdditional Conditional Formatting\n400,324\nAdditional Conditional Formatting\n1,045,860\nAdditional Conditional Formatting\nMay\n561,647\nAdditional Conditional Formatting\n358,866\nAdditional Conditional Formatting\n1,284,456\nAdditional Conditional Formatting\nJune\n737,793\nAdditional Conditional Formatting\n555,142\nAdditional Conditional Formatting\n1,642,948\nAdditional Conditional Formatting\nJuly\n596,710\nAdditional Conditional Formatting\n444,533\nAdditional Conditional Formatting\n1,371,595\nAdditional Conditional Formatting\nAugust\n614,516\nAdditional Conditional Formatting\n523,887\nAdditional Conditional Formatting\n1,545,910\nAdditional Conditional Formatting\nSeptember\n603,047\nAdditional Conditional Formatting\n486,149\nAdditional Conditional Formatting\n1,447,324\nAdditional Conditional Formatting\nOctober\n708,164\nAdditional Conditional Formatting\n535,125\nAdditional Conditional Formatting\n1,673,261\nAdditional Conditional Formatting\nNovember\n660,507\nAdditional Conditional Formatting\n537,918\nAdditional Conditional Formatting\n1,780,688\nAdditional Conditional Formatting\nDecember\n669,395\nAdditional Conditional Formatting\n624,454\nAdditional Conditional Formatting\n1,874,128\nAdditional Conditional Formatting\nTotal\n7,075,088\n5,842,231\n16,344,878"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket Orders by Year and Basket Type (100%) ",
+   "text": "Basket Orders by Year and Basket Type (100%)\n0%\n20%\n40%\n60%\n80%\n100%\n2011\n2012\n2013\n100.0%\n98.1%\n5.7%\n39.9%\n54.4%\nBike only\nBike + add-on\nAdd-on only"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "What changed ",
+   "text": "What changed\n\n2012: cheaper bike models. The lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%.\n\n \n\nEnd of 2012: add-ons. Accessories and clothing first sold on 2012-12-28.\n\n \n\n2013: add-on only orders. 11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on.\n\n \n\nSales per order fell from 1,787 to 768 because of these two changes. No product got cheaper from one year to the next."
+  }
+ ]
+}

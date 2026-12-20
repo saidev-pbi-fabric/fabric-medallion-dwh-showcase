@@ -1,0 +1,13 @@
+EVALUATE
+VAR Bk =
+    SELECTCOLUMNS (
+        CALCULATETABLE ( SUMMARIZE ( Sales, Sales[Order Number], 'Date'[Year], Customer[Country], Product[Subcategory] ), Product[Category] = "Bikes", NOT ISBLANK ( Sales[order_date] ) ),
+        Sales[Order Number], 'Date'[Year], Customer[Country], "bike", Product[Subcategory]
+    )
+VAR Ad =
+    SELECTCOLUMNS (
+        CALCULATETABLE ( SUMMARIZE ( Sales, Sales[Order Number], Product[Subcategory] ), Product[Category] <> "Bikes", NOT ISBLANK ( Sales[order_date] ) ),
+        Sales[Order Number], "addon", Product[Subcategory]
+    )
+RETURN
+GROUPBY ( NATURALINNERJOIN ( Bk, Ad ), 'Date'[Year], Customer[Country], [bike], [addon], "orders", COUNTX ( CURRENTGROUP (), 1 ) )

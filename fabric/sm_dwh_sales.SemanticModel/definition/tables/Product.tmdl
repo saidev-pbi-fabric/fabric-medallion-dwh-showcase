@@ -1,0 +1,143 @@
+/// One row per current product (gold.dim_products). Key -1 is the Unknown row; no sales line uses it.
+table Product
+	lineageTag: 385f630f-1a63-4565-b209-24649883908f
+	sourceLineageTag: [gold].[dim_products]
+
+	column product_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: b8476c50-72ba-4d00-921d-a23ed05e9447
+		sourceLineageTag: product_key
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b6c52b7d-354a-4fb4-be88-004f3456b597
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = User
+
+	/// Product business number, for example BK-M68B-42.
+	column 'Product Number'
+		dataType: string
+		lineageTag: 83d8f504-3c37-4e9f-b2fd-9c2b598406f1
+		sourceLineageTag: product_number
+		summarizeBy: none
+		sourceColumn: product_number
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Product name including model, colour and size, for example Mountain-200 Black- 46.
+	column 'Product Name'
+		dataType: string
+		lineageTag: 819bc8e8-7a20-425e-8ce8-b5e6044d61cb
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category ID'
+		dataType: string
+		isHidden
+		lineageTag: 6c68aa64-1c41-407f-a4ec-211d6bef6287
+		sourceLineageTag: category_id
+		summarizeBy: none
+		sourceColumn: category_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Bikes, Accessories or Clothing. n/a for 7 products with no category (none sold).
+	column Category
+		dataType: string
+		lineageTag: 5ec83a91-f94d-4306-94d2-b8fc2dfcfb0e
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Product subcategory, for example Road Bikes, Helmets or Jerseys.
+	column Subcategory
+		dataType: string
+		lineageTag: 24280693-2697-496a-9c9e-8a40fb79b96d
+		sourceLineageTag: subcategory
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Maintenance
+		dataType: string
+		isHidden
+		lineageTag: 2bc1284a-8d12-4399-9200-4348babec694
+		sourceLineageTag: maintenance
+		summarizeBy: none
+		sourceColumn: maintenance
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Cost on the current product row only. Not used: margin is out of scope (business_problem.md section 7).
+	column Cost
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 9a493f4e-820d-4c6f-9737-ea03926a0293
+		sourceLineageTag: cost
+		summarizeBy: none
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = User
+
+	/// Road, Mountain, Touring or Other Sales. Accessories and clothing can sit in any line.
+	column 'Product Line'
+		dataType: string
+		lineageTag: b373e78d-1afa-41d8-af3c-e10ad02fdc08
+		sourceLineageTag: product_line
+		summarizeBy: none
+		sourceColumn: product_line
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 328136cf-349e-4074-a6e4-11b86a443cad
+		sourceLineageTag: start_date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 7d1f3c2a-5b6e-4a8d-9c0f-1e2d3c4b5a61
+
+		level Category
+			lineageTag: 7d1f3c2a-5b6e-4a8d-9c0f-1e2d3c4b5a62
+			column: Category
+
+		level Subcategory
+			lineageTag: 7d1f3c2a-5b6e-4a8d-9c0f-1e2d3c4b5a63
+			column: Subcategory
+
+		level 'Product Name'
+			lineageTag: 7d1f3c2a-5b6e-4a8d-9c0f-1e2d3c4b5a64
+			column: 'Product Name'
+
+	partition dim_products = entity
+		mode: directLake
+		source
+			entityName: dim_products
+			schemaName: gold
+			expressionSource: 'DirectLake - OneLake'
+

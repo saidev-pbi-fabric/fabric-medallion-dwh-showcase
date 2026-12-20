@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Sales Review design review. Open in Edge with the two supplied PNGs beside this file in img/.
+     At 1366 × 768 the page shows both captures, two numbered fixes, and the link to the detail. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Review | Design review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #fff;
+      --foreground: #212121;
+      --primary: #17171c;
+      --accent: #f1f5ff;
+      --border: #d9d9dd;
+      --brand: #d94f30;
+      --destructive: #b30000;
+      --ring: #4c6ee6;
+      --heading-font: 'Space Grotesk', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      --body-font: Inter, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font: 16px/1.35 var(--body-font);
+      overflow-wrap: anywhere;
+    }
+    main { max-width: 1328px; margin: auto; padding: 14px 24px; }
+    h1, h2, p, figure { margin: 0; }
+    h1, h2 { color: var(--primary); font-family: var(--heading-font); }
+    h1 { font-size: 30px; }
+    h2 { font-size: 20px; }
+    header { border-bottom: 2px solid var(--brand); padding-bottom: 8px; }
+    .stage, figcaption { font-size: 14px; }
+    .stage { margin-bottom: 3px; }
+    .questions { margin: 10px 0; padding: 8px 12px; background: var(--accent); border-radius: 8px; }
+    ul, ol { margin: 4px 0; padding-left: 24px; }
+    ol li + li { margin-top: 3px; }
+    .pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+    figure { min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 6px; }
+    figcaption { margin-bottom: 4px; font-weight: 600; }
+    .canvas { position: relative; }
+    .canvas img { display: block; width: 100%; height: auto; }
+    .box { position: absolute; border: 2px solid var(--destructive); pointer-events: none; }
+    .badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 0 5px;
+      background: var(--destructive);
+      color: var(--background);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .detail { margin-top: 8px; }
+    a { color: var(--primary); }
+    a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    @media (max-width: 800px) { .pages { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { main { padding: 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sales Review</h1>
+      <p class="stage">Pre-deployment design review</p>
+      <p>Summary shows sales rising and order value falling. Growth needs clear comparison years and full product names before release.</p>
+    </header>
+
+    <section class="questions">
+      <h2>Questions for the sales manager</h2>
+      <ul>
+        <li>How did sales do, and is the growth healthy?</li>
+        <li>Which countries, categories, and products drove the change?</li>
+      </ul>
+    </section>
+
+    <div class="pages">
+      <figure>
+        <figcaption>Summary</figcaption>
+        <div class="canvas">
+          <img src="img/summary.png" width="921" height="552" alt="Summary for 2013, all countries. Sales, orders, and buyers rose while sales per order fell. Monthly sales and basket mix appear below the cards.">
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Growth</figcaption>
+        <div class="canvas">
+          <img src="img/growth.png" width="921" height="552" alt="Growth for 2013, all countries. Fix 1 marks both charts because their dates are fixed. Fix 2 marks Top movers because product names are cut off.">
+          <div class="box" style="left: 2.4787%; top: 37.5433%; width: 46.662%; height: 62.0943%" aria-hidden="true">
+            <span class="badge">1</span>
+          </div>
+          <div class="box" style="left: 50.5336%; top: 37.5433%; width: 46.662%; height: 62.0943%" aria-hidden="true">
+            <span class="badge">1</span>
+          </div>
+          <div class="box" style="left: 52.8%; top: 49.5%; width: 11.2%; height: 22.5%" aria-hidden="true">
+            <span class="badge">2</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <section>
+      <h2>Top 3 fixes</h2>
+      <ol>
+        <li>Growth &gt; Both charts: Dates are fixed at 2012 to 2013. Fix: Show the selected year and its comparison year.</li>
+        <li>Growth &gt; Top movers: Three product names are cut off. Fix: Give the full names more room.</li>
+      </ol>
+    </section>
+
+    <p class="detail"><a href="sales_review_design_review_detail.md">Also: 7 minor, 4 to check by eye, 3 questions</a></p>
+  </main>
+</body>
+</html>

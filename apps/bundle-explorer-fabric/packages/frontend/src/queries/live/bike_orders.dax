@@ -1,0 +1,8 @@
+EVALUATE
+FILTER (
+    CALCULATETABLE (
+        SUMMARIZECOLUMNS ( 'Date'[Year], Customer[Country], Product[Subcategory], "orders", DISTINCTCOUNT ( Sales[Order Number] ) ),
+        Product[Category] = "Bikes"
+    ),
+    NOT ISBLANK ( 'Date'[Year] )
+)

@@ -1,0 +1,130 @@
+{
+ "expected": {
+  "default": [
+   "16,344,878",
+   "21,287",
+   "17,427",
+   "768",
+   "29,262,197"
+  ],
+  "australia": [
+   "4,338,832",
+   "4,640",
+   "3,532",
+   "935",
+   "9,030,743"
+  ]
+ },
+ "arms": {
+  "A": {
+   "validators": {
+    "msft_errors": 18,
+    "msft_kinds": {
+     "PBIR_ROLE_UNKNOWN": 4,
+     "PBIR_FORMATTING_OBJECT_UNKNOWN": 12,
+     "PBIR_SLICER_HEIGHT_BELOW_FLOOR": 2
+    },
+    "pbir_passed": true
+   },
+   "geometry": {
+    "inventory_missing": [],
+    "geometry_off": [],
+    "visual_files": 10
+   },
+   "numbers": {
+    "default": {
+     "expected": [
+      "16,344,878",
+      "21,287",
+      "17,427",
+      "768",
+      "29,262,197"
+     ],
+     "found": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "ready": true,
+     "sideways": false
+    },
+    "australia": {
+     "expected": [
+      "4,338,832",
+      "4,640",
+      "3,532",
+      "935",
+      "9,030,743"
+     ],
+     "found": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "ready": true,
+     "sideways": false
+    }
+   }
+  },
+  "C": {
+   "validators": {
+    "msft_errors": 13,
+    "msft_kinds": {
+     "PBIR_THEME_FILE_NAME_MISMATCH": 1,
+     "PBIR_THEME_VISUAL_PROP_UNKNOWN": 10,
+     "PBIR_SLICER_HEIGHT_BELOW_FLOOR": 2
+    },
+    "pbir_passed": true
+   },
+   "geometry": {
+    "inventory_missing": [],
+    "geometry_off": [
+     "p1-page-navigator (max diff 640 px)"
+    ],
+    "visual_files": 13
+   },
+   "numbers": {
+    "default": {
+     "expected": [
+      "16,344,878",
+      "21,287",
+      "17,427",
+      "768",
+      "29,262,197"
+     ],
+     "found": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "ready": true,
+     "sideways": false
+    },
+    "australia": {
+     "expected": [
+      "4,338,832",
+      "4,640",
+      "3,532",
+      "935",
+      "9,030,743"
+     ],
+     "found": [
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "ready": true,
+     "sideways": false
+    }
+   }
+  }
+ }
+}

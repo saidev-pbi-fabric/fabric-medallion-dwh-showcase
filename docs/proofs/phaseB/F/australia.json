@@ -1,0 +1,104 @@
+{
+ "state": "australia",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi&filter=Customer%2FCountry%20eq%20%27Australia%27",
+ "ready": true,
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "Year\nAll"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "Country\nAll"
+  },
+  {
+   "x": 617,
+   "y": 200,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation . Click here to follow",
+   "text": ""
+  },
+  {
+   "x": 617,
+   "y": 200,
+   "w": 0,
+   "h": 0,
+   "aria": "",
+   "text": ""
+  },
+  {
+   "x": 617,
+   "y": 200,
+   "w": 0,
+   "h": 0,
+   "aria": "",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales\n\n4M"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders\n\n5K"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Buyers\n\n4K"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per Order\n\n935"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by Month and Year ",
+   "text": "Sales by Month and Year\nScroll up\nScroll down\nScroll left\nScroll right\nMonth Name\n2011\n \n2012\n \n2013\n \nTotal\nJanuary\n207,119\n123,770\n227,831\n558,720\nFebruary\n204,140\n141,016\n175,443\n520,599\nMarch\n177,381\n131,533\n339,389\n648,303\nApril\n214,581\n177,596\n332,835\n725,012\nMay\n217,625\n110,922\n355,278\n683,825\nJune\n267,216\n197,289\n364,088\n828,593\nJuly\n223,097\n190,153\n392,097\n805,347\nAugust\n190,009\n222,503\n434,938\n847,450\nSeptember\n218,146\n194,024\n385,364\n797,534\nOctober\n228,018\n215,327\n457,719\n901,064\nNovember\n215,713\n197,691\n410,784\n824,188\nDecember\n200,544\n226,498\n463,066\n890,108\nTotal\n2,563,589\n2,128,322\n4,338,832\n9,030,743"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket Orders by Year and Basket Type ",
+   "text": "Basket Orders by Year and Basket Type\n0%\n20%\n40%\n60%\n80%\n100%\n2011\n2012\n2013\n100.0%\n10.0%\n98.5%\n45.0%\n45.0%\nBike only\nBike + add-on\nAdd-on only"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "What changed ",
+   "text": "What changed\n\n2012: cheaper bike models. The lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%.\n\n \n\nEnd of 2012: add-ons. Accessories and clothing first sold on 2012-12-28.\n\n \n\n2013: add-on only orders. 11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on.\n\n \n\nSales per order fell from 1,787 to 768 because of these two changes. No product got cheaper from one year to the next."
+  }
+ ]
+}

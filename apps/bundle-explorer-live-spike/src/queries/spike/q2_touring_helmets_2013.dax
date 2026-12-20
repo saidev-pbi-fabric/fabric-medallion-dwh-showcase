@@ -1,0 +1,9 @@
+EVALUATE
+VAR Y = 2013
+VAR TouringOrders = CALCULATETABLE ( VALUES ( Sales[Order Number] ), 'Date'[Year] = Y, Product[Subcategory] = "Touring Bikes" )
+VAR HelmetOrders = CALCULATETABLE ( VALUES ( Sales[Order Number] ), 'Date'[Year] = Y, Product[Subcategory] = "Helmets" )
+RETURN
+ROW (
+    "TouringOrders", COUNTROWS ( TouringOrders ),
+    "TouringWithHelmets", COUNTROWS ( INTERSECT ( TouringOrders, HelmetOrders ) )
+)

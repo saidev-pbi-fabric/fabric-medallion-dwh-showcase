@@ -1,0 +1,175 @@
+{
+ "state": "default",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi",
+ "ready": true,
+ "reason": "",
+ "canvasBox": {
+  "x": 254,
+  "y": 124,
+  "width": 1112,
+  "height": 752
+ },
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Year",
+   "text": "Year"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Country",
+   "text": "Country"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Sales and order value by year",
+   "text": "Sales and order value by year"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "2013"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Summary navigation",
+   "text": "Summary"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Growth navigation. Go to Growth",
+   "text": "Growth"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales are up 179.8% on 2012 across all countries."
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per order fell 57.0%."
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Image",
+   "text": ""
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales\n\n$16.34M\n\nvs 2012 ▲ 179.8%"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders\n\n21,287\n\nvs 2012 ▲ 551.2%"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Buyers\n\n17,427\n\nvs 2012 ▲ 435.4%"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per Order\n\n$768\n\nvs 2012 ▼ 57.0%"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Sales by month",
+   "text": ""
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Orders by month",
+   "text": ""
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Buyers by month",
+   "text": ""
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Sales per Order by month",
+   "text": ""
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by month One line per year; 2013 is the highlight ",
+   "text": "Sales by month\nOne line per year; 2013 is the highlight\n$0.5M\n$1.0M\n$1.5M\n$2.0M\nJanuary\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember\nSales 2011\nSales 2012\nSales 2013"
+  },
+  {
+   "x": 264,
+   "y": 161,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket orders by year (100% stacked) Share of orders by basket type ",
+   "text": "Basket orders by year (100% stacked)\nShare of orders by basket type\n2011\n2012\n2013\n100%\n6%\n98%\n40%\n54%\nBike only\nBike + add-on\nAdd-on only"
+  }
+ ]
+}

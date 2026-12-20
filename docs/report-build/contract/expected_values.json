@@ -1,0 +1,790 @@
+{
+  "status": "partial: filtered measure context and missing basket rows require queries",
+  "sources": [
+    "live_values.json",
+    "page2_extra_values.json",
+    "monthly_buyers_values.json"
+  ],
+  "notes": [
+    "Values are unrounded source values; display formats round as shown. Axis ticks and year labels are presentation settings.",
+    "Growth country card uses growth-country-card because the HTML also uses growth-country for the country slicer.",
+    "Filter results marked needs query because measure definitions and filter semantics are not established.",
+    "visible_labels defines expected display tokens by visual. Data labels reference raw values and their display format; literal tokens cover presentation ticks, years and product identifiers. Unlabeled chart marks and sparkline points are excluded."
+  ],
+  "states": {
+    "default": {
+      "filter": "All years and countries; displayed samples compare 2013 with 2012",
+      "visuals": {
+        "summary-heading": {
+          "sales_yoy_percent": 179.77116960969192,
+          "sales_per_order_yoy_percent": -57.03612752130019
+        },
+        "summary-sales": {
+          "value": 16344878,
+          "yoy_percent": 179.77116960969192
+        },
+        "summary-orders": {
+          "value": 21287,
+          "yoy_percent": 551.1777301927194
+        },
+        "summary-buyers": {
+          "value": 17427,
+          "yoy_percent": 435.39170506912444
+        },
+        "summary-order-value": {
+          "value": 767.8337952741109,
+          "yoy_percent": -57.03612752130019
+        },
+        "summary-sales-spark": {
+          "January": 857758,
+          "February": 771218,
+          "March": 1049732,
+          "April": 1045860,
+          "May": 1284456,
+          "June": 1642948,
+          "July": 1371595,
+          "August": 1545910,
+          "September": 1447324,
+          "October": 1673261,
+          "November": 1780688,
+          "December": 1874128
+        },
+        "summary-orders-spark": {
+          "January": 632,
+          "February": 1421,
+          "March": 1690,
+          "April": 1612,
+          "May": 1792,
+          "June": 2007,
+          "July": 1875,
+          "August": 1964,
+          "September": 1884,
+          "October": 2131,
+          "November": 2087,
+          "December": 2192
+        },
+        "summary-buyers-spark": {
+          "January": 627,
+          "February": 1373,
+          "March": 1631,
+          "April": 1564,
+          "May": 1719,
+          "June": 1948,
+          "July": 1796,
+          "August": 1898,
+          "September": 1832,
+          "October": 2073,
+          "November": 2036,
+          "December": 2133
+        },
+        "summary-order-value-spark": {
+          "January": 1357.2120253164558,
+          "February": 542.7290640394089,
+          "March": 621.1431952662722,
+          "April": 648.7965260545906,
+          "May": 716.7723214285714,
+          "June": 818.6088689586447,
+          "July": 731.5173333333333,
+          "August": 787.123217922607,
+          "September": 768.2186836518047,
+          "October": 785.1999061473487,
+          "November": 853.2285577383805,
+          "December": 854.985401459854
+        },
+        "summary-monthly": {
+          "2011": {
+            "January": 469795,
+            "February": 466307,
+            "March": 485165,
+            "April": 502042,
+            "May": 561647,
+            "June": 737793,
+            "July": 596710,
+            "August": 614516,
+            "September": 603047,
+            "October": 708164,
+            "November": 660507,
+            "December": 669395
+          },
+          "2012": {
+            "January": 495363,
+            "February": 506992,
+            "March": 373478,
+            "April": 400324,
+            "May": 358866,
+            "June": 555142,
+            "July": 444533,
+            "August": 523887,
+            "September": 486149,
+            "October": 535125,
+            "November": 537918,
+            "December": 624454
+          },
+          "2013": {
+            "January": 857758,
+            "February": 771218,
+            "March": 1049732,
+            "April": 1045860,
+            "May": 1284456,
+            "June": 1642948,
+            "July": 1371595,
+            "August": 1545910,
+            "September": 1447324,
+            "October": 1673261,
+            "November": 1780688,
+            "December": 1874128
+          }
+        },
+        "summary-basket": {
+          "2011": {
+            "Bike only": 2216,
+            "Bike + add-on": 0,
+            "Add-on only": 0,
+            "displayed_share_percent": {
+              "Bike only": 100,
+              "Bike + add-on": 0,
+              "Add-on only": 0
+            }
+          },
+          "2012": {
+            "Bike only": 3207,
+            "Bike + add-on": 62,
+            "Add-on only": 0,
+            "displayed_share_percent": {
+              "Bike only": 98.10339553380238,
+              "Bike + add-on": 1.8966044661976138,
+              "Add-on only": 0
+            }
+          },
+          "2013": {
+            "Bike only": 1205,
+            "Bike + add-on": 8501,
+            "Add-on only": 11581,
+            "displayed_share_percent": {
+              "Bike only": 5.660731902099873,
+              "Bike + add-on": 39.93517170103819,
+              "Add-on only": 54.40409639686193
+            }
+          }
+        },
+        "growth-heading": {
+          "united_states_change": 3810305,
+          "bikes_change": 9514264,
+          "largest_product_decline": {
+            "product": "Road-250 Red- 48",
+            "sales_2012": 388437,
+            "sales_2013": 0,
+            "change": -388437
+          }
+        },
+        "growth-change": {
+          "value": 10502647,
+          "yoy_percent": 179.77116960969192
+        },
+        "growth-country-card": {
+          "country": "United States",
+          "share_percent": 36.2794731651935
+        },
+        "growth-category": {
+          "category": "Bikes",
+          "share_percent": 90.5892009890459
+        },
+        "growth-products": {
+          "declined": 18,
+          "compared": 80
+        },
+        "growth-waterfall": {
+          "start": 5842231,
+          "countries": {
+            "n/a": {
+              "sales_2012": 2314,
+              "sales_2013": 216667,
+              "change": 214353
+            },
+            "Australia": {
+              "sales_2012": 2128322,
+              "sales_2013": 4338832,
+              "change": 2210510
+            },
+            "France": {
+              "sales_2012": 648050,
+              "sales_2013": 1575769,
+              "change": 927719
+            },
+            "Canada": {
+              "sales_2012": 307592,
+              "sales_2013": 1085577,
+              "change": 777985
+            },
+            "United States": {
+              "sales_2012": 1434639,
+              "sales_2013": 5244944,
+              "change": 3810305
+            },
+            "Germany": {
+              "sales_2012": 608634,
+              "sales_2013": 1761691,
+              "change": 1153057
+            },
+            "United Kingdom": {
+              "sales_2012": 712680,
+              "sales_2013": 2121398,
+              "change": 1408718
+            }
+          },
+          "end": 16344878
+        },
+        "growth-movers": {
+          "gainers": [
+            {
+              "product": "Mountain-200 Black- 38",
+              "sales_2012": 342921,
+              "sales_2013": 945540,
+              "change": 602619
+            },
+            {
+              "product": "Mountain-200 Silver- 38",
+              "sales_2012": 371954,
+              "sales_2013": 967440,
+              "change": 595486
+            },
+            {
+              "product": "Mountain-200 Black- 42",
+              "sales_2012": 392343,
+              "sales_2013": 970785,
+              "change": 578442
+            }
+          ],
+          "decliners": [
+            {
+              "product": "Road-250 Red- 48",
+              "sales_2012": 388437,
+              "sales_2013": 0,
+              "change": -388437
+            },
+            {
+              "product": "Road-250 Red- 44",
+              "sales_2012": 346906,
+              "sales_2013": 0,
+              "change": -346906
+            },
+            {
+              "product": "Road-250 Red- 52",
+              "sales_2012": 322476,
+              "sales_2013": 0,
+              "change": -322476
+            }
+          ]
+        },
+        "summary-nav": {
+          "numeric_values": "none"
+        },
+        "summary-year": {
+          "numeric_values": "none"
+        },
+        "summary-country": {
+          "numeric_values": "none"
+        },
+        "growth-nav": {
+          "numeric_values": "none"
+        },
+        "growth-year": {
+          "numeric_values": "none"
+        },
+        "growth-country-slicer": {
+          "numeric_values": "none"
+        }
+      },
+      "visible_labels": {
+        "summary-heading": [
+          "2013",
+          {
+            "source": [
+              "sales_yoy_percent"
+            ],
+            "display": "179.8%"
+          },
+          "2012",
+          {
+            "source": [
+              "sales_per_order_yoy_percent"
+            ],
+            "display": "57.0%"
+          }
+        ],
+        "summary-sales": [
+          {
+            "source": [
+              "value"
+            ],
+            "display": "$16.34M"
+          },
+          {
+            "source": [
+              "yoy_percent"
+            ],
+            "display": "+179.8%"
+          },
+          "2012"
+        ],
+        "summary-orders": [
+          {
+            "source": [
+              "value"
+            ],
+            "display": "21,287"
+          },
+          {
+            "source": [
+              "yoy_percent"
+            ],
+            "display": "+551.2%"
+          },
+          "2012"
+        ],
+        "summary-buyers": [
+          {
+            "source": [
+              "value"
+            ],
+            "display": "17,427"
+          },
+          {
+            "source": [
+              "yoy_percent"
+            ],
+            "display": "+435.4%"
+          },
+          "2012"
+        ],
+        "summary-order-value": [
+          {
+            "source": [
+              "value"
+            ],
+            "display": "$768"
+          },
+          {
+            "source": [
+              "yoy_percent"
+            ],
+            "display": "-57.0%"
+          },
+          "2012"
+        ],
+        "summary-monthly": [
+          "2013",
+          "$0.0M",
+          "$0.5M",
+          "$1.0M",
+          "$1.5M",
+          "$2.0M",
+          "2013",
+          "2012",
+          "2011"
+        ],
+        "summary-basket": [
+          "100%",
+          "2011",
+          "2012",
+          {
+            "source": [
+              "2013",
+              "displayed_share_percent",
+              "Bike + add-on"
+            ],
+            "display": "40%"
+          },
+          {
+            "source": [
+              "2013",
+              "displayed_share_percent",
+              "Add-on only"
+            ],
+            "display": "54%"
+          },
+          "2013"
+        ],
+        "growth-heading": [
+          {
+            "source": [
+              "united_states_change"
+            ],
+            "display": "$3.81M"
+          },
+          {
+            "source": [
+              "bikes_change"
+            ],
+            "display": "$9.51M"
+          },
+          "250",
+          "48"
+        ],
+        "growth-change": [
+          {
+            "source": [
+              "value"
+            ],
+            "display": "$10.50M"
+          },
+          {
+            "source": [
+              "yoy_percent"
+            ],
+            "display": "+179.8%"
+          },
+          "2012"
+        ],
+        "growth-country-card": [
+          {
+            "source": [
+              "share_percent"
+            ],
+            "display": "36.3%"
+          }
+        ],
+        "growth-category": [
+          {
+            "source": [
+              "share_percent"
+            ],
+            "display": "90.6%"
+          }
+        ],
+        "growth-products": [
+          {
+            "source": [
+              "declined"
+            ],
+            "display": "18"
+          },
+          {
+            "source": [
+              "compared"
+            ],
+            "display": "80"
+          }
+        ],
+        "growth-waterfall": [
+          "2012",
+          "2013",
+          {
+            "source": [
+              "start"
+            ],
+            "display": "5.8M"
+          },
+          "2012",
+          {
+            "source": [
+              "countries",
+              "United States",
+              "change"
+            ],
+            "display": "+3.8M"
+          },
+          {
+            "source": [
+              "countries",
+              "Australia",
+              "change"
+            ],
+            "display": "+2.2M"
+          },
+          {
+            "source": [
+              "countries",
+              "United Kingdom",
+              "change"
+            ],
+            "display": "+1.4M"
+          },
+          {
+            "source": [
+              "countries",
+              "Germany",
+              "change"
+            ],
+            "display": "+1.2M"
+          },
+          {
+            "source": [
+              "countries",
+              "France",
+              "change"
+            ],
+            "display": "+0.9M"
+          },
+          {
+            "source": [
+              "countries",
+              "Canada",
+              "change"
+            ],
+            "display": "+0.8M"
+          },
+          {
+            "source": [
+              "countries",
+              "n/a",
+              "change"
+            ],
+            "display": "+0.2M"
+          },
+          {
+            "source": [
+              "end"
+            ],
+            "display": "16.3M"
+          },
+          "2013"
+        ],
+        "growth-movers": [
+          "2012",
+          "2013",
+          "200",
+          "38",
+          {
+            "source": [
+              "gainers",
+              "0",
+              "change"
+            ],
+            "display": "+$603K"
+          },
+          "200",
+          "38",
+          {
+            "source": [
+              "gainers",
+              "1",
+              "change"
+            ],
+            "display": "+$595K"
+          },
+          "200",
+          "42",
+          {
+            "source": [
+              "gainers",
+              "2",
+              "change"
+            ],
+            "display": "+$578K"
+          },
+          "250",
+          "48",
+          {
+            "source": [
+              "decliners",
+              "0",
+              "change"
+            ],
+            "display": "−$388K"
+          },
+          "250",
+          "44",
+          {
+            "source": [
+              "decliners",
+              "1",
+              "change"
+            ],
+            "display": "−$347K"
+          },
+          "250",
+          "52",
+          {
+            "source": [
+              "decliners",
+              "2",
+              "change"
+            ],
+            "display": "−$322K"
+          }
+        ]
+      }
+    },
+    "year_2012": {
+      "filter": "Year 2012",
+      "visuals": {
+        "summary-heading": "needs query",
+        "summary-sales": "needs query",
+        "summary-orders": "needs query",
+        "summary-buyers": "needs query",
+        "summary-order-value": "needs query",
+        "summary-sales-spark": "needs query",
+        "summary-orders-spark": "needs query",
+        "summary-buyers-spark": "needs query",
+        "summary-order-value-spark": "needs query",
+        "summary-monthly": {
+          "2012": {
+            "January": 495363,
+            "February": 506992,
+            "March": 373478,
+            "April": 400324,
+            "May": 358866,
+            "June": 555142,
+            "July": 444533,
+            "August": 523887,
+            "September": 486149,
+            "October": 535125,
+            "November": 537918,
+            "December": 624454
+          }
+        },
+        "summary-basket": {
+          "2012": {
+            "Bike only": 3207,
+            "Bike + add-on": 62,
+            "Add-on only": "needs query",
+            "displayed_share_percent": {
+              "Bike only": "needs query",
+              "Bike + add-on": "needs query",
+              "Add-on only": "needs query"
+            }
+          }
+        },
+        "growth-heading": "needs query",
+        "growth-change": "needs query",
+        "growth-country-card": "needs query",
+        "growth-category": "needs query",
+        "growth-products": "needs query",
+        "growth-waterfall": "needs query",
+        "growth-movers": "needs query",
+        "summary-nav": {
+          "numeric_values": "none"
+        },
+        "summary-year": {
+          "numeric_values": "none"
+        },
+        "summary-country": {
+          "numeric_values": "none"
+        },
+        "growth-nav": {
+          "numeric_values": "none"
+        },
+        "growth-year": {
+          "numeric_values": "none"
+        },
+        "growth-country-slicer": {
+          "numeric_values": "none"
+        }
+      }
+    },
+    "year_2013": {
+      "filter": "Year 2013",
+      "visuals": {
+        "summary-heading": "needs query",
+        "summary-sales": "needs query",
+        "summary-orders": "needs query",
+        "summary-buyers": "needs query",
+        "summary-order-value": "needs query",
+        "summary-sales-spark": "needs query",
+        "summary-orders-spark": "needs query",
+        "summary-buyers-spark": "needs query",
+        "summary-order-value-spark": "needs query",
+        "summary-monthly": {
+          "2013": {
+            "January": 857758,
+            "February": 771218,
+            "March": 1049732,
+            "April": 1045860,
+            "May": 1284456,
+            "June": 1642948,
+            "July": 1371595,
+            "August": 1545910,
+            "September": 1447324,
+            "October": 1673261,
+            "November": 1780688,
+            "December": 1874128
+          }
+        },
+        "summary-basket": {
+          "2013": {
+            "Bike only": 1205,
+            "Bike + add-on": 8501,
+            "Add-on only": 11581,
+            "displayed_share_percent": {
+              "Bike only": 5.660731902099873,
+              "Bike + add-on": 39.93517170103819,
+              "Add-on only": 54.40409639686193
+            }
+          }
+        },
+        "growth-heading": "needs query",
+        "growth-change": "needs query",
+        "growth-country-card": "needs query",
+        "growth-category": "needs query",
+        "growth-products": "needs query",
+        "growth-waterfall": "needs query",
+        "growth-movers": "needs query",
+        "summary-nav": {
+          "numeric_values": "none"
+        },
+        "summary-year": {
+          "numeric_values": "none"
+        },
+        "summary-country": {
+          "numeric_values": "none"
+        },
+        "growth-nav": {
+          "numeric_values": "none"
+        },
+        "growth-year": {
+          "numeric_values": "none"
+        },
+        "growth-country-slicer": {
+          "numeric_values": "none"
+        }
+      }
+    },
+    "united_states": {
+      "filter": "Country United States",
+      "visuals": {
+        "summary-heading": "needs query",
+        "summary-sales": "needs query",
+        "summary-orders": "needs query",
+        "summary-buyers": "needs query",
+        "summary-order-value": "needs query",
+        "summary-sales-spark": "needs query",
+        "summary-orders-spark": "needs query",
+        "summary-buyers-spark": "needs query",
+        "summary-order-value-spark": "needs query",
+        "summary-monthly": "needs query",
+        "summary-basket": "needs query",
+        "growth-heading": "needs query",
+        "growth-change": "needs query",
+        "growth-country-card": "needs query",
+        "growth-category": "needs query",
+        "growth-products": "needs query",
+        "growth-waterfall": {
+          "united_states_2012": 1434639,
+          "united_states_2013": 5244944,
+          "united_states_change": 3810305,
+          "rendered_state": "needs query"
+        },
+        "growth-movers": "needs query",
+        "summary-nav": {
+          "numeric_values": "none"
+        },
+        "summary-year": {
+          "numeric_values": "none"
+        },
+        "summary-country": {
+          "numeric_values": "none"
+        },
+        "growth-nav": {
+          "numeric_values": "none"
+        },
+        "growth-year": {
+          "numeric_values": "none"
+        },
+        "growth-country-slicer": {
+          "numeric_values": "none"
+        }
+      }
+    }
+  }
+}

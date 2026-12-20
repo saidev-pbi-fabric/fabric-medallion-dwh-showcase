@@ -1,0 +1,1495 @@
+{
+ "report": "rpt_dwh_sales",
+ "bound_to": {
+  "semantic_model": "sm_dwh_sales",
+  "id": "<MODEL_ID>",
+  "mode": "Direct Lake"
+ },
+ "source_of_truth": "docs/mockups/sales_review_mockup.html (approved 4 pages) and live model values",
+ "canvas": {
+  "width": 1280,
+  "height": 720,
+  "background": "#eeece7",
+  "visual_background": "#ffffff",
+  "visual_border": "#d9d9dd",
+  "corner_radius_px": 4
+ },
+ "theme": {
+  "tokens": {
+   "bg": "#ffffff",
+   "fg": "#212121",
+   "primary": "#17171c",
+   "brand": "#d94f30",
+   "accent": "#f1f5ff",
+   "secondary": "#eeece7",
+   "muted": "#75758a",
+   "border": "#d9d9dd",
+   "ring": "#4c6ee6",
+   "r": "16px"
+  },
+  "fonts": {
+   "heading": "'Segoe UI',-apple-system,Roboto,sans-serif",
+   "body": "'Segoe UI',-apple-system,Roboto,sans-serif"
+  },
+  "change_indicator_colours_seen": [
+   "#0f7a5c",
+   "#75758a",
+   "#d94f30"
+  ],
+  "chart_fill_colours_most_used_first": [
+   "#17171c",
+   "#4c6ee6",
+   "#d94f30"
+  ]
+ },
+ "pages": [
+  {
+   "number": 1,
+   "name": "Summary",
+   "canvas": {
+    "width": 1280,
+    "height": 720
+   },
+   "hidden": false,
+   "drill_through_field": null,
+   "header": {
+    "title": "Summary",
+    "subtitle": "Q1: how sales, orders, buyers and sales per order moved, 2011 to 2013 (KPI cards show 2013 against 2012)",
+    "bar_height": 52
+   },
+   "visuals": [
+    {
+     "id": "p1-page-navigator",
+     "name": "Page navigator",
+     "power_bi_visual_type": "Page navigator (3 buttons)",
+     "fields_and_measures": "None. Buttons for Summary, Growth and Customers. Page 4 is hidden and has its own Back button.",
+     "filters": "None",
+     "interaction": "Click a button to open that page. The button of the current page is filled dark.",
+     "question": "All",
+     "boxes": [
+      {
+       "x": 640,
+       "y": 10,
+       "w": 276,
+       "h": 32
+      }
+     ],
+     "place": "page header"
+    },
+    {
+     "id": "p1-year-slicer",
+     "name": "Year slicer",
+     "power_bi_visual_type": "Slicer (dropdown)",
+     "fields_and_measures": "Date[Year]",
+     "filters": "Page only, not synced to other pages",
+     "interaction": "Filters every visual on this page",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 930,
+       "y": 8,
+       "w": 150,
+       "h": 36
+      }
+     ],
+     "place": "page header"
+    },
+    {
+     "id": "p1-country-slicer",
+     "name": "Country slicer",
+     "power_bi_visual_type": "Slicer (dropdown)",
+     "fields_and_measures": "Customer[Country]",
+     "filters": "Page only, not synced to other pages",
+     "interaction": "Filters every visual on this page",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 1100,
+       "y": 8,
+       "w": 164,
+       "h": 36
+      }
+     ],
+     "place": "page header"
+    },
+    {
+     "id": "p1-sales-card",
+     "name": "Sales card",
+     "power_bi_visual_type": "Card (new) with sparkline",
+     "fields_and_measures": "Sales, Sales Prior Year, Sales YoY %. Sparkline axis: Date[Month Start]",
+     "filters": "Date[Year] = 2013 at visual level",
+     "interaction": "Sparkline cross-filters nothing",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p1-sales-card",
+       "label": "Sales 2013"
+      }
+     ],
+     "mockup_text": [
+      "16,344,878 / Sales 2013 / +179.8% vs 2012"
+     ],
+     "expected": {
+      "year": 2013,
+      "value": 16344878,
+      "prior_year": 5842231,
+      "change_vs_prior_year": 1.7977
+     }
+    },
+    {
+     "id": "p1-orders-card",
+     "name": "Orders card",
+     "power_bi_visual_type": "Card (new) with sparkline",
+     "fields_and_measures": "Orders, Orders Prior Year, Orders YoY %. Sparkline axis: Date[Month Start]",
+     "filters": "Date[Year] = 2013 at visual level",
+     "interaction": "No cross-filter",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 331,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p1-orders-card",
+       "label": "Orders 2013"
+      }
+     ],
+     "mockup_text": [
+      "21,287 / Orders 2013 / +551.2% vs 3,269"
+     ],
+     "expected": {
+      "year": 2013,
+      "value": 21287,
+      "prior_year": 3269,
+      "change_vs_prior_year": 5.5118
+     }
+    },
+    {
+     "id": "p1-buyers-card",
+     "name": "Buyers card",
+     "power_bi_visual_type": "Card (new) with sparkline",
+     "fields_and_measures": "Buyers, Buyers Prior Year (model measure, 3,255 for 2012), change shown as a reference label. Sparkline axis: Date[Month Start]",
+     "filters": "Date[Year] = 2013 at visual level",
+     "interaction": "No cross-filter",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 646,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p1-buyers-card",
+       "label": "Buyers 2013"
+      }
+     ],
+     "mockup_text": [
+      "17,427 / Buyers 2013 / +435.4% vs 3,255"
+     ],
+     "expected": {
+      "year": 2013,
+      "value": 17427,
+      "prior_year": 3255,
+      "change_vs_prior_year": 4.3539
+     }
+    },
+    {
+     "id": "p1-sales-per-order-card",
+     "name": "Sales per Order card",
+     "power_bi_visual_type": "Card (new) with sparkline",
+     "fields_and_measures": "Sales per Order, Sales per Order Prior Year (model measure, 1,787 for 2012), change shown as a reference label. Sparkline axis: Date[Month Start]",
+     "filters": "Date[Year] = 2013 at visual level",
+     "interaction": "No cross-filter",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 961,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p1-sales-per-order-card",
+       "label": "Sales per Order 2013"
+      }
+     ],
+     "mockup_text": [
+      "768 / Sales per Order 2013 / -57.0% vs 1,787"
+     ],
+     "expected": {
+      "year": 2013,
+      "value": 767.8337952741109,
+      "prior_year": 1787.161517283573,
+      "change_vs_prior_year": -0.5704
+     }
+    },
+    {
+     "id": "p1-sales-by-month-and-year",
+     "name": "Sales by Month and Year",
+     "power_bi_visual_type": "Matrix with conditional formatting",
+     "fields_and_measures": "Rows: Date[Month Name]. Columns: Date[Year]. Values: Sales. Background colour: gradient on Sales, low light to high blue",
+     "filters": "Date[Year] 2011 to 2013 at visual level (36 full months), not a page filter",
+     "interaction": "Click a cell to cross-filter the stacked column chart. Default tooltip shows Orders",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 160,
+       "w": 410,
+       "h": 544,
+       "id": "p1-sales-by-month-and-year",
+       "label": "358,866"
+      }
+     ],
+     "mockup_text": [
+      "Sales by Month and Year (matrix, heatmap) / 358,866 / 1,874,128"
+     ],
+     "expected": {
+      "cells": [
+       {
+        "year": 2011,
+        "month": "April",
+        "sales": 502042,
+        "orders": 157
+       },
+       {
+        "year": 2011,
+        "month": "August",
+        "sales": 614516,
+        "orders": 193
+       },
+       {
+        "year": 2011,
+        "month": "December",
+        "sales": 669395,
+        "orders": 222
+       },
+       {
+        "year": 2011,
+        "month": "February",
+        "sales": 466307,
+        "orders": 144
+       },
+       {
+        "year": 2011,
+        "month": "January",
+        "sales": 469795,
+        "orders": 144
+       },
+       {
+        "year": 2011,
+        "month": "July",
+        "sales": 596710,
+        "orders": 188
+       },
+       {
+        "year": 2011,
+        "month": "June",
+        "sales": 737793,
+        "orders": 230
+       },
+       {
+        "year": 2011,
+        "month": "March",
+        "sales": 485165,
+        "orders": 150
+       },
+       {
+        "year": 2011,
+        "month": "May",
+        "sales": 561647,
+        "orders": 174
+       },
+       {
+        "year": 2011,
+        "month": "November",
+        "sales": 660507,
+        "orders": 208
+       },
+       {
+        "year": 2011,
+        "month": "October",
+        "sales": 708164,
+        "orders": 221
+       },
+       {
+        "year": 2011,
+        "month": "September",
+        "sales": 603047,
+        "orders": 185
+       },
+       {
+        "year": 2012,
+        "month": "April",
+        "sales": 400324,
+        "orders": 219
+       },
+       {
+        "year": 2012,
+        "month": "August",
+        "sales": 523887,
+        "orders": 294
+       },
+       {
+        "year": 2012,
+        "month": "December",
+        "sales": 624454,
+        "orders": 355
+       },
+       {
+        "year": 2012,
+        "month": "February",
+        "sales": 506992,
+        "orders": 260
+       },
+       {
+        "year": 2012,
+        "month": "January",
+        "sales": 495363,
+        "orders": 252
+       },
+       {
+        "year": 2012,
+        "month": "July",
+        "sales": 444533,
+        "orders": 246
+       },
+       {
+        "year": 2012,
+        "month": "June",
+        "sales": 555142,
+        "orders": 318
+       },
+       {
+        "year": 2012,
+        "month": "March",
+        "sales": 373478,
+        "orders": 212
+       },
+       {
+        "year": 2012,
+        "month": "May",
+        "sales": 358866,
+        "orders": 207
+       },
+       {
+        "year": 2012,
+        "month": "November",
+        "sales": 537918,
+        "orders": 324
+       },
+       {
+        "year": 2012,
+        "month": "October",
+        "sales": 535125,
+        "orders": 313
+       },
+       {
+        "year": 2012,
+        "month": "September",
+        "sales": 486149,
+        "orders": 269
+       },
+       {
+        "year": 2013,
+        "month": "April",
+        "sales": 1045860,
+        "orders": 1612
+       },
+       {
+        "year": 2013,
+        "month": "August",
+        "sales": 1545910,
+        "orders": 1964
+       },
+       {
+        "year": 2013,
+        "month": "December",
+        "sales": 1874128,
+        "orders": 2192
+       },
+       {
+        "year": 2013,
+        "month": "February",
+        "sales": 771218,
+        "orders": 1421
+       },
+       {
+        "year": 2013,
+        "month": "January",
+        "sales": 857758,
+        "orders": 632
+       },
+       {
+        "year": 2013,
+        "month": "July",
+        "sales": 1371595,
+        "orders": 1875
+       },
+       {
+        "year": 2013,
+        "month": "June",
+        "sales": 1642948,
+        "orders": 2007
+       },
+       {
+        "year": 2013,
+        "month": "March",
+        "sales": 1049732,
+        "orders": 1690
+       },
+       {
+        "year": 2013,
+        "month": "May",
+        "sales": 1284456,
+        "orders": 1792
+       },
+       {
+        "year": 2013,
+        "month": "November",
+        "sales": 1780688,
+        "orders": 2087
+       },
+       {
+        "year": 2013,
+        "month": "October",
+        "sales": 1673261,
+        "orders": 2131
+       },
+       {
+        "year": 2013,
+        "month": "September",
+        "sales": 1447324,
+        "orders": 1884
+       }
+      ],
+      "year_totals": {
+       "2012": 5842231,
+       "2013": 16344878,
+       "2011": 7075088
+      }
+     }
+    },
+    {
+     "id": "p1-basket-orders-by-year-and-basket-type",
+     "name": "Basket Orders by Year and Basket Type",
+     "power_bi_visual_type": "100% stacked column chart",
+     "fields_and_measures": "Axis: Date[Year]. Legend: Basket Type[Basket Type]. Values: Basket Orders",
+     "filters": "Date[Year] 2011 to 2013 at visual level",
+     "interaction": "Click a segment to cross-highlight the matrix",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 436,
+       "y": 160,
+       "w": 420,
+       "h": 544,
+       "id": "p1-basket-orders-by-year-and-basket-type",
+       "label": "Bike only"
+      }
+     ],
+     "mockup_text": [
+      "Basket Orders by Year and Basket Type (100%) / Bike only / Bike + add-on / Add-on only / 0% / 25% / 50% / 75% / 100% / 100.0% / 2,216 / 2011 / 98.1% / 3,207 / 62 (1.9%) / 2012 / 5.7% 1,205 / 39.9% / 8,501 / 54.4% / 11,581 / 2013 / Orders per year: 2,216 | 3,269 | 21,287"
+     ],
+     "expected": {
+      "rows": [
+       {
+        "year": 2013,
+        "basket_type": "Bike + add-on",
+        "orders": 8501
+       },
+       {
+        "year": 2012,
+        "basket_type": "Bike + add-on",
+        "orders": 62
+       },
+       {
+        "year": 2013,
+        "basket_type": "Add-on only",
+        "orders": 11581
+       },
+       {
+        "year": 2011,
+        "basket_type": "Bike only",
+        "orders": 2216
+       },
+       {
+        "year": 2013,
+        "basket_type": "Bike only",
+        "orders": 1205
+       },
+       {
+        "year": 2012,
+        "basket_type": "Bike only",
+        "orders": 3207
+       }
+      ]
+     }
+    },
+    {
+     "id": "p1-what-changed",
+     "name": "What changed",
+     "power_bi_visual_type": "Text box (static text)",
+     "fields_and_measures": "None. Text from the business problem, section 3",
+     "filters": "None",
+     "interaction": "None",
+     "question": "1",
+     "boxes": [
+      {
+       "x": 866,
+       "y": 160,
+       "w": 398,
+       "h": 544,
+       "id": "p1-what-changed",
+       "label": "2012: cheaper bike models."
+      }
+     ],
+     "mockup_text": [
+      "What changed (text box) / 2012: cheaper bike models. / The lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%. / End of 2012: add-ons. / Accessories and clothing first sold on 2012-12-28. / 2013: add-on only orders. / 11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on. / Sales per order fell / from 1,787 to 768 because of these two changes. No product got cheaper from one year to the next."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "name": "Growth",
+   "canvas": {
+    "width": 1280,
+    "height": 720
+   },
+   "hidden": false,
+   "drill_through_field": null,
+   "header": {
+    "title": "Growth",
+    "subtitle": "Q2 and Q3: what drove the 2013 growth, which products lead and how the markets compare",
+    "bar_height": 52
+   },
+   "visuals": [
+    {
+     "id": "p2-page-navigator",
+     "name": "Page navigator",
+     "power_bi_visual_type": "Page navigator (3 buttons)",
+     "fields_and_measures": "None. Buttons for Summary, Growth and Customers. Page 4 is hidden and has its own Back button.",
+     "filters": "None",
+     "interaction": "Click a button to open that page. The button of the current page is filled dark.",
+     "question": "All",
+     "boxes": [
+      {
+       "x": 640,
+       "y": 10,
+       "w": 276,
+       "h": 32
+      }
+     ],
+     "place": "page header"
+    },
+    {
+     "id": "p2-sales-change-by-country",
+     "name": "Sales Change by Country",
+     "power_bi_visual_type": "Waterfall chart",
+     "fields_and_measures": "Category: Customer[Country]. Breakdown: Date[Year]. Y: Sales. Start 2012: 5,842,231, end 2013: 16,344,878",
+     "filters": "Date[Year] 2012 and 2013 at visual level. Country n/a stays visible",
+     "interaction": "Click a country bar to cross-filter the category waterfall and the top 10 table",
+     "question": "3",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 62,
+       "w": 700,
+       "h": 260,
+       "id": "p2-sales-change-by-country",
+       "label": "0"
+      }
+     ],
+     "mockup_text": [
+      "Sales Change 2012 to 2013 by Country (waterfall) / 0 / 4M / 8M / 12M / 16M / 5,842,231 / 2012 / +3,810,305 / United / States / +2,210,510 / Australia / +1,408,718 / United / Kingdom / +1,153,057 / Germany / +927,719 / France / +777,985 / Canada / +214,353 / n/a / 16,344,878 / 2013"
+     ],
+     "expected": {
+      "start_2012": 5842231,
+      "end_2013": 16344878,
+      "steps": [
+       {
+        "country": "n/a",
+        "change": 214353
+       },
+       {
+        "country": "Australia",
+        "change": 2210510
+       },
+       {
+        "country": "France",
+        "change": 927719
+       },
+       {
+        "country": "Canada",
+        "change": 777985
+       },
+       {
+        "country": "United States",
+        "change": 3810305
+       },
+       {
+        "country": "Germany",
+        "change": 1153057
+       },
+       {
+        "country": "United Kingdom",
+        "change": 1408718
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2-sales-change-by-category",
+     "name": "Sales Change by Category",
+     "power_bi_visual_type": "Waterfall chart",
+     "fields_and_measures": "Category: Product[Category]. Breakdown: Date[Year]. Y: Sales",
+     "filters": "Date[Year] 2012 and 2013 at visual level",
+     "interaction": "Click a category bar to cross-filter the country waterfall and the top 10 table",
+     "question": "2",
+     "boxes": [
+      {
+       "x": 726,
+       "y": 62,
+       "w": 538,
+       "h": 260,
+       "id": "p2-sales-change-by-category",
+       "label": "0"
+      }
+     ],
+     "mockup_text": [
+      "Sales Change 2012 to 2013 by Category (waterfall) / 0 / 4M / 8M / 12M / 16M / 5,842,231 / 2012 / +9,514,264 / Bikes / +665,285 / Accessories / +323,098 / Clothing / 16,344,878 / 2013"
+     ],
+     "expected": {
+      "start_2012": 5842231,
+      "end_2013": 16344878,
+      "steps": [
+       {
+        "category": "Bikes",
+        "change": 9514264
+       },
+       {
+        "category": "Clothing",
+        "change": 323098
+       },
+       {
+        "category": "Accessories",
+        "change": 665285
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2-markets-2013",
+     "name": "Markets 2013",
+     "power_bi_visual_type": "Scatter chart (bubble)",
+     "fields_and_measures": "Details: Customer[Country]. X: Buyers. Y: Sales per Buyer. Size: Sales",
+     "filters": "Date[Year] = 2013 at visual level. Country n/a not plotted (no buyer location)",
+     "interaction": "Analytics pane: average line on X and on Y. Quadrant labels are text boxes. Tooltip: the standard tooltip, with Sales, Buyers, Sales per Buyer and Sales YoY % added as tooltip fields for the hovered Customer[Country]; 2013 YoY: United States +265.6%, Australia +103.9%, United Kingdom +197.7%, Germany +189.4%, France +143.2%, Canada +252.9%. Click a bubble to cross-filter the table",
+     "question": "3",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 332,
+       "w": 640,
+       "h": 372,
+       "id": "p2-markets-2013",
+       "label": "0"
+      }
+     ],
+     "mockup_text": [
+      "Markets 2013: Buyers, Sales per Buyer and Sales (bubble chart) / 0 / 2,000 / 4,000 / 6,000 / 8,000 / 600 / 800 / 1,000 / 1,200 / 1,400 / Buyers (2013) / Sales per Buyer (2013) / Average Buyers: 2,851 / Average Sales per Buyer: 977 / Few buyers, high spend: win buyers / Many buyers, low spend: raise spend / United States / 6,909 | 759 | 5,244,944 / Australia / 3,532 | 1,228 | 4,338,832 / United Kingdom / 1,867 | 1,136 | 2,121,398 / Germany / 1,701 | 1,036 | 1,761,691 / France / 1,696 | 929 | 1,575,769 / Canada / 1,402 | 774 | 1,085,577 / Hover a bubble for the tooltip"
+     ],
+     "expected": {
+      "points": [
+       {
+        "country": "Germany",
+        "buyers": 1701,
+        "sales_per_buyer": 1036,
+        "sales": 1761691
+       },
+       {
+        "country": "Canada",
+        "buyers": 1402,
+        "sales_per_buyer": 774,
+        "sales": 1085577
+       },
+       {
+        "country": "Australia",
+        "buyers": 3532,
+        "sales_per_buyer": 1228,
+        "sales": 4338832
+       },
+       {
+        "country": "France",
+        "buyers": 1696,
+        "sales_per_buyer": 929,
+        "sales": 1575769
+       },
+       {
+        "country": "United States",
+        "buyers": 6909,
+        "sales_per_buyer": 759,
+        "sales": 5244944
+       },
+       {
+        "country": "United Kingdom",
+        "buyers": 1867,
+        "sales_per_buyer": 1136,
+        "sales": 2121398
+       }
+      ],
+      "average_lines": {
+       "buyers": 2851,
+       "sales_per_buyer": 977,
+       "note": "mean of the six plotted countries (Analytics pane average line)"
+      }
+     }
+    },
+    {
+     "id": "p2-top-10-products-by-sales",
+     "name": "Top 10 Products by Sales",
+     "power_bi_visual_type": "Table with data bars",
+     "fields_and_measures": "Product[Product Name], Product[Category], Sales (data bars on), Sales Share. Row 1: Mountain-200 Black- 46, 1,373,454. Rows 2 to 10 show the model values",
+     "filters": "Top N filter at visual level: 10 by Sales on Product[Product Name]",
+     "interaction": "Reacts to the waterfall and bubble selections. Product name is not a drill-through field",
+     "question": "2",
+     "boxes": [
+      {
+       "x": 666,
+       "y": 332,
+       "w": 598,
+       "h": 262,
+       "id": "p2-top-10-products-by-sales",
+       "label": ""
+      }
+     ],
+     "mockup_text": [
+      "Top 10 Products by Sales (table with data bars)"
+     ],
+     "expected": {
+      "rows": [
+       {
+        "rank": 1,
+        "product": "Mountain-200 Black- 46",
+        "category": "Bikes",
+        "sales": 1373454,
+        "sales_share": 0.0468
+       },
+       {
+        "rank": 2,
+        "product": "Mountain-200 Black- 42",
+        "category": "Bikes",
+        "sales": 1363128,
+        "sales_share": 0.0464
+       },
+       {
+        "rank": 3,
+        "product": "Mountain-200 Silver- 38",
+        "category": "Bikes",
+        "sales": 1339394,
+        "sales_share": 0.0456
+       },
+       {
+        "rank": 4,
+        "product": "Mountain-200 Silver- 46",
+        "category": "Bikes",
+        "sales": 1301029,
+        "sales_share": 0.0443
+       },
+       {
+        "rank": 5,
+        "product": "Mountain-200 Black- 38",
+        "category": "Bikes",
+        "sales": 1294854,
+        "sales_share": 0.0441
+       },
+       {
+        "rank": 6,
+        "product": "Mountain-200 Silver- 42",
+        "category": "Bikes",
+        "sales": 1257368,
+        "sales_share": 0.0428
+       },
+       {
+        "rank": 7,
+        "product": "Road-150 Red- 48",
+        "category": "Bikes",
+        "sales": 1205786,
+        "sales_share": 0.0411
+       },
+       {
+        "rank": 8,
+        "product": "Road-150 Red- 62",
+        "category": "Bikes",
+        "sales": 1202208,
+        "sales_share": 0.041
+       },
+       {
+        "rank": 9,
+        "product": "Road-150 Red- 52",
+        "category": "Bikes",
+        "sales": 1080556,
+        "sales_share": 0.0368
+       },
+       {
+        "rank": 10,
+        "product": "Road-150 Red- 56",
+        "category": "Bikes",
+        "sales": 1055510,
+        "sales_share": 0.036
+       }
+      ]
+     }
+    },
+    {
+     "id": "p2-reading-the-growth",
+     "name": "Reading the growth",
+     "power_bi_visual_type": "Text box (static text)",
+     "fields_and_measures": "None. Numbers from the two waterfalls",
+     "filters": "None",
+     "interaction": "None",
+     "question": "2, 3",
+     "boxes": [
+      {
+       "x": 666,
+       "y": 604,
+       "w": 598,
+       "h": 100,
+       "id": "p2-reading-the-growth",
+       "label": "The United States passed Australia in 2013."
+      }
+     ],
+     "mockup_text": [
+      "Reading the growth (text box) / The United States passed Australia in 2013. / 5.24M against 4.34M. / Bikes drive the growth. / Bikes add 9,514,264; accessories 665,285; clothing 323,098."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "name": "Customers",
+   "canvas": {
+    "width": 1280,
+    "height": 720
+   },
+   "hidden": false,
+   "drill_through_field": null,
+   "header": {
+    "title": "Customers",
+    "subtitle": "Q4 and Q5: repeat and new buyers, concentration, age groups and the customers behind them (all dates)",
+    "bar_height": 52
+   },
+   "visuals": [
+    {
+     "id": "p3-page-navigator",
+     "name": "Page navigator",
+     "power_bi_visual_type": "Page navigator (3 buttons)",
+     "fields_and_measures": "None. Buttons for Summary, Growth and Customers. Page 4 is hidden and has its own Back button.",
+     "filters": "None",
+     "interaction": "Click a button to open that page. The button of the current page is filled dark.",
+     "question": "All",
+     "boxes": [
+      {
+       "x": 640,
+       "y": 10,
+       "w": 276,
+       "h": 32
+      }
+     ],
+     "place": "page header"
+    },
+    {
+     "id": "p3-repeat-buyers-repeat-buyer-sales-top-20-buyers-sales",
+     "name": "Repeat Buyers, Repeat Buyer Sales %, Top 20% Buyers Sales %",
+     "power_bi_visual_type": "Card (new)",
+     "fields_and_measures": "Repeat Buyers, Repeat Buyer Sales %, Top 20% Buyers Sales %",
+     "filters": "None. Repeat means 2 or more orders over the full history",
+     "interaction": "No cross-filter",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p3-repeat-buyers-repeat-buyer-sales-top-20-buyers-sales-1",
+       "label": "Repeat Buyers"
+      },
+      {
+       "x": 331,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p3-repeat-buyers-repeat-buyer-sales-top-20-buyers-sales-2",
+       "label": "Repeat Buyer Sales %"
+      },
+      {
+       "x": 961,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p3-repeat-buyers-repeat-buyer-sales-top-20-buyers-sales-3",
+       "label": "Top 20% Buyers Sales %"
+      }
+     ],
+     "mockup_text": [
+      "6,865 / Repeat Buyers / 2 or more orders, full history",
+      "77.0% / Repeat Buyer Sales % / Share of all sales",
+      "66.4% / Top 20% Buyers Sales % / Concentration, for context"
+     ],
+     "expected": {
+      "Repeat Buyers": 6865,
+      "Repeat Buyer Sales %": 0.7702,
+      "Top 20% Buyers Sales %": 0.664
+     }
+    },
+    {
+     "id": "p3-add-on-return-rate",
+     "name": "Add-on Return Rate",
+     "power_bi_visual_type": "Card (new)",
+     "fields_and_measures": "Add-on Return Rate, with Add-on Buyers Returned and Add-on Buyers in the tooltip (2,766 of 17,026)",
+     "filters": "None. Add-ons started 2012-12-28, so the window is at most 13 months",
+     "interaction": "No cross-filter",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 646,
+       "y": 62,
+       "w": 303,
+       "h": 88,
+       "id": "p3-add-on-return-rate",
+       "label": "Add-on Return Rate"
+      }
+     ],
+     "mockup_text": [
+      "16.2% / Add-on Return Rate / 2,766 of 17,026 add-on buyers"
+     ],
+     "expected": {
+      "Add-on Return Rate": 0.1625,
+      "Add-on Buyers": 17026,
+      "Add-on Buyers Returned": 2766
+     }
+    },
+    {
+     "id": "p3-new-buyers-by-first-order-year",
+     "name": "New Buyers by First Order Year",
+     "power_bi_visual_type": "Clustered column chart",
+     "fields_and_measures": "X axis: Date[Year] (first order year). Y: New Buyers",
+     "filters": "Date[Year] 2011 to 2013 for the full-year view. 2010 (14) and 2014 (506) are partial and shown hatched, or removed by the filter",
+     "interaction": "Click a column to cross-filter the age band chart and the customer table",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 160,
+       "w": 400,
+       "h": 270,
+       "id": "p3-new-buyers-by-first-order-year",
+       "label": "0"
+      }
+     ],
+     "mockup_text": [
+      "New Buyers by First Order Year / 0 / 4,000 / 8,000 / 12,000 / 14 / 2010 / partial / 2,216 / 2011 / 3,225 / 2012 / 12,521 / 2013 / 506 / 2014 / partial / 2010 and 2014 are partial years"
+     ],
+     "expected": {
+      "rows": [
+       {
+        "year": 2012,
+        "new_buyers": 3225
+       },
+       {
+        "year": 2013,
+        "new_buyers": 12521
+       },
+       {
+        "year": 2011,
+        "new_buyers": 2216
+       },
+       {
+        "year": 2010,
+        "new_buyers": 14
+       },
+       {
+        "year": 2014,
+        "new_buyers": 506
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3-sales-and-buyers-by-age-band",
+     "name": "Sales and Buyers by Age Band",
+     "power_bi_visual_type": "Clustered bar chart",
+     "fields_and_measures": "Y axis: Age Band[Age Band]. X: Age Band Sales. Label and tooltip: Age Band Buyers",
+     "filters": "None. Unknown band stays visible. Age is at the order date",
+     "interaction": "Click a bar to cross-filter the customer table",
+     "question": "5",
+     "boxes": [
+      {
+       "x": 426,
+       "y": 160,
+       "w": 440,
+       "h": 270,
+       "id": "p3-sales-and-buyers-by-age-band",
+       "label": "Under 35"
+      }
+     ],
+     "mockup_text": [
+      "Sales and Buyers by Age Band / Under 35 / 7,745,490 | 4,967 buyers / 35 to 44 / 10,751,050 | 6,372 / 45 to 54 / 6,811,410 | 4,300 / 55 to 64 / 3,076,631 | 2,440 / 65 and over / 912,722 | 1,062 / Unknown / 58,947 | 31 / Age at the order date"
+     ],
+     "expected": {
+      "rows": [
+       {
+        "age_band": "Unknown",
+        "sales": 58947,
+        "buyers": 31
+       },
+       {
+        "age_band": "Under 35",
+        "sales": 7745490,
+        "buyers": 4967
+       },
+       {
+        "age_band": "55 to 64",
+        "sales": 3076631,
+        "buyers": 2440
+       },
+       {
+        "age_band": "65 and over",
+        "sales": 912722,
+        "buyers": 1062
+       },
+       {
+        "age_band": "45 to 54",
+        "sales": 6811410,
+        "buyers": 4300
+       },
+       {
+        "age_band": "35 to 44",
+        "sales": 10751050,
+        "buyers": 6372
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3-cumulative-sales-share-by-buyer-rank",
+     "name": "Cumulative Sales Share by Buyer Rank",
+     "power_bi_visual_type": "Line chart (Pareto)",
+     "fields_and_measures": "X: Buyer Rank[Buyer Rank Percent] (disconnected axis table, the Pareto rank helper). Y: Cumulative Sales Share by Buyer Rank. Marker at 20% = 66.4% (Top 20% Buyers Sales %)",
+     "filters": "None. All dates",
+     "interaction": "Tooltip shows rank and share. No cross-filter",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 876,
+       "y": 160,
+       "w": 388,
+       "h": 270,
+       "id": "p3-cumulative-sales-share-by-buyer-rank",
+       "label": "0%"
+      }
+     ],
+     "mockup_text": [
+      "Sales Share by Buyer Rank (Pareto) / 0% / 0% / 25% / 25% / 50% / 50% / 75% / 75% / 100% / 100% / Buyers ranked by sales (highest first) / 20% of buyers = 66.4% of sales / Top 1% = 5.6%"
+     ],
+     "expected": {
+      "curve_points": {
+       "1": 0.0559,
+       "5": 0.2247,
+       "10": 0.4027,
+       "15": 0.5459,
+       "20": 0.664,
+       "25": 0.7556,
+       "30": 0.8315,
+       "35": 0.8933,
+       "40": 0.9368,
+       "45": 0.9634,
+       "50": 0.9805,
+       "55": 0.9858,
+       "60": 0.9892,
+       "65": 0.9918,
+       "70": 0.994,
+       "75": 0.9959,
+       "80": 0.9972,
+       "85": 0.9984,
+       "90": 0.9993,
+       "95": 0.9998,
+       "100": 1.0
+      }
+     }
+    },
+    {
+     "id": "p3-customers-by-sales",
+     "name": "Customers by Sales",
+     "power_bi_visual_type": "Table",
+     "fields_and_measures": "Customer[Customer Number], Sales, Orders (totals row off). Row 1: AW00012132, 13,294, 5. Rows 2 to 8 show the model values",
+     "filters": "Top N filter at visual level: 100 by Sales on Customer[Customer Number]",
+     "interaction": "Drill-through source: right-click a Customer Number, then Drill through, Customer detail. Reacts to the age band and new buyers selections",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 440,
+       "w": 620,
+       "h": 264,
+       "id": "p3-customers-by-sales",
+       "label": ""
+      }
+     ],
+     "mockup_text": [
+      "Customers by Sales (table, drill-through source)"
+     ],
+     "expected": {
+      "sort": "Sales descending. Customers with equal sales are compared as a group (decision D3).",
+      "rows": [
+       {
+        "customer_number": "AW00012132",
+        "sales": 13294,
+        "orders": 5
+       },
+       {
+        "customer_number": "AW00012301",
+        "sales": 13294,
+        "orders": 5
+       },
+       {
+        "customer_number": "AW00012308",
+        "sales": 13268,
+        "orders": 5
+       },
+       {
+        "customer_number": "AW00012131",
+        "sales": 13265,
+        "orders": 5
+       },
+       {
+        "customer_number": "AW00012300",
+        "sales": 13242,
+        "orders": 5
+       },
+       {
+        "customer_number": "AW00012321",
+        "sales": 13215,
+        "orders": 5
+       },
+       {
+        "customer_number": "AW00012124",
+        "sales": 13195,
+        "orders": 5
+       },
+       {
+        "customer_number": "AW00012307",
+        "sales": 13172,
+        "orders": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "p3-reading-the-customers",
+     "name": "Reading the customers",
+     "power_bi_visual_type": "Text box (static text)",
+     "fields_and_measures": "None. Numbers from the business problem",
+     "filters": "None",
+     "interaction": "None",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 646,
+       "y": 440,
+       "w": 618,
+       "h": 264,
+       "id": "p3-reading-the-customers",
+       "label": "Add-on return rate is 16.2%."
+      }
+     ],
+     "mockup_text": [
+      "Reading the customers (text box) / Add-on return rate is 16.2%. / 2,766 of 17,026 add-on buyers ordered again. / The window is short. / Add-ons started on 2012-12-28, so these buyers had at most 13 months to return. Bike-only buyers return at 37.0% with up to 3 years. / Repeat buyers bring 77.0% of sales. / 20% of buyers bring 66.4%. / Drill through / from a customer number to see that customer's orders (page 4)."
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "name": "Customer detail",
+   "canvas": {
+    "width": 1280,
+    "height": 720
+   },
+   "hidden": true,
+   "drill_through_field": "Customer[Customer Number]",
+   "header": {
+    "title": "Customer detail",
+    "subtitle": "Q4: one customer, all orders. Drill-through page, hidden from the page tabs",
+    "bar_height": 52
+   },
+   "visuals": [
+    {
+     "id": "p4-back-button",
+     "name": "Back button",
+     "power_bi_visual_type": "Button (action: Back)",
+     "fields_and_measures": "None. Action type: Back",
+     "filters": "None",
+     "interaction": "Returns to the source page",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 1100,
+       "y": 10,
+       "w": 164,
+       "h": 32
+      }
+     ],
+     "place": "page header"
+    },
+    {
+     "id": "p4-header-cards-6",
+     "name": "Header cards (6)",
+     "power_bi_visual_type": "Card (new)",
+     "fields_and_measures": "Customer[Customer Number], Customer[Country], Orders, Sales, first order date, last order date (min and max of Date[Date])",
+     "filters": "Drill-through filter: Customer[Customer Number] = the selected customer. Example AW00012132, France, 5 orders, 13,294 sales, 2011-01-30 to 2013-10-17",
+     "interaction": "No cross-filter",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 62,
+       "w": 240,
+       "h": 88,
+       "id": "p4-header-cards-6-1",
+       "label": "Customer Number"
+      },
+      {
+       "x": 266,
+       "y": 62,
+       "w": 190,
+       "h": 88,
+       "id": "p4-header-cards-6-2",
+       "label": "Country"
+      },
+      {
+       "x": 466,
+       "y": 62,
+       "w": 190,
+       "h": 88,
+       "id": "p4-header-cards-6-3",
+       "label": "Orders"
+      },
+      {
+       "x": 666,
+       "y": 62,
+       "w": 200,
+       "h": 88,
+       "id": "p4-header-cards-6-4",
+       "label": "Sales"
+      },
+      {
+       "x": 876,
+       "y": 62,
+       "w": 190,
+       "h": 88,
+       "id": "p4-header-cards-6-5",
+       "label": "First order"
+      },
+      {
+       "x": 1076,
+       "y": 62,
+       "w": 188,
+       "h": 88,
+       "id": "p4-header-cards-6-6",
+       "label": "Last order"
+      }
+     ],
+     "mockup_text": [
+      "AW00012132 / Customer Number",
+      "France / Country",
+      "5 / Orders",
+      "13,294 / Sales",
+      "2011-01-30 / First order",
+      "2013-10-17 / Last order"
+     ],
+     "expected": {
+      "customer_number": "AW00012132",
+      "country": "France",
+      "orders": 5,
+      "sales": 13294,
+      "first_order": "2011-01-30",
+      "last_order": "2013-10-17"
+     }
+    },
+    {
+     "id": "p4-orders-of-this-customer",
+     "name": "Orders of this customer",
+     "power_bi_visual_type": "Table",
+     "fields_and_measures": "Sales[Order Number], Date[Date], Sales Lines, Sales (totals row on)",
+     "filters": "Same drill-through filter. Rows are from the model",
+     "interaction": "Sorted by order date. No drill-down",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 160,
+       "w": 800,
+       "h": 250,
+       "id": "p4-orders-of-this-customer",
+       "label": ""
+      }
+     ],
+     "mockup_text": [
+      "Orders of this customer (table)"
+     ],
+     "expected": {
+      "rows": [
+       {
+        "order_number": "SO43924",
+        "order_date": "2011-01-30",
+        "sales_lines": 1,
+        "sales": 3578
+       },
+       {
+        "order_number": "SO51181",
+        "order_date": "2012-12-28",
+        "sales_lines": 4,
+        "sales": 2515
+       },
+       {
+        "order_number": "SO52725",
+        "order_date": "2013-02-13",
+        "sales_lines": 5,
+        "sales": 2508
+       },
+       {
+        "order_number": "SO56226",
+        "order_date": "2013-04-15",
+        "sales_lines": 1,
+        "sales": 2295
+       },
+       {
+        "order_number": "SO68620",
+        "order_date": "2013-10-17",
+        "sales_lines": 3,
+        "sales": 2398
+       }
+      ],
+      "total_sales_lines": 14,
+      "total_sales": 13294
+     }
+    },
+    {
+     "id": "p4-sales-by-order",
+     "name": "Sales by Order",
+     "power_bi_visual_type": "Clustered column chart",
+     "fields_and_measures": "X axis: Sales[Order Number]. Y: Sales",
+     "filters": "Same drill-through filter",
+     "interaction": "Click a column to filter the table",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 826,
+       "y": 160,
+       "w": 438,
+       "h": 250,
+       "id": "p4-sales-by-order",
+       "label": "SO43924"
+      }
+     ],
+     "mockup_text": [
+      "Sales by Order (column chart) / SO43924 / 3,578 / SO51181 / 2,515 / SO52725 / 2,508 / SO56226 / 2,295 / SO68620 / 2,398"
+     ],
+     "expected": {
+      "bars": [
+       {
+        "order_number": "SO43924",
+        "sales": 3578
+       },
+       {
+        "order_number": "SO51181",
+        "sales": 2515
+       },
+       {
+        "order_number": "SO52725",
+        "sales": 2508
+       },
+       {
+        "order_number": "SO56226",
+        "sales": 2295
+       },
+       {
+        "order_number": "SO68620",
+        "sales": 2398
+       }
+      ]
+     }
+    },
+    {
+     "id": "p4-page-setting",
+     "name": "Page setting",
+     "power_bi_visual_type": "Drill-through page",
+     "fields_and_measures": "Drill-through fields: Customer[Customer Number]. Keep all filters: off. Page hidden",
+     "filters": "Drill-through",
+     "interaction": "Right-click a Customer Number in the table on page 3",
+     "question": "4",
+     "level": "page setting"
+    },
+    {
+     "id": "p4-how-this-page-works",
+     "name": "How this page works",
+     "power_bi_visual_type": "Text box (static text)",
+     "fields_and_measures": "None. Static text.",
+     "filters": "None",
+     "interaction": "None",
+     "question": "4",
+     "boxes": [
+      {
+       "x": 16,
+       "y": 420,
+       "w": 1248,
+       "h": 284
+      }
+     ],
+     "mockup_text": [
+      "How this page works (drill-through setup, text box) / Drill-through field: / Customer[Customer Number]. \"Keep all filters\" is off, so the page shows one customer over all dates. / How a reader gets here: / right-click a Customer Number in the customer table on the Customers page (page 3), then choose Drill through, Customer detail. / Back button: / the Back button at the top right returns to the page the reader came from. / Why it matters (Q4): / the example customer has 5 orders, so is a repeat buyer. The sales figure 13,294 equals the largest customer total in the data (0.05% of all sales)."
+     ],
+     "note": "On the mock-up canvas but missing from its spec table. Added here."
+    }
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D1",
+   "date": "2026-12-11",
+   "decision": "Page navigator (3 buttons) in the header of pages 1 to 3. Page 4 hidden with a Back button."
+  },
+  {
+   "id": "D2",
+   "date": "2026-12-11",
+   "decision": "Segoe UI for headings and body text, in the mock-up and the report."
+  },
+  {
+   "id": "D3",
+   "date": "2026-12-11",
+   "decision": "Tie order accepted in the customers table. No sort measure. Tests compare tied customers as a group."
+  },
+  {
+   "id": "D4",
+   "date": "2026-12-11",
+   "decision": "Pareto curve and bubble average lines redrawn from live values and checked."
+  },
+  {
+   "id": "D5",
+   "date": "2026-12-11",
+   "decision": "Tooltip page dropped. The bubble chart uses the standard tooltip with four fields."
+  }
+ ],
+ "open_decisions": [
+  {
+   "id": "D6",
+   "topic": "Behaviour to settle in the build test",
+   "detail": "Year slicer vs cards fixed to 2013; waterfall bindings (opening, per country change, closing); Age Band and Basket Type are disconnected tables, so their selections need logic in the target visuals; New Buyers year selection passes a calendar year, not a first order cohort; order dates need a sales-activity date, not plain Date[Date] min and max. The page 1 and page 4 build tests answer these."
+  }
+ ]
+}

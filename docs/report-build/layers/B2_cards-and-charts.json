@@ -1,0 +1,129 @@
+{
+  "layer": "B2_cards-and-charts",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 0,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-orders-card/*",
+    "definition/pages/summary/visuals/p1-buyers-card/*",
+    "definition/pages/summary/visuals/p1-sales-per-order-card/*",
+    "definition/pages/summary/visuals/p1-sales-by-month-and-year/*",
+    "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/*",
+    "definition/pages/summary/visuals/p1-what-changed/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-orders-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-orders-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "source": "msft",
+      "file": "references/authoring/table.md",
+      "quote": "Matrix (`pivotTable`)"
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "source": "goblin",
+      "file": "pbi-report-design/references/tables-and-matrices.md",
+      "quote": "Do NOT apply display units (thousands/millions) in tables -- show full values"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "msft",
+      "file": "references/authoring/cartesian.md",
+      "quote": "`columnChart` | Vertical | Stacked"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-orders-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B2_cards-and-charts/card-objects.json"
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "command": "powerbi-report-author catalog describe cardVisual",
+      "out": "B2_cards-and-charts/card-catalog.json"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B2_cards-and-charts/card-objects-2.json"
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "command": "powerbi-report-author catalog describe pivotTable",
+      "out": "B2_cards-and-charts/matrix-catalog.json"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "command": "powerbi-report-author catalog describe hundredPercentStackedColumnChart",
+      "out": "B2_cards-and-charts/column-catalog.json"
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "command": "powerbi-report-author catalog describe textbox",
+      "out": "B2_cards-and-charts/textbox-catalog.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/visuals/p1-orders-card/visual.json": "1f832389cf8f85253b175fc4fa66a02fc7882593d7f2b31569ab14ef329c6c84",
+      "definition/pages/summary/visuals/p1-buyers-card/visual.json": "f330f3649f25504444b69d859c882de68d39f54368a2143a1a73052cc1bcf68d",
+      "definition/pages/summary/visuals/p1-sales-per-order-card/visual.json": "5d58a876c58151dde28364595361a9020e490643bf3c751be75f0f8e6fbbd729",
+      "definition/pages/summary/visuals/p1-sales-by-month-and-year/visual.json": "069553ce8853fb2207506980af6fb4e127fec2262a084901de5cc3c684fb3fd9",
+      "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/visual.json": "fcafd6933b35847c81ad253f70913faa81df2db965327f4585975f62740778e9",
+      "definition/pages/summary/visuals/p1-what-changed/visual.json": "fcdd86b3abff5d3af12a9217b82dcbffbdfdefc5045c0a666d30a8ba78d798ce"
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Bundle and Return Explorer: from source data to a Fabric app",
+    "output": "docs/diagrams/bundle-explorer-architecture.archify.html",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "dashed": {
+          "label": "build-time work by Claude or Codex"
+        }
+      }
+    },
+    "quality_profile": "showcase",
+    "subtitle": "Shows which add-ons buyers take with a bike, and whether first-time buyers order again."
+  },
+  "stages": [
+    {
+      "label": "Source"
+    },
+    {
+      "label": "Model"
+    },
+    {
+      "label": "Counts file (local demo)"
+    },
+    {
+      "label": "Apps"
+    },
+    {
+      "label": "Decisions"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "type": "external",
+      "label": "Sample data",
+      "sublabel": "public bike shop orders",
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "gold",
+      "type": "database",
+      "label": "Gold tables",
+      "sublabel": "tables in Fabric",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "model",
+      "type": "database",
+      "label": "Semantic model",
+      "sublabel": "measures in Fabric",
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "script",
+      "type": "backend",
+      "label": "Export script",
+      "sublabel": "local demo only",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "snapshot",
+      "type": "database",
+      "label": "snapshot.json",
+      "sublabel": "saved counts, local demo only",
+      "stage": 2,
+      "row": 2
+    },
+    {
+      "id": "d3",
+      "type": "frontend",
+      "label": "Local explorer",
+      "sublabel": "first version, D3 charts",
+      "stage": 3,
+      "row": 0
+    },
+    {
+      "id": "fabapp",
+      "type": "cloud",
+      "label": "Fabric app",
+      "sublabel": "same screen, reads the model live",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "sqldb",
+      "type": "database",
+      "label": "SQL database",
+      "sublabel": "in Fabric, new rows",
+      "stage": 4,
+      "row": 1
+    },
+    {
+      "id": "claude",
+      "type": "backend",
+      "label": "Claude (build)",
+      "sublabel": "build time only",
+      "stage": 4,
+      "row": 2
+    },
+    {
+      "id": "codex",
+      "type": "backend",
+      "label": "Codex Terra (build)",
+      "sublabel": "build time only",
+      "stage": 3,
+      "row": 2
+    }
+  ],
+  "flows": [
+    {
+      "id": "f1",
+      "from": "source",
+      "to": "gold",
+      "label": "load and clean",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f2",
+      "from": "gold",
+      "to": "model",
+      "label": "shape for reports",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f3",
+      "from": "model",
+      "to": "script",
+      "label": "read-only query (local demo)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f4",
+      "from": "script",
+      "to": "snapshot",
+      "label": "write counts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f5",
+      "from": "snapshot",
+      "to": "d3",
+      "label": "copied in (local demo)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f7",
+      "from": "fabapp",
+      "to": "sqldb",
+      "label": "save decision",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f11",
+      "from": "sqldb",
+      "to": "fabapp",
+      "label": "load decisions",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f8",
+      "from": "claude",
+      "to": "codex",
+      "label": "brief and gate",
+      "variant": "dashed"
+    },
+    {
+      "id": "f9",
+      "from": "codex",
+      "to": "fabapp",
+      "label": "writes app code",
+      "variant": "dashed"
+    },
+    {
+      "id": "f10",
+      "from": "claude",
+      "to": "sqldb",
+      "label": "reads rows back",
+      "variant": "dashed"
+    },
+    {
+      "id": "f12",
+      "from": "model",
+      "to": "fabapp",
+      "label": "live read-only query at open, as the user",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "What happens",
+      "items": [
+        "Sample orders become cleaned tables and a model in one private Fabric workspace",
+        "The Fabric app reads the model directly when it opens: five read-only queries, counts only, then it filters in memory",
+        "The app also saves and loads decisions in its own database"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Live link and the local demo",
+      "items": [
+        "The Fabric app has no data file. The load shows \"Loading from the semantic model\" and takes about 30 seconds",
+        "Each viewer needs access to the model, because the query runs as the signed-in user",
+        "The local explorer is the first version. It still reads a saved counts file and never connects to Fabric"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Words on this page",
+      "items": [
+        "Gold tables: cleaned tables ready for reports. Semantic model: named measures on top",
+        "Local explorer: the first version of the screen, built with D3, a chart library. It runs on a laptop",
+        "Rayfin: the Microsoft toolkit that builds and hosts a Fabric app",
+        "Rows never edited: a decision is a new row. A mistake gets a new comment"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Who does what",
+      "items": [
+        "Claude and Codex help build the project. They are not part of the running app",
+        "Claude writes the briefs, runs the sign-in steps and checks, and reads saved rows back as proof",
+        "Codex Terra writes the code, tests and reviews",
+        "Roles in the app (Category Manager, Sales Lead, Analyst) are picked on screen, not checked by sign-in"
+      ]
+    }
+  ]
+}

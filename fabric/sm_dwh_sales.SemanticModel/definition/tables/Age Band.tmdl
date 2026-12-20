@@ -1,0 +1,56 @@
+/// Static list of age bands (gold.ref_age_band). Not related to Sales: use the Age Band Sales and Age Band Buyers measures with it.
+table 'Age Band'
+	lineageTag: 2a91a08a-785c-4ece-8864-fb68ef480972
+	sourceLineageTag: [gold].[ref_age_band]
+
+	/// Customer age band at the order date: Under 35, 35 to 44, 45 to 54, 55 to 64, 65 and over, Unknown.
+	column 'Age Band'
+		dataType: string
+		lineageTag: 72a9ee10-3767-46af-a8fd-6a9845c9786b
+		sourceLineageTag: age_band
+		summarizeBy: none
+		sourceColumn: age_band
+		sortByColumn: 'Age Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6cb6b363-a2c6-4869-8397-5e583631b52a
+		sourceLineageTag: age_band_order
+		summarizeBy: none
+		sourceColumn: age_band_order
+
+		annotation SummarizationSetBy = User
+
+	column 'Min Age'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c9881922-810f-4172-af42-50c3ae1b583f
+		sourceLineageTag: min_age
+		summarizeBy: none
+		sourceColumn: min_age
+
+		annotation SummarizationSetBy = User
+
+	column 'Max Age'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f83c43ca-4c6e-451a-8d38-1b88c3154f22
+		sourceLineageTag: max_age
+		summarizeBy: none
+		sourceColumn: max_age
+
+		annotation SummarizationSetBy = User
+
+	partition ref_age_band = entity
+		mode: directLake
+		source
+			entityName: ref_age_band
+			schemaName: gold
+			expressionSource: 'DirectLake - OneLake'
+

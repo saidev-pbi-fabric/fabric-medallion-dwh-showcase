@@ -1,0 +1,118 @@
+/// One row per customer (gold.dim_customers). Key -1 is the Unknown row; no sales line uses it.
+table Customer
+	lineageTag: 44495e50-5887-4272-9826-248c8ede17c5
+	sourceLineageTag: [gold].[dim_customers]
+
+	column customer_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e493766d-4365-4b3a-b4eb-cbd71c0fd6c4
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = User
+
+	column 'Customer ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 594efbf1-f072-486d-ab97-fc7baa65f80b
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = User
+
+	/// Customer business number from CRM, for example AW00011000. Use to identify one customer.
+	column 'Customer Number'
+		dataType: string
+		lineageTag: 6dca3a53-28c4-4337-b1be-7584026df1e3
+		sourceLineageTag: customer_number
+		summarizeBy: none
+		sourceColumn: customer_number
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Customer first name from CRM.
+	column 'First Name'
+		dataType: string
+		lineageTag: 159ac5f8-5905-4139-abe4-ea6ef541ec13
+		sourceLineageTag: first_name
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Customer last name from CRM.
+	column 'Last Name'
+		dataType: string
+		lineageTag: 936c612d-a263-412d-8a8e-ca63024cac4f
+		sourceLineageTag: last_name
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Country from ERP. n/a when the source has none (871 sales lines).
+	column Country
+		dataType: string
+		lineageTag: bfe7aa33-51ea-4bd9-b26b-7b8c68d46a26
+		sourceLineageTag: country
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Married or Single, from CRM.
+	column 'Marital Status'
+		dataType: string
+		lineageTag: 86d97a40-889d-41c9-804d-b147b3cfcb58
+		sourceLineageTag: marital_status
+		summarizeBy: none
+		sourceColumn: marital_status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Female, Male or n/a. CRM value first, ERP value when CRM has none.
+	column Gender
+		dataType: string
+		lineageTag: a6fcb829-c417-48e4-af9f-1d47cc438946
+		sourceLineageTag: gender
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Customer birth date from ERP. Use the Age Band table and measures for age at the order date.
+	column 'Birth Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0d250e94-3529-4af7-9ff6-6a911067eb56
+		sourceLineageTag: birthdate
+		summarizeBy: none
+		sourceColumn: birthdate
+
+		annotation SummarizationSetBy = Automatic
+
+	/// CRM create date. Falls after all sales, so it is not used for new-buyer analysis.
+	column 'Create Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: fbb34aae-7189-45b4-8b20-2990cf38e2a7
+		sourceLineageTag: create_date
+		summarizeBy: none
+		sourceColumn: create_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customers = entity
+		mode: directLake
+		source
+			entityName: dim_customers
+			schemaName: gold
+			expressionSource: 'DirectLake - OneLake'
+

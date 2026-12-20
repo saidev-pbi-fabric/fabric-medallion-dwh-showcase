@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- What: round 2 layout sketches. Page 1 and page 2 with Cohere signature colours, a live subtitle line,
+     no callout column, filters on both pages, and a "top movers" view.
+     Prerequisites: none. How to run: open in Edge at 100% (or through human-review).
+     Expected: 3 sketches. Shapes only. All numbers are placeholders (x). -->
+<html lang="en"><head><meta charset="utf-8"><title>Layout sketches round 3</title>
+<style>
+:root{--page:#f7f7f8;--panel:#fff;--text:#17171c;--muted:#75758a;--line:#d9d9dd;--brand:#d94f30;--tint:#f1f5ff;--up:#1f7a4d;--down:#b83220;--g1:#c9cdd3;--g2:#8b8fa0;--g3:#4a4a55}
+body{font-family:"Segoe UI",sans-serif;background:#ececef;color:var(--text);margin:0;padding:16px 24px}
+h1{font-size:16pt;margin:0 0 4px}h2{font-size:12pt;margin:28px 0 4px}p.n{margin:0 0 8px;font-size:9.5pt;color:var(--muted);max-width:900px}
+.page{position:relative;width:1120px;height:630px;zoom:.72;background:var(--page);border:1px solid var(--line)}
+.v{position:absolute;box-sizing:border-box;border:1px solid var(--line);background:var(--panel);padding:8px 10px;font-size:9pt;overflow:hidden}
+.t{font-weight:600;font-size:10pt;margin-bottom:2px}.m{color:var(--muted)}.up{color:var(--up);font-weight:600}.dn{color:var(--down);font-weight:600}
+.big{font-size:20pt;font-weight:700;margin:2px 0}
+.head{position:absolute;left:0;top:0;width:1120px;height:60px;background:#fff;border-bottom:3px solid var(--brand);color:var(--text);box-sizing:border-box;padding:8px 16px}
+.head b{font-size:14pt}.head small{display:block;font-size:9pt;color:var(--muted);margin-top:2px}
+.pill{position:absolute;top:14px;background:var(--tint);border:1px solid var(--line);padding:5px 10px;font-size:9pt;color:var(--text)}
+.lab{position:absolute;top:2px;font-size:8pt;color:var(--muted)}
+.tag{display:inline-block;padding:2px 8px;font-size:9pt;color:#fff;background:var(--brand)}.tag.alt{background:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:9pt}td,th{padding:3px 4px;border-bottom:1px solid #eee;text-align:left}
+.bar{display:inline-block;height:9px;vertical-align:middle}
+</style></head><body>
+<h1>Layout sketches, round 2</h1>
+<p class="n">Changes from round 1: Cohere colours (near-black, greys, one orange-red highlight), a live subtitle line instead of a callout column, filters on both pages, and a "top movers" view. Status colours (green, dark red) appear only in the small change text, always with an arrow and a sign. Placeholders only.</p>
+
+<h2>1. Page 1: Summary <span class="tag">proposal</span></h2>
+<p class="n">Title is the finding. The subtitle under it is a live sentence from a model measure and follows the filters. No callouts: the line chart gets about 60% of the width and the bars about 40%.</p>
+<div class="page" data-container="Sketch 1: Page 1 Summary round 2">
+ <div class="head"><b>Sales grew fast in 2013, but each order is worth less</b><small>Live line: "Sales are up x% on 2012 in [Country]. Sales per order are down x%." (changes with the filters)</small>
+  <span class="pill" style="left:640px">Summary</span><span class="pill" style="left:722px;background:#fff">Growth</span>
+  <span class="lab" style="left:850px">Year</span><span class="pill" style="left:850px;top:16px;width:100px">All</span><span class="lab" style="left:970px">Country</span><span class="pill" style="left:970px;top:16px;width:130px">All</span></div>
+ <div class="v" style="left:16px;top:72px;width:262px;height:90px"><span class="m">Sales</span><div class="big">$ x</div><span class="up">&#9650; +x% vs 2012</span></div>
+ <div class="v" style="left:290px;top:72px;width:262px;height:90px"><span class="m">Orders</span><div class="big">x</div><span class="up">&#9650; +x% vs 2012</span></div>
+ <div class="v" style="left:564px;top:72px;width:262px;height:90px"><span class="m">Buyers</span><div class="big">x</div><span class="up">&#9650; +x% vs 2012</span></div>
+ <div class="v" style="left:838px;top:72px;width:266px;height:90px"><span class="m">Sales per Order</span><div class="big">$ x</div><span class="dn">&#9660; -x% vs 2012</span></div>
+ <div class="v" style="left:16px;top:174px;width:640px;height:440px"><div class="t">Sales by month, one line per year</div><span class="m">The 2013 line is the highlight, earlier years are grey</span>
+  <svg width="620" height="370"><g stroke-width="2" fill="none"><polyline stroke="#c9cdd3" points="10,310 70,300 130,305 190,295 250,300 310,290 370,295 430,285 490,290 550,280 600,285"/><polyline stroke="#8b8fa0" points="10,280 70,260 130,270 190,240 250,250 310,220 370,230 430,200 490,210 550,190 600,180"/><polyline stroke="#d94f30" stroke-width="3.5" points="10,230 70,180 130,120 190,130 250,70 310,50 370,40 430,30 490,25 550,20 600,15"/></g><g font-size="12"><text x="560" y="10" fill="#d94f30">2013</text><text x="560" y="175" fill="#a8a8b5">2012</text><text x="560" y="278" fill="#75758a">2011</text></g></svg></div>
+ <div class="v" style="left:668px;top:174px;width:436px;height:440px"><div class="t">Basket orders by year (100% stacked)</div><span class="m">Narrower bars, labels on the bars, legend beside</span>
+  <svg width="416" height="370"><g><rect x="40" y="20" width="60" height="330" fill="#d9d9dd"/><rect x="150" y="20" width="60" height="330" fill="#d9d9dd"/><rect x="260" y="20" width="60" height="330" fill="#d9d9dd"/><rect x="40" y="20" width="60" height="30" fill="#d94f30"/><rect x="150" y="20" width="60" height="45" fill="#d94f30"/><rect x="260" y="20" width="60" height="150" fill="#d94f30"/><rect x="40" y="50" width="60" height="30" fill="#a8a8b5"/><rect x="150" y="65" width="60" height="45" fill="#a8a8b5"/><rect x="260" y="170" width="60" height="50" fill="#a8a8b5"/></g><g font-size="11" fill="#fff"><text x="52" y="40">x%</text><text x="162" y="48">x%</text><text x="272" y="100">x%</text></g><g font-size="11" fill="#17171c"><rect x="340" y="40" width="10" height="10" fill="#d94f30"/><text x="355" y="49">Add-on only</text><rect x="340" y="62" width="10" height="10" fill="#a8a8b5"/><text x="355" y="71">Bike + add-on</text><rect x="340" y="84" width="10" height="10" fill="#d9d9dd"/><text x="355" y="93">Bike only</text><text x="40" y="368" fill="#75758a">2011</text><text x="150" y="368" fill="#75758a">2012</text><text x="260" y="368" fill="#75758a">2013</text></g></svg></div>
+</div>
+
+<h2>3. Page 2: Growth, option B (cards instead of one waterfall) <span class="tag alt">alternative</span></h2>
+<p class="n">Four cards on top give the totals by country share and category share. One waterfall by country and the top movers below. Pick this if two waterfalls feel repeated.</p>
+<div class="page" data-container="Sketch 3: Page 2 Growth round 2 option B">
+ <div class="head"><b>Growth came from a few countries and categories</b><small>Live line: "[Country] added $ x, [Category] added $ x. Biggest decline: [Product]."</small>
+  <span class="pill" style="left:640px;background:#fff">Summary</span><span class="pill" style="left:722px">Growth</span>
+  <span class="lab" style="left:850px">Year</span><span class="pill" style="left:850px;top:16px;width:100px">All</span><span class="lab" style="left:970px">Country</span><span class="pill" style="left:970px;top:16px;width:130px">All</span></div>
+ <div class="v" style="left:16px;top:72px;width:262px;height:90px"><span class="m">Sales change</span><div class="big">$ x</div><span class="up">&#9650; +x%</span></div>
+ <div class="v" style="left:290px;top:72px;width:262px;height:90px"><span class="m">Top country share of growth</span><div class="big">x%</div><span class="m">[Country]</span></div>
+ <div class="v" style="left:564px;top:72px;width:262px;height:90px"><span class="m">Top category share of growth</span><div class="big">x%</div><span class="m">[Category]</span></div>
+ <div class="v" style="left:838px;top:72px;width:266px;height:90px"><span class="m">Products that declined</span><div class="big">x</div><span class="dn">&#9660; of x products</span></div>
+ <div class="v" style="left:16px;top:174px;width:560px;height:440px"><div class="t">Sales change by country (waterfall)</div>
+  <svg width="540" height="380"><g><rect x="10" y="260" width="60" height="110" fill="#c9cdd3"/><rect x="95" y="190" width="60" height="70" fill="#d94f30"/><rect x="180" y="140" width="60" height="50" fill="#d94f30"/><rect x="265" y="120" width="60" height="20" fill="#d94f30"/><rect x="350" y="120" width="60" height="30" fill="#d9d9dd"/><rect x="435" y="100" width="60" height="270" fill="#75758a"/></g></svg></div>
+ <div class="v" style="left:588px;top:174px;width:516px;height:440px"><div class="t">Top movers (two directions)</div>
+  <svg width="496" height="380"><line x1="250" y1="10" x2="250" y2="370" stroke="#d9d9dd"/><g><rect x="251" y="20" width="200" height="22" fill="#d94f30"/><rect x="251" y="60" width="150" height="22" fill="#d94f30"/><rect x="251" y="100" width="100" height="22" fill="#d94f30"/><rect x="130" y="140" width="120" height="22" fill="#a8a8b5"/><rect x="80" y="180" width="170" height="22" fill="#a8a8b5"/></g></svg></div>
+</div>
+</body></html>

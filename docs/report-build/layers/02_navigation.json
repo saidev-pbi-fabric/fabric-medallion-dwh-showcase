@@ -1,0 +1,24 @@
+{
+  "layer": "02_navigation",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 0,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-nav-summary/*",
+    "definition/pages/summary/visuals/p1-nav-growth/*",
+    "definition/pages/summary/visuals/p1-nav-customers/*"
+  ],
+  "rules": [
+    {"visual": "summary/p1-nav-summary", "source": "msft", "file": "references/authoring/button.md", "quote": "a button does **not** scroll, shrink-to-fit, or wrap"},
+    {"visual": "summary/p1-nav-summary", "source": "goblin", "file": "pbi-report-design/references/layout-guidelines.md", "quote": "Consistent spacing:** Equal gaps between all visuals"},
+    {"visual": "summary/p1-nav-growth", "source": "msft", "file": "references/authoring/button-part-02.md", "quote": "Entry 2 (with state selector):** Styling properties"},
+    {"visual": "summary/p1-nav-growth", "source": "goblin", "file": "pbi-report-design/references/layout-guidelines.md", "quote": "Use 8px or 16px grid for consistent alignment"},
+    {"visual": "summary/p1-nav-customers", "source": "msft", "file": "references/authoring/button-part-02.md", "quote": "Entry 1 (no selector):** Toggle properties (`show`)"},
+    {"visual": "summary/p1-nav-customers", "source": "goblin", "file": "pbi-report-design/references/layout-guidelines.md", "quote": "Consistent spacing:** Equal gaps between all visuals"}
+  ],
+  "lookups": [
+    {"visual": "summary/p1-nav-summary", "command": "powerbi-report-author catalog describe actionButton", "out": "02_navigation/button-catalog.json"},
+    {"visual": "summary/p1-nav-growth", "command": "powerbi-report-author formatting list-objects actionButton", "out": "02_navigation/button-objects.json"},
+    {"visual": "summary/p1-nav-customers", "command": "powerbi-report-author formatting describe-object actionButton text", "out": "02_navigation/button-text.json"}
+  ],
+  "validation": {"file_hashes": {}}
+}

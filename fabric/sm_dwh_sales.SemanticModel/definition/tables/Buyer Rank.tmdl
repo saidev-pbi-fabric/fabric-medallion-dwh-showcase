@@ -1,0 +1,13 @@
+/// Disconnected axis for cumulative sales share by buyer rank. The values are whole percentages from 0 to 100.
+table 'Buyer Rank'
+
+	/// Percentage of ranked buyers to include in the cumulative sales share. Use as a continuous line chart axis.
+	column 'Buyer Rank Percent'
+		dataType: int64
+		formatString: 0"%"
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Buyer Rank' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 100 )

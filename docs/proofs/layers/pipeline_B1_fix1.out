@@ -1,0 +1,11 @@
+PASS  1 Codex build  80s  codex exit 0
+FAIL  2 File checks (validator and layer check)  4s  LAYER B1_top-area: FAIL
+# Pipeline run: layer B1_top-area
+Started 2026-12-12 00:09:27. Result: FAIL (stopped at first fail)
+
+- PASS 1 Codex build: 80 s. codex exit 0
+- FAIL 2 File checks (validator and layer check): 4 s. LAYER B1_top-area: FAIL
+
+Codex tokens this run (gpt-6.1-terra): 1 session(s), input 459,681 (cached 414,720), output 3,011.
+Claude tokens are not counted here: this script does not call Claude.
+script exit 1

@@ -1,0 +1,314 @@
+{
+  "layer": "B9_v2-growth",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 1,
+  "allowed_paths": [
+    "definition/pages/growth/*",
+    "definition/pages/growth/visuals/*",
+    "definition/pages/pages.json",
+    "definition/report.json",
+    "StaticResources/RegisteredResources/*"
+  ],
+  "rules": [
+    {
+      "visual": "growth/growth-heading",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "growth/growth-heading",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-subtitle",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "growth/growth-subtitle",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "growth/growth-header-band",
+      "source": "msft",
+      "file": "references/authoring/shape.md",
+      "quote": "Basic Example (Rectangle Divider)"
+    },
+    {
+      "visual": "growth/growth-header-band",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-header-line",
+      "source": "msft",
+      "file": "references/authoring/shape.md",
+      "quote": "Basic Example (Rectangle Divider)"
+    },
+    {
+      "visual": "growth/growth-header-line",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-nav-summary",
+      "source": "msft",
+      "file": "references/authoring/button.md",
+      "quote": "a button does **not** scroll, shrink-to-fit, or wrap"
+    },
+    {
+      "visual": "growth/growth-nav-summary",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-nav-growth",
+      "source": "msft",
+      "file": "references/authoring/button.md",
+      "quote": "a button does **not** scroll, shrink-to-fit, or wrap"
+    },
+    {
+      "visual": "growth/growth-nav-growth",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-year-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers-part-02.md",
+      "quote": "Do not assume a fixed threshold"
+    },
+    {
+      "visual": "growth/growth-year-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-country-slicer",
+      "source": "msft",
+      "file": "references/authoring/slicers-part-02.md",
+      "quote": "Do not assume a fixed threshold"
+    },
+    {
+      "visual": "growth/growth-country-slicer",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-year-label",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "growth/growth-year-label",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-country-label",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "growth/growth-country-label",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "growth/growth-change",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "growth/growth-change",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "growth/growth-country-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "growth/growth-country-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "growth/growth-category",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "growth/growth-category",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "growth/growth-products",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "growth/growth-products",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "growth/growth-waterfall",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout \u2014 Gap & Series Order"
+    },
+    {
+      "visual": "growth/growth-waterfall",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "growth/growth-movers",
+      "source": "msft",
+      "file": "references/authoring/cartesian-part-02.md",
+      "quote": "layout \u2014 Gap & Series Order"
+    },
+    {
+      "visual": "growth/growth-movers",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "growth/growth-heading",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B9_v2-growth/lookup-growth-heading.json"
+    },
+    {
+      "visual": "growth/growth-subtitle",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B9_v2-growth/lookup-growth-subtitle.json"
+    },
+    {
+      "visual": "growth/growth-header-band",
+      "command": "powerbi-report-author formatting list-objects shape",
+      "out": "B9_v2-growth/lookup-growth-header-band.json"
+    },
+    {
+      "visual": "growth/growth-header-line",
+      "command": "powerbi-report-author formatting list-objects shape",
+      "out": "B9_v2-growth/lookup-growth-header-line.json"
+    },
+    {
+      "visual": "growth/growth-nav-summary",
+      "command": "powerbi-report-author formatting list-objects actionButton",
+      "out": "B9_v2-growth/lookup-growth-nav-summary.json"
+    },
+    {
+      "visual": "growth/growth-nav-growth",
+      "command": "powerbi-report-author formatting list-objects actionButton",
+      "out": "B9_v2-growth/lookup-growth-nav-growth.json"
+    },
+    {
+      "visual": "growth/growth-year-slicer",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B9_v2-growth/lookup-growth-year-slicer.json"
+    },
+    {
+      "visual": "growth/growth-country-slicer",
+      "command": "powerbi-report-author formatting list-objects slicer",
+      "out": "B9_v2-growth/lookup-growth-country-slicer.json"
+    },
+    {
+      "visual": "growth/growth-year-label",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B9_v2-growth/lookup-growth-year-label.json"
+    },
+    {
+      "visual": "growth/growth-country-label",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B9_v2-growth/lookup-growth-country-label.json"
+    },
+    {
+      "visual": "growth/growth-change",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B9_v2-growth/lookup-growth-change.json"
+    },
+    {
+      "visual": "growth/growth-country-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B9_v2-growth/lookup-growth-country-card.json"
+    },
+    {
+      "visual": "growth/growth-category",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B9_v2-growth/lookup-growth-category.json"
+    },
+    {
+      "visual": "growth/growth-products",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B9_v2-growth/lookup-growth-products.json"
+    },
+    {
+      "visual": "growth/growth-waterfall",
+      "command": "powerbi-report-author formatting list-objects waterfallChart",
+      "out": "B9_v2-growth/lookup-growth-waterfall.json"
+    },
+    {
+      "visual": "growth/growth-movers",
+      "command": "powerbi-report-author formatting list-objects barChart",
+      "out": "B9_v2-growth/lookup-growth-movers.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/growth/page.json": "ee9733e7bc9f988813067a2cf2cb7d24c29a8976ab2c35fd7f52b8fedfb4082c",
+      "definition/pages/growth/visuals/growth-category/visual.json": "e3c987ca36857629d3bc2607cd22096fea84a25aca391681d4adb2bad2f04251",
+      "definition/pages/growth/visuals/growth-change/visual.json": "1c459aff02f2137ef2461561b1855843729a6b01b71ced9c24895b57b5abae5c",
+      "definition/pages/growth/visuals/growth-country-card/visual.json": "1d23e327c28bce7c156f8bb818bd83a9394daf517f4cf6c366f2c5e8eb4ddfea",
+      "definition/pages/growth/visuals/growth-country-label/visual.json": "0b349d7f416a06014a5d92548491e3b626e20f1f2ddb68763272c8568a015e65",
+      "definition/pages/growth/visuals/growth-country-slicer/visual.json": "a1317b09e5352a01eef4d0f5f086066580cf62eec7e1f932e10176910e329803",
+      "definition/pages/growth/visuals/growth-header-band/visual.json": "154d37a6a9c4f0e7b27ffd9469bbfbf1c5b6500709ba573538d7f793febbe565",
+      "definition/pages/growth/visuals/growth-header-line/visual.json": "5be983f2bedd7fc65c650c36201b31bacedff719f0017e412432a834b596a1a9",
+      "definition/pages/growth/visuals/growth-heading/visual.json": "67365d3833ade9cb358d3928cf44faf7430ca3bd735414ab5db1fa7355c62081",
+      "definition/pages/growth/visuals/growth-movers/visual.json": "d84f658ba0d84f4ec7fa8e3695a3c8f50727e94a2a6853e758a7d9c2ad308a6d",
+      "definition/pages/growth/visuals/growth-nav-growth/visual.json": "02c7a9502f17f8aab6c840f5a9082551bb09a55d1a923d67701f689c66997336",
+      "definition/pages/growth/visuals/growth-nav-summary/visual.json": "41dc0b5b22ab27b9161aa2f397d8dec0c61fc95cca5774721e521509837a6864",
+      "definition/pages/growth/visuals/growth-products/visual.json": "02e8e6d37070301f13e1969328ecd8495c41b9c0c9fd7fd796d139a0677e9bcd",
+      "definition/pages/growth/visuals/growth-subtitle/visual.json": "cb77ae1dbac90960bc54128ba2d220194c74dcb881b2a9f9c05f79b3c8e3a5aa",
+      "definition/pages/growth/visuals/growth-waterfall/visual.json": "f1396414cbe04808656284d92debcd4293195e7bafb1728728fba30b5bb56880",
+      "definition/pages/growth/visuals/growth-year-label/visual.json": "d3cbe53cc26d07b8aca1f7e663466e859d18b84ae5080d89227da925cee0f8b8",
+      "definition/pages/growth/visuals/growth-year-slicer/visual.json": "2d73ea79f5cd2c8bc9e9d41d3fdc077de34ef341b2aa10dd83fb9ea1729e757e",
+      "definition/pages/pages.json": "849a5bb933d14ef66fab4bd783a1573a14e4757a0a966bc5e0b2a675d58bb5de"
+    }
+  },
+  "lessons": [
+    "L12",
+    "L19"
+  ]
+}

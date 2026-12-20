@@ -1,0 +1,215 @@
+{
+ "state": "default",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi",
+ "ready": true,
+ "reason": "",
+ "canvasBox": {
+  "x": 68,
+  "y": 124,
+  "width": 1097,
+  "height": 752
+ },
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Image",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " 2013 sales up 180%, but each order is worth less",
+   "text": "2013 sales up 180%, but each order is worth less"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Clear selections",
+   "text": "All"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Summary navigation",
+   "text": "Summary"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Growth navigation. Go to Growth",
+   "text": "Growth"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Page navigation  Customers navigation. Go to Customers",
+   "text": "Customers"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Year",
+   "text": "Year"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Country",
+   "text": "Country"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Sales, orders, buyers and sales per order, 2011 to 2013. The cards compare 2013 with 2012.",
+   "text": "Sales, orders, buyers and sales per order, 2011 to 2013. The cards compare 2013 with 2012."
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Title bar divider",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales 2013\n\n16,344,878\n\nvs 2012 +179.8%"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Orders 2013\n\n21,287\n\nvs 2012 +551.2%"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Buyers 2013\n\n17,427\n\nvs 2012 3,255"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Card",
+   "text": "Sales per Order 2013\n\n768\n\nvs 2012 1,787"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Sales by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Orders by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Buyers by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Trend of Sales per Order by month",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Sales by Month and Year ",
+   "text": "Sales by Month and Year\nScroll up\nScroll down\nScroll left\nScroll right\nMonth Name\n2011\n \n2012\n \n2013\n \nTotal\nJanuary\n469,795\nAdditional Conditional Formatting\n495,363\nAdditional Conditional Formatting\n857,758\nAdditional Conditional Formatting\n1,822,916\nFebruary\n466,307\nAdditional Conditional Formatting\n506,992\nAdditional Conditional Formatting\n771,218\nAdditional Conditional Formatting\n1,744,517\nMarch\n485,165\nAdditional Conditional Formatting\n373,478\nAdditional Conditional Formatting\n1,049,732\nAdditional Conditional Formatting\n1,908,375\nApril\n502,042\nAdditional Conditional Formatting\n400,324\nAdditional Conditional Formatting\n1,045,860\nAdditional Conditional Formatting\n1,948,226\nMay\n561,647\nAdditional Conditional Formatting\n358,866\nAdditional Conditional Formatting\n1,284,456\nAdditional Conditional Formatting\n2,204,969\nJune\n737,793\nAdditional Conditional Formatting\n555,142\nAdditional Conditional Formatting\n1,642,948\nAdditional Conditional Formatting\n2,935,883\nJuly\n596,710\nAdditional Conditional Formatting\n444,533\nAdditional Conditional Formatting\n1,371,595\nAdditional Conditional Formatting\n2,412,838\nAugust\n614,516\nAdditional Conditional Formatting\n523,887\nAdditional Conditional Formatting\n1,545,910\nAdditional Conditional Formatting\n2,684,313\nSeptember\n603,047\nAdditional Conditional Formatting\n486,149\nAdditional Conditional Formatting\n1,447,324\nAdditional Conditional Formatting\n2,536,520\nOctober\n708,164\nAdditional Conditional Formatting\n535,125\nAdditional Conditional Formatting\n1,673,261\nAdditional Conditional Formatting\n2,916,550\nNovember\n660,507\nAdditional Conditional Formatting\n537,918\nAdditional Conditional Formatting\n1,780,688\nAdditional Conditional Formatting\n2,979,113\nDecember\n669,395\nAdditional Conditional Formatting\n624,454\nAdditional Conditional Formatting\n1,874,128\nAdditional Conditional Formatting\n3,167,977\nTotal\n7,075,088\n5,842,231\n16,344,878\n29,262,197"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Basket Orders by Year and Basket Type (100%) ",
+   "text": "Basket Orders by Year and Basket Type (100%)\n0%\n50%\n100%\n2011\n2012\n2013\n100.00%\n5.66%\n98.10%\n39.94%\n54.40%\nBike only\nBike + add-on\nAdd-on only"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " 2012: cheaper bike models. The lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%.",
+   "text": "2012: cheaper bike models.\n\nThe lowest bike price went from 2,049 to 540. Orders rose 48% while sales fell 17%."
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " End of 2012: add-ons. Accessories and clothing first sold on 2012-12-28.",
+   "text": "End of 2012: add-ons.\n\nAccessories and clothing first sold on 2012-12-28."
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " 2013: add-on only orders. 11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on.",
+   "text": "2013: add-on only orders.\n\n11,581 add-on only orders, at about 51 each. 88% of 2013 bike orders also held an add-on."
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Sales per order fell from 1,787 to 768 because of these two changes. No product got cheaper from one year to the next.",
+   "text": "Sales per order fell\n\nfrom 1,787 to 768 because of these two changes. No product got cheaper from one year to the next."
+  }
+ ]
+}

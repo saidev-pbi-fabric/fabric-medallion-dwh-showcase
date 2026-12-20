@@ -1,0 +1,230 @@
+{
+  "layer": "B4_layout-cards",
+  "report_dir": "../../../fabric/rpt_sales_review.Report",
+  "fix_rounds": 2,
+  "allowed_paths": [
+    "definition/pages/summary/visuals/p1-nav-summary/*",
+    "definition/pages/summary/visuals/p1-sales-card/*",
+    "definition/pages/summary/visuals/p1-orders-card/*",
+    "definition/pages/summary/visuals/p1-buyers-card/*",
+    "definition/pages/summary/visuals/p1-sales-per-order-card/*",
+    "definition/pages/summary/visuals/p1-sales-by-month-and-year/*",
+    "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/*",
+    "definition/pages/summary/visuals/p1-what-changed/*",
+    "definition/pages/summary/visuals/p1-what-changed-2/*",
+    "definition/pages/summary/visuals/p1-what-changed-3/*",
+    "definition/pages/summary/visuals/p1-what-changed-4/*"
+  ],
+  "rules": [
+    {
+      "visual": "summary/p1-nav-summary",
+      "source": "msft",
+      "file": "references/authoring/button.md",
+      "quote": "a button does **not** scroll, shrink-to-fit, or wrap"
+    },
+    {
+      "visual": "summary/p1-nav-summary",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Use 8px or 16px grid for consistent alignment"
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-orders-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-orders-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "source": "msft",
+      "file": "references/authoring/card-part-02.md",
+      "quote": "Card Sizing (Required)"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "source": "goblin",
+      "file": "pbi-report-design/references/cards-and-kpis.md",
+      "quote": "Comparative metrics (orders vs. prior year) outperform absolute ones because they immediately signal relative performance."
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "source": "msft",
+      "file": "references/authoring/conditional-formatting.md",
+      "quote": "Input must be numeric; gradient stops must provide valid colors."
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "source": "goblin",
+      "file": "pbi-report-design/references/visual-colors.md",
+      "quote": "the measure is continuous and comparable across rows"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "msft",
+      "file": "references/authoring/cartesian.md",
+      "quote": "`columnChart` | Vertical | Stacked"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "source": "goblin",
+      "file": "pbi-report-design/references/chart-selection.md",
+      "quote": "Labels earn their place only when the exact value matters and cannot be read off the axis"
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-what-changed-2",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed-2",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-what-changed-3",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed-3",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    },
+    {
+      "visual": "summary/p1-what-changed-4",
+      "source": "msft",
+      "file": "references/authoring/textbox.md",
+      "quote": "For static text, `textRuns[].value` is a plain string."
+    },
+    {
+      "visual": "summary/p1-what-changed-4",
+      "source": "goblin",
+      "file": "pbi-report-design/references/layout-guidelines.md",
+      "quote": "Consistent spacing:** Equal gaps between all visuals"
+    }
+  ],
+  "lookups": [
+    {
+      "visual": "summary/p1-nav-summary",
+      "command": "powerbi-report-author formatting list-objects actionButton",
+      "out": "B4_layout-cards/lookup-01.json"
+    },
+    {
+      "visual": "summary/p1-sales-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B4_layout-cards/lookup-02.json"
+    },
+    {
+      "visual": "summary/p1-orders-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B4_layout-cards/lookup-03.json"
+    },
+    {
+      "visual": "summary/p1-buyers-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B4_layout-cards/lookup-04.json"
+    },
+    {
+      "visual": "summary/p1-sales-per-order-card",
+      "command": "powerbi-report-author formatting list-objects cardVisual",
+      "out": "B4_layout-cards/lookup-05.json"
+    },
+    {
+      "visual": "summary/p1-sales-by-month-and-year",
+      "command": "powerbi-report-author formatting list-objects pivotTable",
+      "out": "B4_layout-cards/lookup-06.json"
+    },
+    {
+      "visual": "summary/p1-basket-orders-by-year-and-basket-type",
+      "command": "powerbi-report-author formatting list-objects hundredPercentStackedColumnChart",
+      "out": "B4_layout-cards/lookup-07.json"
+    },
+    {
+      "visual": "summary/p1-what-changed",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B4_layout-cards/lookup-08.json"
+    },
+    {
+      "visual": "summary/p1-what-changed-2",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B4_layout-cards/lookup-09.json"
+    },
+    {
+      "visual": "summary/p1-what-changed-3",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B4_layout-cards/lookup-10.json"
+    },
+    {
+      "visual": "summary/p1-what-changed-4",
+      "command": "powerbi-report-author formatting list-objects textbox",
+      "out": "B4_layout-cards/lookup-11.json"
+    }
+  ],
+  "validation": {
+    "file_hashes": {
+      "definition/pages/summary/visuals/p1-nav-summary/visual.json": "b3b61305b1f71c455a440a867e06dbb392a0f0e60e7815156510b7d4b46d510a",
+      "definition/pages/summary/visuals/p1-sales-card/visual.json": "8897df960758424ecef0a107ee4b89a9548db7333048e21eda2b149655e8d6fd",
+      "definition/pages/summary/visuals/p1-orders-card/visual.json": "d23299dbe0ef6c498e516b16b85c70358a9e7c05b352f01bdf6ef4202bcb4c0d",
+      "definition/pages/summary/visuals/p1-buyers-card/visual.json": "7513f4e15231cbdd5f2c67192e9b4c94e63288246837f0282d0c39298ccf0482",
+      "definition/pages/summary/visuals/p1-sales-per-order-card/visual.json": "fd90302ea8239299990c08c2e750f1abcdf04da063b78a8c9fe4e76dd9f57885",
+      "definition/pages/summary/visuals/p1-sales-by-month-and-year/visual.json": "072bd42053cd416be3bd715a84ba10e072ab6dc95d92c8049d6ed44aa3402068",
+      "definition/pages/summary/visuals/p1-basket-orders-by-year-and-basket-type/visual.json": "eacb5f6f773c4b00def8e51f24c579d79e07e6d97fc53fba7c57288c0831c24a",
+      "definition/pages/summary/visuals/p1-what-changed/visual.json": "d39fb0208b61612c7f0b39f9bfca83e9b7cfbdf40278ee4a2ec464d7dd83ec6a",
+      "definition/pages/summary/visuals/p1-what-changed-2/visual.json": "bdb98cab4aaadfd65531f283f1fce933232184d54d77f9ef58e25c2ed448a157",
+      "definition/pages/summary/visuals/p1-what-changed-3/visual.json": "d73bde86a8de146bf45481e1a27850b2377cba08687e547361fabb43544158d7",
+      "definition/pages/summary/visuals/p1-what-changed-4/visual.json": "146253769723dc5757e2a878176cdeba11f07f28842de6e048f2ba2e4f832113"
+    }
+  },
+  "lessons": [
+    "L05",
+    "L06",
+    "L07",
+    "L08"
+  ]
+}

@@ -1,0 +1,724 @@
+{
+ "monthly sales and orders 2011-2013": [
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "May",
+   "[s]": 358866,
+   "[o]": 207
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "May",
+   "[s]": 1284456,
+   "[o]": 1792
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "May",
+   "[s]": 561647,
+   "[o]": 174
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "October",
+   "[s]": 535125,
+   "[o]": 313
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "October",
+   "[s]": 1673261,
+   "[o]": 2131
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "October",
+   "[s]": 708164,
+   "[o]": 221
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "December",
+   "[s]": 624454,
+   "[o]": 355
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "December",
+   "[s]": 1874128,
+   "[o]": 2192
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "December",
+   "[s]": 669395,
+   "[o]": 222
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "April",
+   "[s]": 400324,
+   "[o]": 219
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "April",
+   "[s]": 1045860,
+   "[o]": 1612
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "April",
+   "[s]": 502042,
+   "[o]": 157
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "March",
+   "[s]": 373478,
+   "[o]": 212
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "March",
+   "[s]": 1049732,
+   "[o]": 1690
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "March",
+   "[s]": 485165,
+   "[o]": 150
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "January",
+   "[s]": 495363,
+   "[o]": 252
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "January",
+   "[s]": 857758,
+   "[o]": 632
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "January",
+   "[s]": 469795,
+   "[o]": 144
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "November",
+   "[s]": 537918,
+   "[o]": 324
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "November",
+   "[s]": 1780688,
+   "[o]": 2087
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "November",
+   "[s]": 660507,
+   "[o]": 208
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "February",
+   "[s]": 506992,
+   "[o]": 260
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "February",
+   "[s]": 771218,
+   "[o]": 1421
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "February",
+   "[s]": 466307,
+   "[o]": 144
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "July",
+   "[s]": 444533,
+   "[o]": 246
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "July",
+   "[s]": 1371595,
+   "[o]": 1875
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "July",
+   "[s]": 596710,
+   "[o]": 188
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "June",
+   "[s]": 555142,
+   "[o]": 318
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "June",
+   "[s]": 1642948,
+   "[o]": 2007
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "June",
+   "[s]": 737793,
+   "[o]": 230
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "August",
+   "[s]": 523887,
+   "[o]": 294
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "August",
+   "[s]": 1545910,
+   "[o]": 1964
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "August",
+   "[s]": 614516,
+   "[o]": 193
+  },
+  {
+   "Date[Year]": 2012,
+   "Date[Month Name]": "September",
+   "[s]": 486149,
+   "[o]": 269
+  },
+  {
+   "Date[Year]": 2013,
+   "Date[Month Name]": "September",
+   "[s]": 1447324,
+   "[o]": 1884
+  },
+  {
+   "Date[Year]": 2011,
+   "Date[Month Name]": "September",
+   "[s]": 603047,
+   "[o]": 185
+  }
+ ],
+ "sales by year (matrix totals)": [
+  {
+   "Date[Year]": 2012,
+   "[s]": 5842231
+  },
+  {
+   "Date[Year]": 2013,
+   "[s]": 16344878
+  },
+  {
+   "Date[Year]": 2011,
+   "[s]": 7075088
+  }
+ ],
+ "cards 2013 and 2012 values": [
+  {
+   "[s]": 16344878,
+   "[sp]": 5842231,
+   "[o]": 21287,
+   "[op]": 3269,
+   "[b]": 17427,
+   "[bp]": 3255,
+   "[p]": 767.8337952741109,
+   "[pp]": 1787.161517283573
+  }
+ ],
+ "basket orders by year": [
+  {
+   "Date[Year]": 2013,
+   "Basket Type[Basket Type]": "Bike + add-on",
+   "[v]": 8501
+  },
+  {
+   "Date[Year]": 2012,
+   "Basket Type[Basket Type]": "Bike + add-on",
+   "[v]": 62
+  },
+  {
+   "Date[Year]": 2013,
+   "Basket Type[Basket Type]": "Add-on only",
+   "[v]": 11581
+  },
+  {
+   "Date[Year]": 2011,
+   "Basket Type[Basket Type]": "Bike only",
+   "[v]": 2216
+  },
+  {
+   "Date[Year]": 2013,
+   "Basket Type[Basket Type]": "Bike only",
+   "[v]": 1205
+  },
+  {
+   "Date[Year]": 2012,
+   "Basket Type[Basket Type]": "Bike only",
+   "[v]": 3207
+  }
+ ],
+ "sales by country 2012 and 2013, change": [
+  {
+   "Customer[Country]": "n/a",
+   "[a]": 2314,
+   "[b]": 216667
+  },
+  {
+   "Customer[Country]": "Australia",
+   "[a]": 2128322,
+   "[b]": 4338832
+  },
+  {
+   "Customer[Country]": "France",
+   "[a]": 648050,
+   "[b]": 1575769
+  },
+  {
+   "Customer[Country]": "Canada",
+   "[a]": 307592,
+   "[b]": 1085577
+  },
+  {
+   "Customer[Country]": "United States",
+   "[a]": 1434639,
+   "[b]": 5244944
+  },
+  {
+   "Customer[Country]": "Germany",
+   "[a]": 608634,
+   "[b]": 1761691
+  },
+  {
+   "Customer[Country]": "United Kingdom",
+   "[a]": 712680,
+   "[b]": 2121398
+  }
+ ],
+ "sales by category 2012 and 2013, change": [
+  {
+   "Product[Category]": "Bikes",
+   "[a]": 5839443,
+   "[b]": 15353707
+  },
+  {
+   "Product[Category]": "Clothing",
+   "[a]": 642,
+   "[b]": 323740
+  },
+  {
+   "Product[Category]": "Accessories",
+   "[a]": 2146,
+   "[b]": 667431
+  }
+ ],
+ "bubble 2013: buyers, sales per buyer, sales by country": [
+  {
+   "Customer[Country]": "Germany",
+   "[b]": 1701,
+   "[p]": 1035.6796002351557,
+   "[s]": 1761691
+  },
+  {
+   "Customer[Country]": "Canada",
+   "[b]": 1402,
+   "[p]": 774.3059914407988,
+   "[s]": 1085577
+  },
+  {
+   "Customer[Country]": "Australia",
+   "[b]": 3532,
+   "[p]": 1228.4348810872027,
+   "[s]": 4338832
+  },
+  {
+   "Customer[Country]": "France",
+   "[b]": 1696,
+   "[p]": 929.1090801886793,
+   "[s]": 1575769
+  },
+  {
+   "Customer[Country]": "United States",
+   "[b]": 6909,
+   "[p]": 759.1466203502678,
+   "[s]": 5244944
+  },
+  {
+   "Customer[Country]": "United Kingdom",
+   "[b]": 1867,
+   "[p]": 1136.260310658811,
+   "[s]": 2121398
+  },
+  {
+   "Customer[Country]": "n/a",
+   "[b]": 320,
+   "[p]": 677.084375,
+   "[s]": 216667
+  }
+ ],
+ "top 10 products by sales, every row in order": [
+  {
+   "Product[Product Name]": "Mountain-200 Black- 46",
+   "Product[Category]": "Bikes",
+   "[s]": 1373454,
+   "[sh]": 0.0467857440919736
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Black- 42",
+   "Product[Category]": "Bikes",
+   "[s]": 1363128,
+   "[sh]": 0.04643399616776666
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Silver- 38",
+   "Product[Category]": "Bikes",
+   "[s]": 1339394,
+   "[sh]": 0.045625514157973175
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Silver- 46",
+   "Product[Category]": "Bikes",
+   "[s]": 1301029,
+   "[sh]": 0.044318637428145624
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Black- 38",
+   "Product[Category]": "Bikes",
+   "[s]": 1294854,
+   "[sh]": 0.044108290398126464
+  },
+  {
+   "Product[Product Name]": "Mountain-200 Silver- 42",
+   "Product[Category]": "Bikes",
+   "[s]": 1257368,
+   "[sh]": 0.04283135618479881
+  },
+  {
+   "Product[Product Name]": "Road-150 Red- 48",
+   "Product[Category]": "Bikes",
+   "[s]": 1205786,
+   "[sh]": 0.04107425164998935
+  },
+  {
+   "Product[Product Name]": "Road-150 Red- 62",
+   "Product[Category]": "Bikes",
+   "[s]": 1202208,
+   "[sh]": 0.0409523695976155
+  },
+  {
+   "Product[Product Name]": "Road-150 Red- 52",
+   "Product[Category]": "Bikes",
+   "[s]": 1080556,
+   "[sh]": 0.03680837981690441
+  },
+  {
+   "Product[Product Name]": "Road-150 Red- 56",
+   "Product[Category]": "Bikes",
+   "[s]": 1055510,
+   "[sh]": 0.035955205450287415
+  }
+ ],
+ "US vs Australia 2013 (text box)": [
+  {
+   "[us]": 5244944,
+   "[au]": 4338832
+  }
+ ],
+ "customer cards (all dates)": [
+  {
+   "[r]": 6865,
+   "[rs]": 0.7701670002129019,
+   "[t]": 0.6639614051522248,
+   "[a]": 0.16245741806648656,
+   "[ab]": 17026,
+   "[ar]": 2766
+  }
+ ],
+ "new buyers by first order year": [
+  {
+   "Date[Year]": 2012,
+   "[v]": 3225
+  },
+  {
+   "Date[Year]": 2013,
+   "[v]": 12521
+  },
+  {
+   "Date[Year]": 2011,
+   "[v]": 2216
+  },
+  {
+   "Date[Year]": 2010,
+   "[v]": 14
+  },
+  {
+   "Date[Year]": 2014,
+   "[v]": 506
+  }
+ ],
+ "age band sales and buyers": [
+  {
+   "Age Band[Age Band]": "Unknown",
+   "[s]": 58947,
+   "[b]": 31
+  },
+  {
+   "Age Band[Age Band]": "Under 35",
+   "[s]": 7745490,
+   "[b]": 4967
+  },
+  {
+   "Age Band[Age Band]": "55 to 64",
+   "[s]": 3076631,
+   "[b]": 2440
+  },
+  {
+   "Age Band[Age Band]": "65 and over",
+   "[s]": 912722,
+   "[b]": 1062
+  },
+  {
+   "Age Band[Age Band]": "45 to 54",
+   "[s]": 6811410,
+   "[b]": 4300
+  },
+  {
+   "Age Band[Age Band]": "35 to 44",
+   "[s]": 10751050,
+   "[b]": 6372
+  }
+ ],
+ "Pareto 20 percent point": [
+  {
+   "[v]": 0.6639614051522248
+  }
+ ],
+ "customers by sales, top 8, every row in order (tie: Customer Number ascending)": [
+  {
+   "Customer[Customer Number]": "AW00012132",
+   "[s]": 13294,
+   "[o]": 5
+  },
+  {
+   "Customer[Customer Number]": "AW00012301",
+   "[s]": 13294,
+   "[o]": 5
+  },
+  {
+   "Customer[Customer Number]": "AW00012308",
+   "[s]": 13268,
+   "[o]": 5
+  },
+  {
+   "Customer[Customer Number]": "AW00012131",
+   "[s]": 13265,
+   "[o]": 5
+  },
+  {
+   "Customer[Customer Number]": "AW00012300",
+   "[s]": 13242,
+   "[o]": 5
+  },
+  {
+   "Customer[Customer Number]": "AW00012321",
+   "[s]": 13215,
+   "[o]": 5
+  },
+  {
+   "Customer[Customer Number]": "AW00012124",
+   "[s]": 13195,
+   "[o]": 5
+  },
+  {
+   "Customer[Customer Number]": "AW00012307",
+   "[s]": 13172,
+   "[o]": 5
+  }
+ ],
+ "customer AW00012132 header": [
+  {
+   "[c]": "France",
+   "[o]": 5,
+   "[s]": 13294,
+   "[f]": "2011-01-30",
+   "[l]": "2013-10-17"
+  }
+ ],
+ "customer AW00012132 orders, every row": [
+  {
+   "Sales[Order Number]": "SO43924",
+   "[d]": "2011-01-30",
+   "[l]": 1,
+   "[s]": 3578
+  },
+  {
+   "Sales[Order Number]": "SO51181",
+   "[d]": "2012-12-28",
+   "[l]": 4,
+   "[s]": 2515
+  },
+  {
+   "Sales[Order Number]": "SO52725",
+   "[d]": "2013-02-13",
+   "[l]": 5,
+   "[s]": 2508
+  },
+  {
+   "Sales[Order Number]": "SO56226",
+   "[d]": "2013-04-15",
+   "[l]": 1,
+   "[s]": 2295
+  },
+  {
+   "Sales[Order Number]": "SO68620",
+   "[d]": "2013-10-17",
+   "[l]": 3,
+   "[s]": 2398
+  }
+ ],
+ "Sales[Order Number] is visible in the model": [
+  {
+   "[hidden]": false
+  }
+ ],
+ "Pareto curve: all 21 ranks, vertices in order": [
+  {
+   "Buyer Rank[Buyer Rank Percent]": 100,
+   "[v]": 1.0
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 1,
+   "[v]": 0.0559288056206089
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 5,
+   "[v]": 0.2246890525867575
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 10,
+   "[v]": 0.4026763636363636
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 15,
+   "[v]": 0.545860285288482
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 20,
+   "[v]": 0.6639614051522248
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 25,
+   "[v]": 0.7555938173302108
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 30,
+   "[v]": 0.8315499425164999
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 35,
+   "[v]": 0.8932505684479455
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 40,
+   "[v]": 0.9368075622737918
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 45,
+   "[v]": 0.9633721268895039
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 50,
+   "[v]": 0.9804886863955716
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 55,
+   "[v]": 0.9857903512880563
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 60,
+   "[v]": 0.9892276431764956
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 65,
+   "[v]": 0.9918107387694273
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 70,
+   "[v]": 0.9940203193527783
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 75,
+   "[v]": 0.9958890525867575
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 80,
+   "[v]": 0.9972450840962316
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 85,
+   "[v]": 0.9983933233979135
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 90,
+   "[v]": 0.9992912923142432
+  },
+  {
+   "Buyer Rank[Buyer Rank Percent]": 95,
+   "[v]": 0.9998246029380455
+  }
+ ],
+ "bubble average lines (position) and labels, six plotted countries": [
+  {
+   "Customer[Country]": "Germany",
+   "[b]": 1701,
+   "[p]": 1035.6796002351557
+  },
+  {
+   "Customer[Country]": "Canada",
+   "[b]": 1402,
+   "[p]": 774.3059914407988
+  },
+  {
+   "Customer[Country]": "Australia",
+   "[b]": 3532,
+   "[p]": 1228.4348810872027
+  },
+  {
+   "Customer[Country]": "France",
+   "[b]": 1696,
+   "[p]": 929.1090801886793
+  },
+  {
+   "Customer[Country]": "United States",
+   "[b]": 6909,
+   "[p]": 759.1466203502678
+  },
+  {
+   "Customer[Country]": "United Kingdom",
+   "[b]": 1867,
+   "[p]": 1136.260310658811
+  },
+  {
+   "Customer[Country]": "n/a",
+   "[b]": 320,
+   "[p]": 677.084375
+  }
+ ]
+}

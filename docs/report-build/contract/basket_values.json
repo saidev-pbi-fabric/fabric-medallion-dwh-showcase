@@ -1,0 +1,52 @@
+[
+  {
+    "Date[Year]": null,
+    "Basket Type[Basket Type]": "Add-on only",
+    "[o]": 11
+  },
+  {
+    "Date[Year]": null,
+    "Basket Type[Basket Type]": "Bike + add-on",
+    "[o]": 4
+  },
+  {
+    "Date[Year]": 2010,
+    "Basket Type[Basket Type]": "Bike only",
+    "[o]": 14
+  },
+  {
+    "Date[Year]": 2011,
+    "Basket Type[Basket Type]": "Bike only",
+    "[o]": 2216
+  },
+  {
+    "Date[Year]": 2012,
+    "Basket Type[Basket Type]": "Bike only",
+    "[o]": 3207
+  },
+  {
+    "Date[Year]": 2012,
+    "Basket Type[Basket Type]": "Bike + add-on",
+    "[o]": 62
+  },
+  {
+    "Date[Year]": 2013,
+    "Basket Type[Basket Type]": "Add-on only",
+    "[o]": 11581
+  },
+  {
+    "Date[Year]": 2013,
+    "Basket Type[Basket Type]": "Bike only",
+    "[o]": 1205
+  },
+  {
+    "Date[Year]": 2013,
+    "Basket Type[Basket Type]": "Bike + add-on",
+    "[o]": 8501
+  },
+  {
+    "Date[Year]": 2014,
+    "Basket Type[Basket Type]": "Add-on only",
+    "[o]": 871
+  }
+]

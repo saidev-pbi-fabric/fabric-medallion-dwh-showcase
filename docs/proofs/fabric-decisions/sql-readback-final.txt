@@ -1,0 +1,13 @@
+kind	role	country	by	at	owner8	proposal	payload
+pin	Category Manager	All	<signed-in user>	2026-12-19 18:16:41.622000	owner-A...	3c6869de-cba	{"action":"TEST R1-1316 Offer a helmet to Touring 
+approve	Sales Lead	All	<signed-in user>	2026-12-19 18:16:42.720000	owner-A...	3c6869de-cba	TEST R1-1316 Evidence is clear, go ahead
+comment	Analyst	All	<signed-in user>	2026-12-19 18:16:43.502000	owner-A...	3c6869de-cba	TEST R1-1316 Please recheck the 180 day window
+comment	Analyst	All	negative-test	2026-12-19 18:18:47.029000	forged-o...	neg-N1-1318	TEST N1-1318 negative probe
+comment	Analyst	All	negative-test	2026-12-19 18:24:20.873000	owner-A...	neg-undefine	TEST undefined negative probe
+pin	Category Manager	All	<signed-in user>	2026-12-19 18:24:46.114000	owner-A...	471e1a5d-5be	{"action":"TEST R2-1324 Offer a helmet to Touring 
+approve	Sales Lead	All	<signed-in user>	2026-12-19 18:24:47.196000	owner-A...	471e1a5d-5be	TEST R2-1324 Evidence is clear, go ahead
+comment	Analyst	All	<signed-in user>	2026-12-19 18:24:47.963000	owner-A...	471e1a5d-5be	TEST R2-1324 Please recheck the 180 day window
+pin	Category Manager	All	<signed-in user>	2026-12-19 18:32:36.474000	owner-A...	7af5502f-d97	{"action":"TEST R3-1332 Offer a helmet to Touring 
+approve	Sales Lead	All	<signed-in user>	2026-12-19 18:32:37.505000	owner-A...	7af5502f-d97	TEST R3-1332 Evidence is clear, go ahead
+comment	Analyst	All	<signed-in user>	2026-12-19 18:32:38.390000	owner-A...	7af5502f-d97	TEST R3-1332 Please recheck the 180 day window
+comment	Analyst	All	negative-test	2026-12-19 18:32:54.585000	owner-A...	neg-N3	TEST N3 negative probe

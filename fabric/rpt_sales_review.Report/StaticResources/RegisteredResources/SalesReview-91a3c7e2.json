@@ -1,0 +1,48 @@
+{
+  "name": "SalesReview-91a3c7e2.json",
+  "dataColors": [
+    "#17171c",
+    "#4c6ee6",
+    "#d94f30"
+  ],
+  "background": "#ffffff",
+  "foreground": "#212121",
+  "good": "#0f7a5c",
+  "neutral": "#75758a",
+  "bad": "#d94f30",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI"
+    },
+    "title": {
+      "fontFace": "Segoe UI"
+    },
+    "header": {
+      "fontFace": "Segoe UI"
+    },
+    "label": {
+      "fontFace": "Segoe UI"
+    }
+  },
+  "visualStyles": {
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

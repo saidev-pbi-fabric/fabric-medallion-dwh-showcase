@@ -1,0 +1,132 @@
+/// One row per day, 2010-01-01 to 2014-12-31 (gold.dim_date). Calendar year, no fiscal year. Marked date table, joined to Sales on order date.
+table Date
+	lineageTag: 02c3d4fc-fdc5-4fa7-abd5-82ac652fde17
+	sourceLineageTag: [gold].[dim_date]
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e151aa3-d25e-4a51-b5f0-3bf260e1157b
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar day. Sales join here on the order date. Use this table for every time question.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 2458762e-6304-402f-868d-c8d48a721824
+		sourceLineageTag: full_date
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar year of the order date. Sales cover all of 2011 through 2013 and parts of 2010 and 2014.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a4aa190-a120-46b8-9677-359cd5a55dec
+		sourceLineageTag: year
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar quarter number, 1 to 4.
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 386972ae-ab58-42fb-a518-a5a41d0e49db
+		sourceLineageTag: quarter
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 99a5ea4f-36a2-4a04-bd1a-b7711f889145
+		sourceLineageTag: month_number
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	/// Month name, sorted by month number.
+	column 'Month Name'
+		dataType: string
+		lineageTag: af2c8d03-5351-4538-a7f8-1defb74a0bcf
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First day of the month. Sort ascending for a chronological axis across years.
+	column 'Month Start'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: f5155dec-7b3f-41ae-8b2a-53fb3b1a1a29
+		sourceLineageTag: month_start
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = User
+
+	column 'Week Day Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c38c38a6-12f2-4c98-9789-5b570fc3fa56
+		sourceLineageTag: week_day_number
+		summarizeBy: none
+		sourceColumn: week_day_number
+
+		annotation SummarizationSetBy = User
+
+	/// Day of the week name, sorted by the week day number from gold.dim_date.
+	column 'Week Day'
+		dataType: string
+		lineageTag: 66a48a8f-99cc-4151-a990-3e0af1e7dd4a
+		sourceLineageTag: week_day_name
+		summarizeBy: none
+		sourceColumn: week_day_name
+		sortByColumn: 'Week Day Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendar
+		lineageTag: 3e8b1a90-2c4d-4f6e-8a7b-9c0d1e2f3a41
+
+		level Year
+			lineageTag: 3e8b1a90-2c4d-4f6e-8a7b-9c0d1e2f3a42
+			column: Year
+
+		level Quarter
+			lineageTag: c71defbb-ccaa-4698-9eac-4dc3b08a75cc
+			column: Quarter
+
+		level 'Month Name'
+			lineageTag: 3e8b1a90-2c4d-4f6e-8a7b-9c0d1e2f3a43
+			column: 'Month Name'
+
+		level Date
+			lineageTag: 3e8b1a90-2c4d-4f6e-8a7b-9c0d1e2f3a44
+			column: Date
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: 'DirectLake - OneLake'
+

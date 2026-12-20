@@ -1,0 +1,20 @@
+[
+ {
+  "name": "bar-chart",
+  "family": "bar-charts",
+  "folder": "bar-charts/bar-chart",
+  "picture": "https://raw.githubusercontent.com/data-goblin/powerbi-macguyver-toolbox/main/bar-charts/bar-chart/bar-chart.png"
+ },
+ {
+  "name": "line-chart",
+  "family": "line-charts",
+  "folder": "line-charts/line-chart",
+  "picture": "https://raw.githubusercontent.com/data-goblin/powerbi-macguyver-toolbox/main/line-charts/line-chart/line-chart.png"
+ },
+ {
+  "name": "kpi-sparkline-trend",
+  "family": "kpi-cards",
+  "folder": "kpi-cards/kpi-sparkline-trend",
+  "picture": "https://raw.githubusercontent.com/data-goblin/powerbi-macguyver-toolbox/main/kpi-cards/kpi-sparkline-trend/kpi-sparkline-trend.png"
+ }
+]

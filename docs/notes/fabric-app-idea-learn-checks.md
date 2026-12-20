@@ -1,0 +1,25 @@
+## A. Bundle map
+
+**Partly.** A native [matrix](https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-matrix-visual) can show bike subcategories by country with separate named measures for a fixed list of add-on subcategories. Measures could compare order numbers and calculate attach rates; [CALCULATE](https://learn.microsoft.com/dax/calculate-function-dax) can change product filters. The exact measures, totals, and performance on this model are [unverified]. Define the rate as bike orders containing the add-on divided by all orders containing that bike subcategory, within the country. [unverified]
+
+A dynamic grid needs two independent sets of subcategory labels. Using the same Product column on both axes applies both filters to the same product rows, rather than finding different lines in an order. [unverified] Learn's [role-playing dimension guidance](https://learn.microsoft.com/power-bi/guidance/star-schema#role-playing-dimensions) recommends separate dimension tables for simultaneous roles; its example uses separate active relationships. That example concerns different fact keys, so it does not by itself solve matching two product lines within an order. [unverified] A [disconnected table](https://learn.microsoft.com/power-bi/transform-model/desktop-relationships-understand#relationship-purpose) can supply independent labels for measures without a relationship, but it is still a new model table and the owner forbids it. A virtual table inside a measure cannot itself provide a matrix axis. [unverified] A native chord visual is not listed in Learn's [visualizations overview](https://learn.microsoft.com/power-bi/visuals/power-bi-visualizations-overview). [unverified]
+
+## B. Buyer journey flow
+
+**Partly.** Measures could count the 2013 new-buyer cohort and fixed first-basket, return, and second-basket outcomes in a native matrix, subject to testing the model and definitions. [unverified] Determine first and second orders across all available history before applying the cohort year; define the observation cutoff, how same-day order ties are resolved, and how returns are treated. [unverified] Missing earlier order history can misclassify a buyer as new. [unverified]
+
+Learn's [native visual types overview](https://learn.microsoft.com/power-bi/visuals/power-bi-visualizations-overview) does not list a Sankey visual; Learn lists Sankey among [custom visual examples](https://learn.microsoft.com/power-bi/developer/visuals/samples#charts). A [decomposition tree](https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-decomposition-tree) breaks a measure down by supplied dimensions in a chosen order, and [key influencers](https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-influencers) ranks factors associated with a metric. Neither automatically derives a buyer's ordered baskets or supplies a Sankey flow. [unverified] Measures alone do not create the categorical stage fields needed for a dynamic journey tree. [unverified]
+
+## C. Market race
+
+**Yes, subject to available data.** Use the native [scatter chart](https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-scatter), with country as the category, buyer count and spend per buyer as the two axes, and a chronological year-month field on the play axis. Learn confirms the scatter chart has a [play axis](https://learn.microsoft.com/power-bi/create-reports/desktop-high-density-scatter-charts#how-the-scatter-chart-sampling-algorithm-works). A month must distinguish years and sort chronologically; the brief does not establish a country field, spend field, or year-month field, so their availability and the resulting measures are [unverified]. The play axis uses the standard sampling algorithm rather than high-density sampling, as explained in the same Learn page.
+
+## AppSource
+
+Whether certified Sankey or chord visuals currently exist is **[unverified]** in the Learn pages checked. Learn says [certified visuals](https://learn.microsoft.com/power-bi/developer/visuals/power-bi-custom-visuals-certified) are AppSource visuals tested against Microsoft's code requirements, and describes the certification badge. Administrators can restrict SDK visuals or allow certified visuals only, with an exception for organizational visuals; Desktop policy is separate from service settings. See [Power BI visuals tenant settings](https://learn.microsoft.com/fabric/admin/service-admin-portal-power-bi-visuals) and [visuals administration](https://learn.microsoft.com/fabric/admin/organizational-visuals).
+
+## Summary
+
+A: Partly. A fixed-measure matrix is a possible workaround; a dynamic two-role grid needs an independent label source. [unverified]
+B: Partly. Measures may support fixed cohort counts; the requested journey flow is not a native Sankey. [unverified]
+C: Yes, if the required country, spend, and chronological month fields are available. [unverified]

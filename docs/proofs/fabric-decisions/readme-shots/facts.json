@@ -1,0 +1,43 @@
+{
+  "year": 2013,
+  "chosen": [
+    {
+      "country": "United States",
+      "orders": 7269
+    },
+    {
+      "country": "Canada",
+      "orders": 2856
+    }
+  ],
+  "all": [
+    {
+      "country": "United States",
+      "orders": 7269
+    },
+    {
+      "country": "Australia",
+      "orders": 4640
+    },
+    {
+      "country": "Canada",
+      "orders": 2856
+    },
+    {
+      "country": "United Kingdom",
+      "orders": 2377
+    },
+    {
+      "country": "France",
+      "orders": 1916
+    },
+    {
+      "country": "Germany",
+      "orders": 1909
+    },
+    {
+      "country": "n/a",
+      "orders": 320
+    }
+  ]
+}

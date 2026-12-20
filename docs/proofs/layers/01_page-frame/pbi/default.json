@@ -1,0 +1,39 @@
+{
+ "state": "default",
+ "url": "https://app.powerbi.com/groups/<WORKSPACE_ID>/reports/<ITEM_ID>/summary?experience=power-bi",
+ "ready": true,
+ "reason": "",
+ "canvasBox": {
+  "x": 68,
+  "y": 124,
+  "width": 1097,
+  "height": 752
+ },
+ "sideways": false,
+ "visuals": [
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": "Image",
+   "text": ""
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Summary",
+   "text": "Summary"
+  },
+  {
+   "x": 68,
+   "y": 191,
+   "w": 0,
+   "h": 0,
+   "aria": " Q1: how sales, orders, buyers and sales per order moved, 2011 to 2013 (KPI cards show 2013 against 2012)",
+   "text": "Q1: how sales, orders, buyers and sales per order moved, 2011 to 2013 (KPI cards show 2013 against 2012)"
+  }
+ ]
+}

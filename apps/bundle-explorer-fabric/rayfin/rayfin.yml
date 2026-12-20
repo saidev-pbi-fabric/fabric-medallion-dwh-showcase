@@ -1,0 +1,45 @@
+id: bundle-explorer-fabric
+name: bundle-explorer-fabric
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://localhost:5174
+      - http://127.0.0.1:5174
+      - <fabric-app-link>
+  data:
+    enabled: true
+    path: packages/data
+    buildCommand: npm run build
+    dialect: mssql
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: false
+connectors:
+  - name: sm_dwh_sales
+    type: fabric-semanticmodel
+    config:
+      workspaceId: <set by rayfin connector add>
+      itemId: <set by rayfin connector add>
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery
