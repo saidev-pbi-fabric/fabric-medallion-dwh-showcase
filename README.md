@@ -9,6 +9,20 @@ This is a learning project with known limits. It loads data in full each run, th
 
 How this was built with Claude and Codex: [claude-codex-process](https://github.com/saidev-pbi-fabric/claude-codex-process).
 
+## What it looks like
+
+**Read results.** The sales report, built on the semantic model (demo data):
+
+![Sales report, summary page](docs/proofs/polish1/pbi/summary/default_canvas.png)
+
+**Act on results.** The Bundle and Return Explorer, a Fabric app that reads the same model live and saves decisions:
+
+![Bundle and Return Explorer](docs/proofs/fabric-decisions/readme-shots/01-flow-all-countries.png)
+
+## Architecture
+
+![Overview: source files through bronze, silver and gold to one semantic model, used by the report and the app](docs/diagrams/overview.png)
+
 ## Results in numbers
 
 - The first bronze run loaded six source tables, including 60,398 sales rows.
@@ -18,36 +32,9 @@ How this was built with Claude and Codex: [claude-codex-process](https://github.
 These are recorded run results, not a promise about later runs.
 See the [bronze](docs/proofs/wo-02-first-run/README.md), [silver](docs/proofs/silver-first-run/README.md) and [gold](docs/proofs/gold-first-run/README.md) evidence.
 
-## What it looks like
+## How the pipeline runs
 
-The sales report, built on the semantic model (demo data):
-
-![Sales report, summary page](docs/proofs/polish1/pbi/summary/default_canvas.png)
-
-The Bundle and Return Explorer, a Fabric app that reads the same model live:
-
-![Bundle and Return Explorer](docs/proofs/fabric-decisions/readme-shots/01-flow-all-countries.png)
-
-Decisions saved in the app, kept per demo role (rows marked TEST are test data):
-
-![Decisions drawer](docs/proofs/fabric-decisions/readme-shots/06-decisions-drawer.png)
-
-## Architecture
-
-![Build pipeline architecture](docs/diagrams/architecture.png)
-
-Bronze is the raw copy.
-Silver is cleaned data with course rules.
-Gold is the star schema for reports.
-
-```text
-Source files
-  ↓ Bronze
-  ↓ Silver
-  ↓ Gold
-  ↓ Semantic model
-  ↓ Report and app
-```
+![Detail: each layer is loaded then checked, then the model refreshes; a failed step sends alerts](docs/diagrams/pipeline-detail.png)
 
 The pipeline runs daily and sends alerts on failure.
 The [orchestration evidence](docs/proofs/07_orchestration/README.md) records a good run on 2026-12-14.
@@ -58,7 +45,7 @@ See the [app architecture](docs/diagrams/bundle-explorer-architecture.png).
 ## Trace one number
 
 Total sales are 29,356,250 in the recorded run.
-The source does not specify a currency.
+The source does not specify a currency. The `$` sign in the report is a display choice.
 
 - **Rule:** [Silver rules](docs/silver/silver_problems.md) recalculate missing, nonpositive or mismatched sales amounts using quantity and absolute source price.
 - **Check:** The [gold run](docs/proofs/gold-first-run/README.md) reports a sales amount mismatch of zero and a fact total of 29,356,250.
